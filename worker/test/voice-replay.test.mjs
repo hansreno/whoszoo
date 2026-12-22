@@ -26,6 +26,29 @@ const until = async (app, pred, maxMs = 5000) => {
 };
 const turn = async (app, ms = 5000) => { await app.press("conv-btn"); await app.advance(300); await app.say(1500); await app.advance(ms); };
 
+// Android phone speaker (Hans's Samsung, 2026-12-21): the loudness checker's
+// context was left suspended, so it read pure silence and "Listening..." never
+// ended. The checker is rebuilt every turn, so two turns must both get through.
+scenario("whisper-android-checker-suspended", { ...W, fakes: { micSourceSuspends: true } }, async (app) => {
+  await turn(app);
+  await app.say(1500); await app.advance(5000);
+  assert.deepEqual(
+    { t: app.counts["/transcribe"], c: app.counts["/chat"], s: app.counts["/speak"] },
+    { t: 2, c: 2, s: 2 },
+    "a suspended checker must be started, every turn",
+  );
+});
+
+// Android may refuse the first restarts: the checker keeps retrying (about once
+// a second) and hears speech once it finally runs.
+scenario("whisper-android-checker-resume-refused", { ...W, fakes: { micSourceSuspends: true, suspendedResumeFailures: 3 } }, async (app) => {
+  await app.press("conv-btn"); await app.advance(300);
+  await app.say(1500); await app.advance(2000);
+  assert.equal(app.counts["/transcribe"] || 0, 0, "nothing is heard while the checker is still suspended");
+  await app.say(1500); await app.advance(5000);
+  assert.deepEqual({ t: app.counts["/transcribe"], c: app.counts["/chat"] }, { t: 1, c: 1 }, "a later retry starts the checker");
+});
+
 scenario("whisper-mute-while-listening", W, async (app) => {
   await app.press("conv-btn"); await app.advance(300);
   await app.say(800);
@@ -107,6 +130,18 @@ scenario("auto-turn-two-finals", A, async (app) => {
 scenario("auto-no-speech-restart", AND_AUTO, async (app) => {
   await app.press("conv-btn"); await app.advance(100);
   app.recognizer().error("no-speech"); await app.advance(500);
+});
+
+// Android Auto on the phone speaker, after exit + re-enter (Hans's Samsung,
+// 2026-12-21): Android suspended the player as soon as the reply started, so the
+// orb sat on "speaking" in silence until the watchdog. The reply must still be heard.
+scenario("auto-android-player-suspended-mid-reply", { ...AND_AUTO, fakes: { playbackSuspends: true } }, async (app) => {
+  await app.press("conv-btn"); await app.advance(100);
+  app.recognizer().result("Remind me about Lily"); await app.advance(6000);
+  const played = app.trace.findIndex(e => e.k === "tts.play");
+  assert.ok(played >= 0, "the reply started on the player");
+  assert.ok(app.trace.slice(played).some(e => e.k === "audio.play"), "a suspended player hands the reply to the media player");
+  assert.equal(app.counts["/speak"], 1, "no second /speak: the fetched audio is reused");
 });
 
 scenario("auto-mute-then-speak", A, async (app) => {

@@ -183,5 +183,19 @@
     "/chat": 1,
     "/speak": 1,
     "/transcribe": 1
+  },
+  "whisper-android-checker-suspended": {
+    "/chat": 2,
+    "/speak": 2,
+    "/transcribe": 2
+  },
+  "auto-android-player-suspended-mid-reply": {
+    "/chat": 1,
+    "/speak": 1
+  },
+  "whisper-android-checker-resume-refused": {
+    "/chat": 1,
+    "/speak": 1,
+    "/transcribe": 1
   }
 }

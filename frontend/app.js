@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.14
-const APP_VERSION = "1.9.14";
+// WhosZoo — Frontend App v1.9.15
+const APP_VERSION = "1.9.15";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -2070,6 +2070,20 @@ async function sendMessage(text, brief = false, silent = false) {
     inputEl.value = "";
     inputEl.style.height = "auto";
     await sendTransfer();
+    return;
+  }
+
+  // /voice-debug — hidden diagnostic toggle (not in COMMANDS; English only).
+  // Shows a status line under the voice orb: mic level, recogniser events, reply playback.
+  if (userText.trim().toLowerCase() === "/voice-debug") {
+    inputEl.value = "";
+    inputEl.style.height = "auto";
+    const on = !voiceDebugOn();
+    try { if (on) localStorage.setItem(VOICE_DEBUG_KEY, "1"); else localStorage.removeItem(VOICE_DEBUG_KEY); } catch {}
+    if (!on) vdbgReset();
+    appendMessage("system", on
+      ? "Voice diagnostics ON — a status line now shows under the orb in voice mode. Type /voice-debug again to turn it off."
+      : "Voice diagnostics OFF.");
     return;
   }
 
@@ -7550,6 +7564,7 @@ function enterConvMode() {
   // First Auto-mode voice session: let the user choose where their audio goes
   // before any is captured. Returns true only when it took over this attempt.
   if (maybeShowVoicePrivacyNotice()) return;
+  vdbgReset();
   // Create the session AudioContext HERE, inside a real user-gesture handler.
   // iOS only unlocks AudioContexts created during user activation — gestures
   // that happen later (orb pointerdown, toggleMute) re-bless the same context.
@@ -8158,6 +8173,16 @@ function convListen() {
   // styling + the mic-on chime, not from live interim transcript display.
   convRecognition.interimResults = false;
   convRecognition.continuous = true;
+  if (voiceDebugOn()) {
+    // Diagnostics must never break voice: any failure here is ignored.
+    try {
+      const evs = [];
+      const note = ev => { evs.push(ev); vdbg("rec", evs.slice(-7).join(" → ")); };
+      note("new");
+      ["start", "audiostart", "soundstart", "speechstart", "speechend", "result", "nomatch", "audioend", "end"].forEach(n => convRecognition.addEventListener(n, () => note(n)));
+      convRecognition.addEventListener("error", e => note(`error:${e && e.error}`));
+    } catch {}
+  }
 
   setConvState("listening");
 
@@ -8528,6 +8553,37 @@ function convPttStop() {
 // AudioContexts per page; the previous implementation closed and recreated on
 // every cycle, which under rapid mute toggling would exhaust the cap and
 // silently disable VAD for the rest of the session. (Per Rule 1c.)
+// ---- Voice diagnostic line (hidden; /voice-debug toggles it; English only) ----
+// Shows under the orb what the mic, the recogniser and the reply player are
+// doing, to pin down Android phone-speaker failures the harness can't model.
+// Off by default, and every call is a no-op while off.
+const VOICE_DEBUG_KEY = "whoszoo_voice_debug";
+let _vdbgEl = null;
+let _vdbg = {};
+function voiceDebugOn() { try { return localStorage.getItem(VOICE_DEBUG_KEY) === "1"; } catch { return false; } }
+function vdbg(part, text) {
+  if (!voiceDebugOn()) return;
+  try {
+    _vdbg[part] = text;
+    if (!_vdbgEl) {
+      _vdbgEl = document.createElement("div");
+      _vdbgEl.className = "conv-audio-reason";
+      _vdbgEl.style.whiteSpace = "pre-line";
+      convAudioReasonEl.after(_vdbgEl);
+    }
+    _vdbgEl.textContent = ["mic", "rec", "player", "reply"].filter(k => _vdbg[k]).map(k => `${k}: ${_vdbg[k]}`).join("\n");
+  } catch {}
+}
+function vdbgReset() { _vdbg = {}; if (_vdbgEl) _vdbgEl.textContent = ""; }
+let _vdbgAnalysed = null; // the mic stream the loudness checker is wired to
+function vdbgTrack(stream) {
+  const tr = stream && stream.getAudioTracks && stream.getAudioTracks()[0];
+  if (!tr) return "no track";
+  let s = {};
+  try { s = tr.getSettings ? tr.getSettings() : {}; } catch {}
+  return `track ${tr.readyState}${tr.enabled ? "" : " disabled"}${tr.muted ? " MUTED" : ""} · echo ${s.echoCancellation} · gain ${s.autoGainControl}`;
+}
+
 let silenceRaf = null;
 let silenceCtx = null;
 let silenceAnalyser = null;
@@ -8542,6 +8598,7 @@ function startSilenceDetection(stream) {
       silenceAnalyser = silenceCtx.createAnalyser();
       silenceAnalyser.fftSize = 1024;
       silenceCtx.createMediaStreamSource(stream).connect(silenceAnalyser);
+      _vdbgAnalysed = stream;
       silenceBuf = new Float32Array(silenceAnalyser.fftSize);
     }
     let speechDetected = false;
@@ -8549,10 +8606,31 @@ function startSilenceDetection(stream) {
     const SPEECH_RMS  = 0.015; // RMS above this = speaking
     const SILENCE_RMS = 0.008; // RMS below this = silent
     const SILENCE_MS  = 900;   // ms of silence after speech before auto-send (was 1500)
+    // Android on the phone speaker leaves this context suspended (it is created
+    // after the mic opens, outside the tap), and a suspended context reads pure
+    // silence: speech is never detected and "Listening..." never ends. Start it
+    // now, and retry about once a second for as long as it stays suspended.
+    let lastResume = 0;
+    const ensureRunning = () => {
+      // Only "suspended" (Android phone speaker). iOS "interrupted" (a phone call,
+      // Siri) is left to the existing interruption handling, as before.
+      if (!silenceCtx || silenceCtx.state !== "suspended") return;
+      const now = Date.now();
+      if (now - lastResume < 1000) return;
+      lastResume = now;
+      try { silenceCtx.resume().catch(() => {}); } catch {}
+    };
+    ensureRunning();
+    let dbgPeak = 0, dbgTicks = 0;
     function tick() {
       if (!whisperRecorder) { stopSilenceDetection(); return; }
+      ensureRunning();
       silenceAnalyser.getFloatTimeDomainData(silenceBuf);
       const rms = Math.sqrt(silenceBuf.reduce((s, v) => s + v * v, 0) / silenceBuf.length);
+      if (voiceDebugOn()) try {
+        dbgPeak = Math.max(dbgPeak, rms);
+        if (++dbgTicks % 10 === 0) vdbg("mic", `level ${rms.toFixed(3)} · peak ${dbgPeak.toFixed(3)} (needs ${SPEECH_RMS}) · ${speechDetected ? "speech heard" : "no speech yet"} · checker ${silenceCtx && silenceCtx.state} · player ${thinkingAudioCtx ? thinkingAudioCtx.state : "none"}${_vdbgAnalysed === stream ? "" : " ON AN OLD MIC STREAM"} · ${vdbgTrack(stream)}`);
+      } catch {}
       if (rms > SPEECH_RMS) { speechDetected = true; silenceStart = null; }
       else if (speechDetected && rms < SILENCE_RMS) {
         if (!silenceStart) silenceStart = Date.now();
@@ -8663,7 +8741,9 @@ async function startWhisperPTT() {
       const streamPromise = preAcquire || navigator.mediaDevices.getUserMedia({ audio: true });
       convLabel.textContent = t("conv.label.starting");
       convLabel.classList.add("conv-label--starting");
+      vdbg("mic", "opening the mic…");
       const stream = await streamPromise;
+      vdbg("mic", `mic opened · ${vdbgTrack(stream)}`);
       if (whisperStartToken !== myToken) {
         // A hard stop, exit, lock or newer listen replaced us while the mic was
         // being granted: release this grant and leave the state to the newer owner.
@@ -9104,12 +9184,12 @@ function speakWithBrowser(text) {
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     let settled = false;
-    const done = () => { if (!settled) { settled = true; clearTimeout(wd); resolve(); } };
-    utter.onend = done;
-    utter.onerror = done;
+    const done = how => { if (!settled) { settled = true; clearTimeout(wd); vdbg("reply", `${_vdbg.reply || ""} → phone voice ${how}`); resolve(); } };
+    utter.onend = () => done("ended");
+    utter.onerror = e => done(`error:${e && e.error}`);
     // iOS can no-op speak() outside a gesture (neither onend nor onerror fires).
     // Chrome desktop stalls long utterances after ~15s. Watchdog unblocks both.
-    const wd = setTimeout(done, Math.min(60000, 3000 + text.length * 90));
+    const wd = setTimeout(() => done("timed out (never spoke?)"), Math.min(60000, 3000 + text.length * 90));
     window.speechSynthesis.speak(utter);
   });
 }
@@ -9155,12 +9235,15 @@ async function speakText(text, autoLoop = false) {
     convSpeakAbort = new AbortController();
     const res = browserOnly ? null : await api("/speak", "POST", { text: spokenText, voice: voicePref }, true, convSpeakAbort?.signal);
     convSpeakAbort = null;
+    vdbg("player", `${thinkingAudioCtx ? thinkingAudioCtx.state : "none"}${thinkingAudioCtx && thinkingAudioCtx.sampleRate ? ` · ${thinkingAudioCtx.sampleRate} Hz` : ""}`);
+    vdbg("reply", `/speak ${res ? res.status : "skipped (not English)"}`);
     if (!res || !res.ok) {
       let code = null;
       if (res) {
         try { code = (await res.json()).error; } catch {}
         noteVoiceProblem(code);
       }
+      vdbg("reply", `/speak ${res ? res.status : "skipped"} ${code || ""}`);
       // iOS ignores speechSynthesis outside a gesture, so only speakWithBrowser's
       // watchdog (up to 60 s) ended it and the orb sat on "speaking" for each
       // reply. On iPhone, skip it for the cases that now happen routinely.
@@ -9198,28 +9281,60 @@ async function speakText(text, autoLoop = false) {
           return;
         }
         if (!mine()) return;
+        const dbgStart = Date.now();
+        vdbg("reply", `/speak ${res.status} · ${arrayBuffer.byteLength} bytes · playing ${audioBuffer.duration.toFixed(1)}s on the player (${thinkingAudioCtx.state})`);
         await new Promise(resolve => {
-          const src = thinkingAudioCtx.createBufferSource();
+          const ctx = thinkingAudioCtx;
+          const src = ctx.createBufferSource();
           src.buffer = audioBuffer;
-          src.connect(thinkingAudioCtx.destination);
+          src.connect(ctx.destination);
           convAudioSource = src;
           let settled = false;
-          const done = () => {
+          let wd = null;
+          const done = how => {
             if (settled) return;
             settled = true;
             clearTimeout(wd);
+            try { ctx.removeEventListener("statechange", onState); } catch {}
             if (convAudioSource === src) convAudioSource = null;
+            vdbg("reply", `${_vdbg.reply || ""} → ${how} after ${((Date.now() - dbgStart) / 1000).toFixed(1)}s · player ${thinkingAudioCtx ? thinkingAudioCtx.state : "gone"}`);
             resolve();
           };
-          src.onended = done;
+          // Android, Auto mode, phone speaker (observed 2026-12-21): the browser can
+          // suspend this context the moment a reply starts, and a suspended context
+          // never ends its sources — the orb sat on "speaking" in silence until the
+          // watchdog. resume() didn't hold there, so hand the rest of the reply to a
+          // media element instead. Never on iOS: an element can't play outside a gesture.
+          const startedAt = ctx.currentTime;
+          const onState = () => {
+            if (settled || isIOS() || ctx.state !== "suspended" || convAudioSource !== src) return;
+            const offset = Math.max(0, ctx.currentTime - startedAt);
+            try { src.onended = null; src.stop(); src.disconnect(); } catch {}
+            convAudioSource = null;
+            clearTimeout(wd);
+            vdbg("reply", `${_vdbg.reply || ""} → player suspended at ${offset.toFixed(1)}s, switched to media player`);
+            const type = (res.headers && res.headers.get && res.headers.get("Content-Type")) || "audio/mpeg";
+            const url = URL.createObjectURL(new Blob([arrayBuffer], { type }));
+            const a = new Audio(url);
+            convAudio = a;
+            const finish = how => { try { URL.revokeObjectURL(url); } catch {} if (convAudio === a) convAudio = null; done(how); };
+            a.onended = () => finish("ended on the media player");
+            a.onerror = () => finish("media player stopped");
+            try { if (offset > 0) a.currentTime = offset; } catch {}
+            wd = setTimeout(() => finish("WATCHDOG (media player never finished)"), Math.max(0, audioBuffer.duration - offset) * 1000 + 4000);
+            try { Promise.resolve(a.play()).catch(() => finish("media player refused")); } catch { finish("media player refused"); }
+          };
+          try { ctx.addEventListener("statechange", onState); } catch {}
+          src.onended = () => done("ended");
           // Watchdog: if onended never fires (wedged context), unblock after duration + 2s
-          const wd = setTimeout(done, audioBuffer.duration * 1000 + 2000);
+          wd = setTimeout(() => done("WATCHDOG (never finished)"), audioBuffer.duration * 1000 + 2000);
           src.start(0);
         });
       } else {
         // Context won't resume (e.g. interrupted state) — fall through to Web Speech
         const blob = await res.blob();
         if (!mine()) return;
+        vdbg("reply", `/speak ${res.status} · player stuck ${thinkingAudioCtx.state} after resume`);
         if (isIOS()) await offerTapToHear(blob, `iPhone audio: ${ctxBefore} → ${ctxAfterSwitch} after switching to playback; resume left it ${thinkingAudioCtx.state}`);
         else await speakWithBrowser(spokenText);
         if (!mine()) return;
@@ -9245,6 +9360,7 @@ async function speakText(text, autoLoop = false) {
   } catch (err) {
     convSpeakAbort = null;
     if (err.name === "AbortError") return;
+    vdbg("reply", `${_vdbg.reply || ""} · ERROR ${err && err.name}`);
     if (mine()) await speakWithBrowser(spokenText);
     // In autoLoop conv mode, restart listening rather than dying silently
     afterSpeak();

@@ -21,6 +21,9 @@ export function installFakes(window, opts) {
     audioSessionInterrupts: false, // true, or a type ("playback"): setting it interrupts running contexts
     resumeBlocked: false,        // resume() outside a gesture leaves an interrupted context interrupted
     audioContextState: "running",
+    micSourceSuspends: false,    // Android phone speaker (observed 2026-12-21): a context reading the mic is left suspended until resume()
+    suspendedResumeFailures: 0,  // the first N resume() calls on a suspended context leave it suspended
+    playbackSuspends: false,     // Android Auto, phone speaker, after exit + re-enter (observed 2026-12-21): starting a reply suspends the player, which then never ends it
     speechSynthesis: device === "iphone" ? "noop" : "plays", // iOS ignores speak() outside a gesture
     transcript: "Remind me about Lily",
     reply: "Lily turns seven next Saturday.",
@@ -125,18 +128,26 @@ export function installFakes(window, opts) {
   let ctxSeq = 0;
   const contexts = [];
   class FakeAudioContext {
-    constructor() { this.id = ++ctxSeq; this.state = cfg.audioContextState; this.destination = {}; contexts.push(this); rec("audioContext.new", { ctx: this.id }); }
+    constructor() { this.id = ++ctxSeq; this.state = cfg.audioContextState; this.destination = {}; this._ls = []; contexts.push(this); rec("audioContext.new", { ctx: this.id }); }
+    addEventListener(t, fn) { if (t === "statechange") this._ls.push(fn); }
+    removeEventListener(t, fn) { this._ls = this._ls.filter((f) => f !== fn); }
+    _setState(v) { this.state = v; clock.setTimeout(() => { for (const fn of this._ls.slice()) fn(); }, 0); }
     get currentTime() { return (clock.now() - t0) / 1000; }
     resume() {
       rec("audioContext.resume", { ctx: this.id });
       if (this.state === "interrupted" && cfg.resumeBlocked) return Promise.resolve();
+      if (this.state === "suspended" && cfg.suspendedResumeFailures > 0) { cfg.suspendedResumeFailures--; return Promise.resolve(); }
       if (this.state !== "closed") this.state = "running";
       return Promise.resolve();
     }
     close() { rec("audioContext.close", { ctx: this.id }); this.state = "closed"; return Promise.resolve(); }
-    // A disabled or stopped track delivers silence, as in a real browser.
-    createAnalyser() { return { fftSize: 1024, _stream: null, getFloatTimeDomainData(buf) { const tr = this._stream && this._stream.getTracks()[0]; buf.fill(tr && (!tr.enabled || tr.readyState !== "live") ? 0 : level); } }; }
-    createMediaStreamSource(stream) { return { connect(node) { if (node) node._stream = stream; return node; } }; }
+    // A disabled or stopped track delivers silence, as in a real browser — and so
+    // does any analyser whose context isn't running (a suspended context processes nothing).
+    createAnalyser() { const ctx = this; return { fftSize: 1024, _stream: null, getFloatTimeDomainData(buf) { const tr = this._stream && this._stream.getTracks()[0]; buf.fill(ctx.state !== "running" || (tr && (!tr.enabled || tr.readyState !== "live")) ? 0 : level); } }; }
+    createMediaStreamSource(stream) {
+      if (cfg.micSourceSuspends && this.state === "running") { this.state = "suspended"; rec("audioContext.suspended", { ctx: this.id }); }
+      return { connect(node) { if (node) node._stream = stream; return node; } };
+    }
     createOscillator() {
       // A real oscillator fires onended at its stop() time; the mic-on chime
       // closes its short-lived AudioContext from there.
@@ -159,7 +170,11 @@ export function installFakes(window, opts) {
       const ctx = this;
       return {
         buffer: null, onended: null, _t: null, connect() {}, disconnect() {},
-        start() { rec("tts.play", { ctx: ctx.id }); this._t = clock.setTimeout(() => { if (this.onended) this.onended(); }, ((this.buffer && this.buffer.duration) || 1) * 1000); },
+        start() {
+          rec("tts.play", { ctx: ctx.id });
+          // A suspended context's clock stops, so its sources never fire onended.
+          if (cfg.playbackSuspends && ctx.state === "running") { ctx._setState("suspended"); rec("audioContext.suspended", { ctx: ctx.id }); return; }
+          this._t = clock.setTimeout(() => { if (this.onended) this.onended(); }, ((this.buffer && this.buffer.duration) || 1) * 1000); },
         stop() { rec("tts.stop"); clock.clearTimeout(this._t); },
       };
     }
