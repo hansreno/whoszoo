@@ -568,6 +568,291 @@ const LOCALES = {
     "everyday.delete-warn-cold": "⚠ Cold storage record — no restore path if deleted",
     "everyday.loop-closed": "Loop closed ✓",
     "everyday.loop-reopened": "Loop reopened",
+    "tidy.archive-ignored-title": "Archive ignored",
+    "tidy.deep-ignored-title": "Cold storage ignored",
+    "tidy.audit-ignored-title": "Audit ignored",
+    "tidy.archive-ignored-empty": "Nothing dismissed yet. Use /archive-review and tap Skip on any candidate to add it here.",
+    "tidy.deep-ignored-empty": "Nothing dismissed yet. Use /deep-review and tap Skip on any candidate to add it here.",
+    "tidy.audit-ignored-empty": "Nothing dismissed yet. Use /audit, then tap Ignore on any finding to add it here.",
+    "tidy.ignored-count-one": "{title} (1 entry)",
+    "tidy.ignored-count-many": "{title} ({n} entries)",
+    "tidy.auto-pruned": " · auto-pruned {n} ghost entries",
+    "tidy.ignored-load-failed": "Couldn't load the ignored list: {error}",
+    "tidy.unignore": "Un-ignore",
+    "tidy.removed": "Removed",
+    "tidy.unignore-failed": "Could not un-ignore: {error}",
+    "tidy.prune-ghosts": "Prune ghosts",
+    "tidy.pruned-kept": "Pruned {n} ghost entries · {kept} remaining.",
+    "tidy.pruned": "Pruned {n} ghost entries.",
+    "tidy.prune-failed": "Prune failed: {error}",
+    "tidy.analyzing": "Analyzing {label}...",
+    "tidy.analyzing-cold": "Analyzing {label} for cold storage candidates...",
+    "tidy.label-all-files": "all memory files",
+    "tidy.label-all-archive": "all archive files",
+    "tidy.label-deep": "deep",
+    "tidy.no-archive-candidates": "No archive candidates found.",
+    "tidy.no-cold-candidates": "No cold storage candidates found.",
+    "tidy.archive-review-failed": "Archive review failed: {error}",
+    "tidy.deep-review-failed": "Cold storage review failed: {error}",
+    "tidy.candidates-found-one": "1 candidate found — scroll to review all before selecting",
+    "tidy.candidates-found-many": "{n} candidates found — scroll to review all before selecting",
+    "tidy.candidates-left-one": "1 candidate — scroll to review all before selecting",
+    "tidy.candidates-left-many": "{n} candidates — scroll to review all before selecting",
+    "tidy.select-all": "{file} — select all {n}",
+    "tidy.view": "View",
+    "tidy.hide": "Hide",
+    "tidy.skip": "Skip",
+    "tidy.loading": "Loading...",
+    "tidy.archiving-one": "Archiving 1 item...",
+    "tidy.archiving-many": "Archiving {n} items...",
+    "tidy.archived-list": "Archived: {list}",
+    "tidy.failed-list": "⚠ Failed: {list}",
+    "tidy.archive-failed": "Archive failed: {error}",
+    "tidy.moving-cold-one": "Moving 1 item to cold storage...",
+    "tidy.moving-cold-many": "Moving {n} items to cold storage...",
+    "tidy.moved-cold-list": "Moved to cold storage: {list}.",
+    "tidy.cold-tutorial-one": " Use /recall to find it or /restore to bring it back. The 🔐 badge in the header shows your cold storage count and browses all records when tapped.",
+    "tidy.cold-tutorial-many": " Use /recall to find them or /restore to bring any back. The 🔐 badge in the header shows your cold storage count and browses all records when tapped.",
+    "tidy.cold-move-hiccup": "⚠ {names} was not moved — nothing was changed or lost. This is a temporary storage hiccup (Cloudflare KV occasionally lags on a write verify). Run /deep again and select it — it will go through.",
+    "tidy.error-detail": " Error detail: {detail}",
+    "tidy.cold-move-failed": "Cold storage move failed: {error}",
+    "tidy.searching": "Searching for \"{query}\"...",
+    "tidy.searching-incl-archive": "Searching for \"{query}\" (including archive)...",
+    "tidy.searching-archived": "Searching all archived tiers for \"{query}\"...",
+    "tidy.searching-all-tiers": "Searching for \"{query}\" in all tiers...",
+    "tidy.no-archived-match": "No archived heading matches \"{query}\". Try /references {query} to search content.",
+    "tidy.no-heading": "No record heading matches \"{query}\". Try /references {query} to search content.",
+    "tidy.no-heading-archive": "No record heading matches \"{query}\". For content search try /references {query} · for criteria-based review try /archive-review fragments deep {query}",
+    "tidy.no-heading-content": "No record heading matches \"{query}\". Try /references {query} to search record content.{hint}",
+    "tidy.archive-hint": " · enable 📦 Archive to include older records, or use /recall to search cold storage",
+    "tidy.fallback-note": " (no heading match — showing content matches)",
+    "tidy.found-restore-one": "Found 1 match for \"{query}\". Tap it to restore to active memory:",
+    "tidy.found-restore-many": "Found {n} matches for \"{query}\". Tap one to restore to active memory:",
+    "tidy.found-archive-one": "Found 1 match for \"{query}\"{note}. Tap it to archive:",
+    "tidy.found-archive-many": "Found {n} matches for \"{query}\"{note}. Tap one to archive:",
+    "tidy.found-cold-one": "Found 1 match for \"{query}\". Tap it to move to cold storage:",
+    "tidy.found-cold-many": "Found {n} matches for \"{query}\". Tap one to move to cold storage:",
+    "tidy.found-compact": "Found {n} matches for \"{query}\"{note}. Tap one to compact:",
+    "tidy.found-edit": "Found {n} matches for \"{query}\"{note}. Tap one to edit:",
+    "tidy.found-delete": "Found {n} matches for \"{query}\"{note}. Tap one to delete:",
+    "tidy.tier-active": "ACTIVE",
+    "tidy.tier-archive": "ARCHIVE",
+    "tidy.tier-cold": "COLD",
+    "tidy.tier-cold-storage": "COLD STORAGE",
+    "tidy.restore-to-file": "Restore to {file}?",
+    "tidy.restore": "Restore",
+    "tidy.from-cold": "cold storage",
+    "tidy.from-archive": "archive",
+    "tidy.restored-from": "Restored \"{section}\" from {from} → {to}. It is now in your active memory and will be included in all chats.",
+    "tidy.restore-failed": "Restore failed: {error}",
+    "tidy.unknown-error": "unknown error",
+    "tidy.search-failed": "Search failed: {error}",
+    "tidy.move-to-file": "Move to {file}?",
+    "tidy.archive-btn": "Archive",
+    "tidy.archived-from": "Archived \"{section}\" from {file}.",
+    "tidy.move-to-cold-q": "Move to cold storage?",
+    "tidy.move-to-cold-btn": "Move to Cold Storage",
+    "tidy.moved-to-cold": "Moved \"{section}\" to cold storage.{tutorial}",
+    "tidy.move-failed": "Move failed: {error}",
+    "tidy.searching-refs": "Searching all records for references to \"{query}\"...",
+    "tidy.searching-refs-archive": "Searching all records for references to \"{query}\" (including archive)...",
+    "tidy.no-mentions": "No records mention \"{query}\".{hint}",
+    "tidy.found-mentions-one": "Found 1 record mentioning \"{query}\":",
+    "tidy.found-mentions-many": "Found {n} records mentioning \"{query}\":",
+    "tidy.browsing": "Browsing {tier} › {file}…",
+    "tidy.browse-empty": "{tier} › {file} is empty.",
+    "tidy.browse-count-one": "{tier} › {file} — 1 record",
+    "tidy.browse-count-many": "{tier} › {file} — {n} records",
+    "tidy.browse-failed": "Browse failed: {error}",
+    "tidy.could-not-load-record": "Could not load record.",
+    "tidy.load-failed": "Load failed: {error}",
+    "tidy.restore-q": "Restore \"{section}\" to {file}?",
+    "tidy.to-active": "→ Active",
+    "tidy.to-archive": "→ Archive",
+    "tidy.to-cold": "→ Cold",
+    "tidy.restored-to-active-arrow": "Restored \"{section}\" → active memory.",
+    "tidy.restored-to-archive-arrow": "Restored \"{section}\" → archive.",
+    "tidy.col-name": "Name",
+    "tidy.col-size": "Size",
+    "tidy.browse-usage": "Usage: /browse [archive|cold] <people|loops|fragments|reflections>\n\nExamples: /browse people · /browse archive loops · /browse cold fragments\n\nTip: type /browse and use ↑/↓ arrows to pick from the list.",
+    "tidy.could-not-load-content": "(Could not load record content.)",
+    "tidy.delete": "Delete",
+    "tidy.restore-to-active-opt": "Restore to active",
+    "tidy.restore-to-archive-opt": "Restore to archive",
+    "tidy.use-in-chat": "Use in chat",
+    "tidy.restore-missing": "Restore failed: missing file ({file}) or section ({section})",
+    "tidy.dest-active": "active memory",
+    "tidy.dest-archive": "archive",
+    "tidy.restored-to": "\"{section}\" restored to {dest}.",
+    "tidy.save-empty": "Save failed: record cannot be empty.",
+    "tidy.saved-short": "Saved",
+    "tidy.save-failed": "Save failed: {error}",
+    "tidy.loaded-from-cold": "🔐 \"{section}\" loaded from cold storage — stays in chat until you tap clear.",
+    "tidy.cold-file-label": "[cold storage]",
+    "tidy.loading-cold": "Loading cold storage contents...",
+    "tidy.cold-empty": "Cold storage is empty. Use /deep or /deep-review to move records here.",
+    "tidy.cold-total-one": "Cold Storage — 1 record",
+    "tidy.cold-total-many": "Cold Storage — {n} records",
+    "tidy.group-people": "People",
+    "tidy.group-loops": "Loops",
+    "tidy.group-reflections": "Reflections",
+    "tidy.group-fragments": "Fragments",
+    "tidy.group-count-one": "{label} — 1 record",
+    "tidy.group-count-many": "{label} — {n} records",
+    "tidy.recall-tip": "Tip: type /recall [name] to search cold storage by content",
+    "tidy.cold-browse-failed": "Cold storage browse failed: {error}",
+    "tidy.searching-cold": "Searching cold storage for \"{query}\"...",
+    "tidy.no-cold-match": "No cold storage records match \"{query}\". Try /references {query} to search active and archive memory.",
+    "tidy.found-cold-records-one": "Found 1 cold storage record matching \"{query}\". Tap it to preview:",
+    "tidy.found-cold-records-many": "Found {n} cold storage records matching \"{query}\". Tap one to preview:",
+    "tidy.cold-search-failed": "Cold storage search failed: {error}",
+    "tidy.flush-none": "No journal entries older than {days} days found in reflections.md.",
+    "tidy.flush-moving-one": "Moving 1 entry to archive_reflections.md...",
+    "tidy.flush-moving-many": "Moving {n} entries to archive_reflections.md...",
+    "tidy.flush-archived-one": "Archived 1 entry to archive_reflections.md.",
+    "tidy.flush-archived-many": "Archived {n} entries to archive_reflections.md.",
+    "tidy.flush-failed-list": "⚠ {n} failed: {list}",
+    "tidy.flush-failed": "Flush failed: {error}",
+    "tidy.flush-confirm-one": "1 journal entry older than {days} days — move it to archive?\n\nEntry that will be moved:\n{list}",
+    "tidy.flush-confirm-many": "{n} journal entries older than {days} days — move all to archive?\n\nEntries that will be moved:\n{list}",
+    "tidy.flush-download-move": "Download zip + Move",
+    "tidy.flush-move-n": "Move {n} to archive",
+    "tidy.cancelled": "Cancelled.",
+    "tidy.audit-running-quick": "Running Quick audit on {scope}...",
+    "tidy.audit-failed": "Audit failed: {error}",
+    "tidy.audit-estimate-failed": "Could not estimate cost: {error}",
+    "tidy.audit-deep-confirm": "⚡ Run Deep scan?\n\nScope: {scope} · {records} records across {files} files\nEstimated cost: {cost} (cap: {cap})\n\nAdds Near-duplicates (Haiku-judged) and Name Mismatches (free, deterministic) on top of the Quick scan findings.",
+    "tidy.audit-large": "⚠ This is a large audit. Consider running /audit deep archived first to clean active+archive before scanning cold storage with /audit deep all.",
+    "tidy.audit-deep-cancelled": "Deep scan cancelled — no API call made.",
+    "tidy.audit-run-deep": "Run Deep scan",
+    "tidy.audit-run-deep-estimate": "Run Deep scan (estimate cost)",
+    "tidy.audit-running-deep": "Running Deep scan on {scope}...",
+    "tidy.audit-deep-failed": "Deep scan failed: {error}",
+    "tidy.audit-last": "Last audit: {time}",
+    "tidy.audit-first": "First audit on this memory.",
+    "tidy.audit-header-quick-one": "Memory audit (Quick scan, free) — 1 finding · scope: {scope}",
+    "tidy.audit-header-quick-many": "Memory audit (Quick scan, free) — {n} findings · scope: {scope}",
+    "tidy.audit-header-deep-one": "Memory audit (Deep scan) — 1 finding · scope: {scope}",
+    "tidy.audit-header-deep-many": "Memory audit (Deep scan) — {n} findings · scope: {scope}",
+    "tidy.audit-skipped": "{icon} {label} (skipped — Deep scan only)",
+    "tidy.cat.broken-characters": "Broken Characters",
+    "tidy.cat.format-violations": "Format Violations",
+    "tidy.cat.date-inconsistencies": "Date Inconsistencies",
+    "tidy.cat.duplicate-headers": "Duplicate Headers",
+    "tidy.cat.near-duplicates": "Near-duplicates",
+    "tidy.cat.name-mismatches": "Name Mismatches",
+    "tidy.cat.photo-issues": "Photo Issues",
+    "tidy.audit-copy": "  (copy {i} of {n})",
+    "tidy.audit-line": " — line {n}",
+    "tidy.audit-heading": "{file} → heading: \"{section}\"",
+    "tidy.audit-expected": "Expected: {value}",
+    "tidy.audit-header-vs-created": "Header date {header} ≠ Created {created}",
+    "tidy.audit-stale-due": "Open status with past Due ({due})",
+    "tidy.audit-dup-detail": "Same header appears in this file more than once. Open each copy and merge or delete.",
+    "tidy.audit-open-name": "Open: {name}",
+    "tidy.audit-open": "Open",
+    "tidy.audit-ignore": "Ignore",
+    "tidy.audit-ignored": "Ignored",
+    "tidy.audit-ignore-failed": "Could not save ignore: {error}",
+    "tidy.deleting": "Deleting…",
+    "tidy.deleted": "Deleted",
+    "tidy.audit-cannot-open": "Cannot open — missing file/section reference.",
+    "tidy.audit-open-manually": "Open {file} → {section} manually.",
+    "tidy.scanning-verbose": "Scanning {file} for verbose records...",
+    "tidy.no-verbose": "No verbose records found — memory looks tight.",
+    "tidy.compact-review-failed": "Compact review failed: {error}",
+    "tidy.compact-count-one": "1 verbose record found — tap Load to choose a compaction level",
+    "tidy.compact-count-many": "{n} verbose records found — tap Load on each to choose a compaction level",
+    "tidy.load": "Load",
+    "tidy.collapse": "▲ Collapse",
+    "tidy.smaller": "~{n}% smaller",
+    "tidy.compact-level": "Compaction level:",
+    "tidy.level-normal": "Normal",
+    "tidy.level-medium": "Medium",
+    "tidy.level-high": "High",
+    "tidy.level-warn-medium": "Older timeline entries will be collapsed into summaries. Review carefully.",
+    "tidy.level-warn-high": "⚠ Aggressive — strips to essentials only. Review every line before saving.",
+    "tidy.before": "BEFORE",
+    "tidy.after": "AFTER — edit below",
+    "tidy.could-not-load-original": "Could not load original.",
+    "tidy.no-compaction": "(No compaction needed at this level)",
+    "tidy.error": "Error: {error}",
+    "tidy.compacting-one": "Compacting 1 section...",
+    "tidy.compacting-many": "Compacting {n} sections...",
+    "tidy.compacted": "Compacted: {list} · {kb} KB saved from working memory",
+    "tidy.val-empty": "Cannot save empty content.",
+    "tidy.val-first-line": "First line must be the ## header with a name — e.g. \"## {title}\"",
+    "tidy.val-header-changed": "Header changed — keep \"## {title}\" as the first line",
+    "tidy.val-too-short": "Content looks too short — may have been accidentally cleared",
+    "tidy.tier-label-active": "Active",
+    "tidy.tier-label-archive": "Archive",
+    "tidy.tier-label-cold": "Cold Storage",
+    "tidy.move-to-tier": "Move to {tier}?",
+    "tidy.save-failed-short": "Save failed.",
+    "tidy.save-before-move-failed": "Save failed before move.",
+    "tidy.move-failed-short": "Move failed.",
+    "tidy.unsupported-move": "Unsupported tier transition.",
+    "tidy.moved-to-tier": "\"{section}\" moved to {tier}.",
+    "tidy.close-failed": "Couldn't close: {error}",
+    "tidy.reopen-failed": "Couldn't reopen: {error}",
+    "tidy.not-found": "\"{section}\" not found.",
+    "tidy.find-none": "No matches",
+    "tidy.find-pos": "{i} of {n} · \"{word}\"",
+    "tidy.health-stat": "**{active}K active + {archive}K archive · {pct}% of Claude's budget combined.**",
+    "tidy.health-intro-a": "📦 Your memory is starting to fill up — {stat}\n\nWhosWhoZoo's memory has three tiers — now's a good moment to meet the second one.\n\n  • Active — what's loaded into every chat\n  • Archive — older records, loaded only when 📦 Archive is ON\n  • Cold storage — searchable forever, never auto-loaded (we'll come back to this when you need it)\n\nWhen active fills up, you have a few ways to free space:\n\n  • /archive-review — AI suggests records to move into archive\n  • /compact-review — AI suggests verbose records you can tighten in place\n  • /browse people (or any file) — see all records sorted by size\n  • Open any record with /edit [name] and tap → Archive to move it manually\n\nNo rush. Run any of these when you have five minutes.",
+    "tidy.health-intro-ab": "📦 Your memory is filling up — {stat}\n\nYou've started archiving (good — that's the second tier). Now's a good moment to meet the third:\n\n  • Active + Archive — what you already know\n  • **Cold storage** — kept forever, searchable via /recall, never auto-loaded. Unlimited size.\n\nTwo paths from here:\n\n  • /archive-review — move more active records into archive\n  • /deep-review — move older archive records into cold storage\n\nTo inspect what you have: /browse archive people shows archived people sorted by size. From any /edit [name] modal, the → Cold button moves a record directly. They stay yours — /recall [name or topic] finds anything in cold storage instantly.",
+    "tidy.health-intro-b": "📦 You've got a substantial archive — {stat}\n\nYou've been archiving regularly. The third tier is what unblocks long-term growth:\n\n**Cold storage** — records you keep but never auto-load. Searchable via /recall [name or topic]. **Unlimited.**\n\nThree ways to start:\n\n  • /deep-review — AI surfaces archive records to move\n  • /browse archive people — see archived records sorted by size; pick the heaviest\n  • /edit [name] → tap → Cold to move one directly\n\nNothing is deleted. /recall brings it back; /restore [name] undoes a move.",
+    "tidy.nudge-stat": "{pct}% combined ({active}K active + {archive}K archive)",
+    "tidy.nudge-info-a": "📦 Memory at {stat}. /archive-review to surface candidates, or /browse to see records by size.",
+    "tidy.nudge-info-ab": "📦 Memory at {stat}. /archive-review for active → archive, or /deep-review to start moving archive → cold storage.",
+    "tidy.nudge-info-b": "📦 Memory at {stat}. /deep-review to move older archive items to cold storage. /browse archive to see them by size.",
+    "tidy.nudge-warn-a": "⚠ Memory at {stat}. Active is filling up — /archive-review or /compact-review to free space.",
+    "tidy.nudge-warn-ab": "⚠ Memory at {stat}. /archive-review and /deep-review both help. /restore [name] if you move something by mistake.",
+    "tidy.nudge-warn-b": "⚠ Memory at {stat}. Run /deep-review soon — combined is close to Claude's limit. /browse archive shows what's biggest.",
+    "tidy.nudge-crit-a": "🚨 Memory at {stat}. About to hit Claude's context limit. Run /archive-review to move records to archive now.",
+    "tidy.nudge-crit-ab": "🚨 Memory at {stat}. Turning Archive ON will exceed Claude's context window. Run /archive-review and /deep-review now.",
+    "tidy.nudge-crit-b": "🚨 Memory at {stat}. Turning Archive ON will exceed Claude's context window — your message will fail. Run /deep-review now.",
+    "everyday.saved-next": "Saved. Next update — {i} of {n}. Tap Save or tell me what to change.",
+    "everyday.saved-plain": "Saved.",
+    "everyday.op-warnings": " · ⚠ Op warnings: {list}",
+    "everyday.reopened-updated": "Reopened and updated — {file} ✓{warn}\n\n{summary}",
+    "everyday.saved-confirmed": "Saved confirmed — {file} ✓{warn}\n\n{summary}",
+    "everyday.saved-not-visible": "Saved — {file} (write landed but section not yet visible in read-back)",
+    "everyday.saved-unverified": "Saved — {file} (could not verify write, check your connection)",
+    "everyday.saved-no-readback": "Saved · could not verify KV read-back",
+    "everyday.saved-verified": "Saved and verified.",
+    "everyday.closed-loop-exists": "A closed loop named \"{title}\" already exists. You can open it to reopen or review it, or ask me to create a new list with a different name.",
+    "everyday.couldnt-save": "Couldn't save: {error}",
+    "everyday.couldnt-save-create": "Couldn't save: {error}\n\nAsk me to create a new record for {name} first, then I can add to it.",
+    "everyday.this-person": "this person",
+    "everyday.cancelled-nothing": "Cancelled — nothing saved.",
+    "everyday.cancelled-more": "Cancelled — nothing saved. Remaining proposed updates also discarded.",
+    "everyday.checklist-failed": "Couldn't update: {error}",
+    "everyday.delete-photo": "Delete photo",
+    "everyday.photo-r2-missing": "Photo storage (R2) is not configured on your worker.",
+    "everyday.upload-failed": "Upload failed: {error}",
+    "everyday.src-view": "🔗 View sources",
+    "everyday.src-checking": "🔗 Checking sources…",
+    "everyday.src-finding": "🔗 Finding sources…",
+    "everyday.src-relabeled-one": "The answer cited {names}, which isn't a record in your notes. These records match what it said — they may not be exactly where it came from.",
+    "everyday.src-relabeled-many": "The answer cited {names}, which aren't records in your notes. These records match what it said — they may not be exactly where it came from.",
+    "everyday.src-none": "No specific records were used for this response.",
+    "everyday.src-guessed": "No sources were cited with this answer. These records only match names it mentions — they may not be where it came from.",
+    "everyday.src-unverified-one": "Couldn't check one of these against your notes just now.",
+    "everyday.src-unverified-many": "Couldn't check {n} of these against your notes just now.",
+    "everyday.src-ambiguous": "The answer cited {names}, which doesn't point to a single record, so it can't tell which one was meant.",
+    "everyday.src-missing-one": "Cited by the answer but not found anywhere in your notes: {names}. Treat what it said about that record with caution.",
+    "everyday.src-missing-many": "Cited by the answer but not found anywhere in your notes: {names}. Treat what it said about those records with caution.",
+    "everyday.journal-usage": "Usage: /journal <your entry>\n\nOr hold the orb in conversation mode to start a voice journal session.",
+    "everyday.polishing": "Polishing entry...",
+    "everyday.journal-summary": "Journal entry · {summary}",
+    "everyday.journal-summary-date": "Journal entry · {date} {time}",
+    "everyday.cmd-partial": "Looks like you started typing a command. Type more characters and use ↑/↓ to pick from the menu, or /help for the full list.",
+    "everyday.cmd-unknown": "Unknown command: {cmd}\n\nType / and use ↑/↓ arrows to pick from the menu, or /help for the full list. If you meant to send \"{cmd}\" as text, remove the leading slash.",
+    "everyday.cache-new": "⚡ new session",
+    "everyday.analyzing-verbosity": "Analyzing \"{section}\" for verbosity...",
+    "everyday.updates-ready-many": "{n} memory updates ready — reviewing 1 of {n}. Tap Save or tell me what to change.",
+    "everyday.update-ready": "Memory update ready — tap Save or tell me what to change.",
 
     // ---- Photo UI ----
     "photo.strip.label":         "Photos ({n})",
@@ -1130,6 +1415,291 @@ const LOCALES = {
     "everyday.delete-warn-cold": "⚠ Registro en almacenamiento en frío — si lo eliminas, no se puede restaurar", // needs-review
     "everyday.loop-closed": "Tarea cerrada ✓", // needs-review
     "everyday.loop-reopened": "Tarea reabierta", // needs-review
+    "tidy.archive-ignored-title": "Ignorados del archivo", // needs-review
+    "tidy.deep-ignored-title": "Ignorados del almacenamiento en frío", // needs-review
+    "tidy.audit-ignored-title": "Ignorados de la auditoría", // needs-review
+    "tidy.archive-ignored-empty": "Todavía no has descartado nada. Usa /archive-review y toca Omitir en cualquier sugerencia para añadirla aquí.", // needs-review
+    "tidy.deep-ignored-empty": "Todavía no has descartado nada. Usa /deep-review y toca Omitir en cualquier sugerencia para añadirla aquí.", // needs-review
+    "tidy.audit-ignored-empty": "Todavía no has descartado nada. Usa /audit y luego toca Ignorar en cualquier hallazgo para añadirlo aquí.", // needs-review
+    "tidy.ignored-count-one": "{title} (1 entrada)", // needs-review
+    "tidy.ignored-count-many": "{title} ({n} entradas)", // needs-review
+    "tidy.auto-pruned": " · se limpiaron automáticamente {n} entradas huérfanas", // needs-review
+    "tidy.ignored-load-failed": "No se pudo cargar la lista de ignorados: {error}", // needs-review
+    "tidy.unignore": "Dejar de ignorar", // needs-review
+    "tidy.removed": "Quitado", // needs-review
+    "tidy.unignore-failed": "No se pudo dejar de ignorar: {error}", // needs-review
+    "tidy.prune-ghosts": "Limpiar huérfanos", // needs-review
+    "tidy.pruned-kept": "Se limpiaron {n} entradas huérfanas · quedan {kept}.", // needs-review
+    "tidy.pruned": "Se limpiaron {n} entradas huérfanas.", // needs-review
+    "tidy.prune-failed": "No se pudo limpiar: {error}", // needs-review
+    "tidy.analyzing": "Analizando {label}...", // needs-review
+    "tidy.analyzing-cold": "Analizando {label} en busca de registros para el almacenamiento en frío...", // needs-review
+    "tidy.label-all-files": "todos los archivos de memoria", // needs-review
+    "tidy.label-all-archive": "todos los archivos archivados", // needs-review
+    "tidy.label-deep": "a fondo", // needs-review
+    "tidy.no-archive-candidates": "No se encontraron registros para archivar.", // needs-review
+    "tidy.no-cold-candidates": "No se encontraron registros para el almacenamiento en frío.", // needs-review
+    "tidy.archive-review-failed": "La revisión del archivo falló: {error}", // needs-review
+    "tidy.deep-review-failed": "La revisión del almacenamiento en frío falló: {error}", // needs-review
+    "tidy.candidates-found-one": "1 sugerencia encontrada — desplázate para revisarlas todas antes de elegir", // needs-review
+    "tidy.candidates-found-many": "{n} sugerencias encontradas — desplázate para revisarlas todas antes de elegir", // needs-review
+    "tidy.candidates-left-one": "1 sugerencia — desplázate para revisarlas todas antes de elegir", // needs-review
+    "tidy.candidates-left-many": "{n} sugerencias — desplázate para revisarlas todas antes de elegir", // needs-review
+    "tidy.select-all": "{file} — seleccionar los {n}", // needs-review
+    "tidy.view": "Ver", // needs-review
+    "tidy.hide": "Ocultar", // needs-review
+    "tidy.skip": "Omitir", // needs-review
+    "tidy.loading": "Cargando...", // needs-review
+    "tidy.archiving-one": "Archivando 1 elemento...", // needs-review
+    "tidy.archiving-many": "Archivando {n} elementos...", // needs-review
+    "tidy.archived-list": "Archivados: {list}", // needs-review
+    "tidy.failed-list": "⚠ Fallaron: {list}", // needs-review
+    "tidy.archive-failed": "No se pudo archivar: {error}", // needs-review
+    "tidy.moving-cold-one": "Moviendo 1 elemento al almacenamiento en frío...", // needs-review
+    "tidy.moving-cold-many": "Moviendo {n} elementos al almacenamiento en frío...", // needs-review
+    "tidy.moved-cold-list": "Movidos al almacenamiento en frío: {list}.", // needs-review
+    "tidy.cold-tutorial-one": " Usa /recall para encontrarlo o /restore para recuperarlo. La insignia 🔐 de la cabecera muestra cuántos registros tienes en el almacenamiento en frío y, al tocarla, los muestra todos.", // needs-review
+    "tidy.cold-tutorial-many": " Usa /recall para encontrarlos o /restore para recuperar alguno. La insignia 🔐 de la cabecera muestra cuántos registros tienes en el almacenamiento en frío y, al tocarla, los muestra todos.", // needs-review
+    "tidy.cold-move-hiccup": "⚠ {names} no se movió — no se cambió ni se perdió nada. Es un fallo temporal del almacenamiento (Cloudflare KV a veces tarda en confirmar una escritura). Vuelve a ejecutar /deep y selecciónalo: esta vez funcionará.", // needs-review
+    "tidy.error-detail": " Detalle del error: {detail}", // needs-review
+    "tidy.cold-move-failed": "No se pudo mover al almacenamiento en frío: {error}", // needs-review
+    "tidy.searching": "Buscando «{query}»...", // needs-review
+    "tidy.searching-incl-archive": "Buscando «{query}» (incluido el archivo)...", // needs-review
+    "tidy.searching-archived": "Buscando «{query}» en el archivo y el almacenamiento en frío...", // needs-review
+    "tidy.searching-all-tiers": "Buscando «{query}» en todos los niveles...", // needs-review
+    "tidy.no-archived-match": "Ningún título archivado coincide con «{query}». Prueba /references {query} para buscar en el contenido.", // needs-review
+    "tidy.no-heading": "Ningún título de registro coincide con «{query}». Prueba /references {query} para buscar en el contenido.", // needs-review
+    "tidy.no-heading-archive": "Ningún título de registro coincide con «{query}». Para buscar en el contenido prueba /references {query} · para una revisión por criterios prueba /archive-review fragments deep {query}", // needs-review
+    "tidy.no-heading-content": "Ningún título de registro coincide con «{query}». Prueba /references {query} para buscar en el contenido de los registros.{hint}", // needs-review
+    "tidy.archive-hint": " · activa 📦 Archivo para incluir registros antiguos, o usa /recall para buscar en el almacenamiento en frío", // needs-review
+    "tidy.fallback-note": " (ningún título coincide — se muestran coincidencias en el contenido)", // needs-review
+    "tidy.found-restore-one": "1 coincidencia para «{query}». Tócala para devolverla a la memoria activa:", // needs-review
+    "tidy.found-restore-many": "{n} coincidencias para «{query}». Toca una para devolverla a la memoria activa:", // needs-review
+    "tidy.found-archive-one": "1 coincidencia para «{query}»{note}. Tócala para archivarla:", // needs-review
+    "tidy.found-archive-many": "{n} coincidencias para «{query}»{note}. Toca una para archivarla:", // needs-review
+    "tidy.found-cold-one": "1 coincidencia para «{query}». Tócala para moverla al almacenamiento en frío:", // needs-review
+    "tidy.found-cold-many": "{n} coincidencias para «{query}». Toca una para moverla al almacenamiento en frío:", // needs-review
+    "tidy.found-compact": "{n} coincidencias para «{query}»{note}. Toca una para compactarla:", // needs-review
+    "tidy.found-edit": "{n} coincidencias para «{query}»{note}. Toca una para editarla:", // needs-review
+    "tidy.found-delete": "{n} coincidencias para «{query}»{note}. Toca una para eliminarla:", // needs-review
+    "tidy.tier-active": "ACTIVO", // needs-review
+    "tidy.tier-archive": "ARCHIVO", // needs-review
+    "tidy.tier-cold": "FRÍO", // needs-review
+    "tidy.tier-cold-storage": "ALMACENAMIENTO EN FRÍO", // needs-review
+    "tidy.restore-to-file": "¿Restaurar en {file}?", // needs-review
+    "tidy.restore": "Restaurar", // needs-review
+    "tidy.from-cold": "el almacenamiento en frío", // needs-review
+    "tidy.from-archive": "el archivo", // needs-review
+    "tidy.restored-from": "«{section}» se restauró desde {from} → {to}. Ya está en tu memoria activa y se incluirá en todos los chats.", // needs-review
+    "tidy.restore-failed": "No se pudo restaurar: {error}", // needs-review
+    "tidy.unknown-error": "error desconocido", // needs-review
+    "tidy.search-failed": "La búsqueda falló: {error}", // needs-review
+    "tidy.move-to-file": "¿Mover a {file}?", // needs-review
+    "tidy.archive-btn": "Archivar", // needs-review
+    "tidy.archived-from": "«{section}» se archivó desde {file}.", // needs-review
+    "tidy.move-to-cold-q": "¿Mover al almacenamiento en frío?", // needs-review
+    "tidy.move-to-cold-btn": "Mover al almacenamiento en frío", // needs-review
+    "tidy.moved-to-cold": "«{section}» se movió al almacenamiento en frío.{tutorial}", // needs-review
+    "tidy.move-failed": "No se pudo mover: {error}", // needs-review
+    "tidy.searching-refs": "Buscando menciones de «{query}» en todos los registros...", // needs-review
+    "tidy.searching-refs-archive": "Buscando menciones de «{query}» en todos los registros (incluido el archivo)...", // needs-review
+    "tidy.no-mentions": "Ningún registro menciona «{query}».{hint}", // needs-review
+    "tidy.found-mentions-one": "1 registro menciona «{query}»:", // needs-review
+    "tidy.found-mentions-many": "{n} registros mencionan «{query}»:", // needs-review
+    "tidy.browsing": "Explorando {tier} › {file}…", // needs-review
+    "tidy.browse-empty": "{tier} › {file} está vacío.", // needs-review
+    "tidy.browse-count-one": "{tier} › {file} — 1 registro", // needs-review
+    "tidy.browse-count-many": "{tier} › {file} — {n} registros", // needs-review
+    "tidy.browse-failed": "No se pudo explorar: {error}", // needs-review
+    "tidy.could-not-load-record": "No se pudo cargar el registro.", // needs-review
+    "tidy.load-failed": "No se pudo cargar: {error}", // needs-review
+    "tidy.restore-q": "¿Restaurar «{section}» en {file}?", // needs-review
+    "tidy.to-active": "→ Activa", // needs-review
+    "tidy.to-archive": "→ Archivo", // needs-review
+    "tidy.to-cold": "→ Frío", // needs-review
+    "tidy.restored-to-active-arrow": "«{section}» restaurado → memoria activa.", // needs-review
+    "tidy.restored-to-archive-arrow": "«{section}» restaurado → archivo.", // needs-review
+    "tidy.col-name": "Nombre", // needs-review
+    "tidy.col-size": "Tamaño", // needs-review
+    "tidy.browse-usage": "Uso: /browse [archive|cold] <people|loops|fragments|reflections>\n\nEjemplos: /browse people · /browse archive loops · /browse cold fragments\n\nConsejo: escribe /browse y usa las flechas ↑/↓ para elegir de la lista.", // needs-review
+    "tidy.could-not-load-content": "(No se pudo cargar el contenido del registro.)", // needs-review
+    "tidy.delete": "Eliminar", // needs-review
+    "tidy.restore-to-active-opt": "Restaurar en la memoria activa", // needs-review
+    "tidy.restore-to-archive-opt": "Restaurar en el archivo", // needs-review
+    "tidy.use-in-chat": "Usar en el chat", // needs-review
+    "tidy.restore-missing": "No se pudo restaurar: falta el archivo ({file}) o la sección ({section})", // needs-review
+    "tidy.dest-active": "la memoria activa", // needs-review
+    "tidy.dest-archive": "el archivo", // needs-review
+    "tidy.restored-to": "«{section}» se restauró en {dest}.", // needs-review
+    "tidy.save-empty": "No se pudo guardar: el registro no puede estar vacío.", // needs-review
+    "tidy.saved-short": "Guardado", // needs-review
+    "tidy.save-failed": "No se pudo guardar: {error}", // needs-review
+    "tidy.loaded-from-cold": "🔐 «{section}» se cargó desde el almacenamiento en frío — se queda en el chat hasta que toques borrar.", // needs-review
+    "tidy.cold-file-label": "[almacenamiento en frío]", // needs-review
+    "tidy.loading-cold": "Cargando el almacenamiento en frío...", // needs-review
+    "tidy.cold-empty": "El almacenamiento en frío está vacío. Usa /deep o /deep-review para mover registros aquí.", // needs-review
+    "tidy.cold-total-one": "Almacenamiento en frío — 1 registro", // needs-review
+    "tidy.cold-total-many": "Almacenamiento en frío — {n} registros", // needs-review
+    "tidy.group-people": "Personas", // needs-review
+    "tidy.group-loops": "Tareas", // needs-review
+    "tidy.group-reflections": "Reflexiones", // needs-review
+    "tidy.group-fragments": "Fragmentos", // needs-review
+    "tidy.group-count-one": "{label} — 1 registro", // needs-review
+    "tidy.group-count-many": "{label} — {n} registros", // needs-review
+    "tidy.recall-tip": "Consejo: escribe /recall [nombre] para buscar por contenido en el almacenamiento en frío", // needs-review
+    "tidy.cold-browse-failed": "No se pudo explorar el almacenamiento en frío: {error}", // needs-review
+    "tidy.searching-cold": "Buscando «{query}» en el almacenamiento en frío...", // needs-review
+    "tidy.no-cold-match": "Ningún registro del almacenamiento en frío coincide con «{query}». Prueba /references {query} para buscar en la memoria activa y el archivo.", // needs-review
+    "tidy.found-cold-records-one": "1 registro del almacenamiento en frío coincide con «{query}». Tócalo para verlo:", // needs-review
+    "tidy.found-cold-records-many": "{n} registros del almacenamiento en frío coinciden con «{query}». Toca uno para verlo:", // needs-review
+    "tidy.cold-search-failed": "La búsqueda en el almacenamiento en frío falló: {error}", // needs-review
+    "tidy.flush-none": "No hay entradas de diario de más de {days} días en reflections.md.", // needs-review
+    "tidy.flush-moving-one": "Moviendo 1 entrada a archive_reflections.md...", // needs-review
+    "tidy.flush-moving-many": "Moviendo {n} entradas a archive_reflections.md...", // needs-review
+    "tidy.flush-archived-one": "1 entrada archivada en archive_reflections.md.", // needs-review
+    "tidy.flush-archived-many": "{n} entradas archivadas en archive_reflections.md.", // needs-review
+    "tidy.flush-failed-list": "⚠ {n} fallaron: {list}", // needs-review
+    "tidy.flush-failed": "No se pudieron mover las entradas: {error}", // needs-review
+    "tidy.flush-confirm-one": "1 entrada de diario de más de {days} días — ¿moverla al archivo?\n\nEntrada que se moverá:\n{list}", // needs-review
+    "tidy.flush-confirm-many": "{n} entradas de diario de más de {days} días — ¿moverlas todas al archivo?\n\nEntradas que se moverán:\n{list}", // needs-review
+    "tidy.flush-download-move": "Descargar zip + Mover", // needs-review
+    "tidy.flush-move-n": "Mover {n} al archivo", // needs-review
+    "tidy.cancelled": "Cancelado.", // needs-review
+    "tidy.audit-running-quick": "Ejecutando la auditoría rápida en {scope}...", // needs-review
+    "tidy.audit-failed": "La auditoría falló: {error}", // needs-review
+    "tidy.audit-estimate-failed": "No se pudo estimar el coste: {error}", // needs-review
+    "tidy.audit-deep-confirm": "⚡ ¿Ejecutar el análisis a fondo?\n\nAlcance: {scope} · {records} registros en {files} archivos\nCoste estimado: {cost} (límite: {cap})\n\nAñade Casi duplicados (evaluados por Haiku) y Nombres que no coinciden (gratis, sin IA) a lo que encuentra el análisis rápido.", // needs-review
+    "tidy.audit-large": "⚠ Es una auditoría grande. Plantéate ejecutar primero /audit deep archived para limpiar la memoria activa y el archivo antes de revisar el almacenamiento en frío con /audit deep all.", // needs-review
+    "tidy.audit-deep-cancelled": "Análisis a fondo cancelado — no se hizo ninguna llamada a la API.", // needs-review
+    "tidy.audit-run-deep": "Ejecutar análisis a fondo", // needs-review
+    "tidy.audit-run-deep-estimate": "Ejecutar análisis a fondo (estimar coste)", // needs-review
+    "tidy.audit-running-deep": "Ejecutando el análisis a fondo en {scope}...", // needs-review
+    "tidy.audit-deep-failed": "El análisis a fondo falló: {error}", // needs-review
+    "tidy.audit-last": "Última auditoría: {time}", // needs-review
+    "tidy.audit-first": "Primera auditoría de esta memoria.", // needs-review
+    "tidy.audit-header-quick-one": "Auditoría de memoria (análisis rápido, gratis) — 1 hallazgo · alcance: {scope}", // needs-review
+    "tidy.audit-header-quick-many": "Auditoría de memoria (análisis rápido, gratis) — {n} hallazgos · alcance: {scope}", // needs-review
+    "tidy.audit-header-deep-one": "Auditoría de memoria (análisis a fondo) — 1 hallazgo · alcance: {scope}", // needs-review
+    "tidy.audit-header-deep-many": "Auditoría de memoria (análisis a fondo) — {n} hallazgos · alcance: {scope}", // needs-review
+    "tidy.audit-skipped": "{icon} {label} (omitido — solo en el análisis a fondo)", // needs-review
+    "tidy.cat.broken-characters": "Caracteres dañados", // needs-review
+    "tidy.cat.format-violations": "Errores de formato", // needs-review
+    "tidy.cat.date-inconsistencies": "Fechas incoherentes", // needs-review
+    "tidy.cat.duplicate-headers": "Títulos duplicados", // needs-review
+    "tidy.cat.near-duplicates": "Casi duplicados", // needs-review
+    "tidy.cat.name-mismatches": "Nombres que no coinciden", // needs-review
+    "tidy.cat.photo-issues": "Problemas con fotos", // needs-review
+    "tidy.audit-copy": "  (copia {i} de {n})", // needs-review
+    "tidy.audit-line": " — línea {n}", // needs-review
+    "tidy.audit-heading": "{file} → título: «{section}»", // needs-review
+    "tidy.audit-expected": "Se esperaba: {value}", // needs-review
+    "tidy.audit-header-vs-created": "Fecha del título {header} ≠ Creado {created}", // needs-review
+    "tidy.audit-stale-due": "Sigue abierto con fecha límite pasada ({due})", // needs-review
+    "tidy.audit-dup-detail": "El mismo título aparece más de una vez en este archivo. Abre cada copia y combínalas o elimina las sobrantes.", // needs-review
+    "tidy.audit-open-name": "Abrir: {name}", // needs-review
+    "tidy.audit-open": "Abrir", // needs-review
+    "tidy.audit-ignore": "Ignorar", // needs-review
+    "tidy.audit-ignored": "Ignorado", // needs-review
+    "tidy.audit-ignore-failed": "No se pudo guardar como ignorado: {error}", // needs-review
+    "tidy.deleting": "Eliminando…", // needs-review
+    "tidy.deleted": "Eliminado", // needs-review
+    "tidy.audit-cannot-open": "No se puede abrir — falta la referencia del archivo o la sección.", // needs-review
+    "tidy.audit-open-manually": "Abre {file} → {section} a mano.", // needs-review
+    "tidy.scanning-verbose": "Buscando registros extensos en {file}...", // needs-review
+    "tidy.no-verbose": "No hay registros extensos — la memoria está bien compacta.", // needs-review
+    "tidy.compact-review-failed": "La revisión de compactación falló: {error}", // needs-review
+    "tidy.compact-count-one": "1 registro extenso encontrado — toca Cargar para elegir el nivel de compactación", // needs-review
+    "tidy.compact-count-many": "{n} registros extensos encontrados — toca Cargar en cada uno para elegir el nivel de compactación", // needs-review
+    "tidy.load": "Cargar", // needs-review
+    "tidy.collapse": "▲ Contraer", // needs-review
+    "tidy.smaller": "~{n}% más corto", // needs-review
+    "tidy.compact-level": "Nivel de compactación:", // needs-review
+    "tidy.level-normal": "Normal", // needs-review
+    "tidy.level-medium": "Medio", // needs-review
+    "tidy.level-high": "Alto", // needs-review
+    "tidy.level-warn-medium": "Las entradas antiguas de la cronología se resumirán. Revísalo con cuidado.", // needs-review
+    "tidy.level-warn-high": "⚠ Agresivo — deja solo lo esencial. Revisa cada línea antes de guardar.", // needs-review
+    "tidy.before": "ANTES", // needs-review
+    "tidy.after": "DESPUÉS — edita abajo", // needs-review
+    "tidy.could-not-load-original": "No se pudo cargar el original.", // needs-review
+    "tidy.no-compaction": "(No hace falta compactar en este nivel)", // needs-review
+    "tidy.error": "Error: {error}", // needs-review
+    "tidy.compacting-one": "Compactando 1 sección...", // needs-review
+    "tidy.compacting-many": "Compactando {n} secciones...", // needs-review
+    "tidy.compacted": "Compactados: {list} · {kb} KB menos en la memoria de trabajo", // needs-review
+    "tidy.val-empty": "No se puede guardar un contenido vacío.", // needs-review
+    "tidy.val-first-line": "La primera línea debe ser el título ## con un nombre — p. ej. «## {title}»", // needs-review
+    "tidy.val-header-changed": "El título ha cambiado — deja «## {title}» como primera línea", // needs-review
+    "tidy.val-too-short": "El contenido parece demasiado corto — puede que se haya borrado sin querer", // needs-review
+    "tidy.tier-label-active": "Activa", // needs-review
+    "tidy.tier-label-archive": "Archivo", // needs-review
+    "tidy.tier-label-cold": "Almacenamiento en frío", // needs-review
+    "tidy.move-to-tier": "¿Mover a {tier}?", // needs-review
+    "tidy.save-failed-short": "No se pudo guardar.", // needs-review
+    "tidy.save-before-move-failed": "No se pudo guardar antes de mover.", // needs-review
+    "tidy.move-failed-short": "No se pudo mover.", // needs-review
+    "tidy.unsupported-move": "Este cambio de nivel no está disponible.", // needs-review
+    "tidy.moved-to-tier": "«{section}» se movió a {tier}.", // needs-review
+    "tidy.close-failed": "No se pudo cerrar: {error}", // needs-review
+    "tidy.reopen-failed": "No se pudo reabrir: {error}", // needs-review
+    "tidy.not-found": "No se encontró «{section}».", // needs-review
+    "tidy.find-none": "Sin coincidencias", // needs-review
+    "tidy.find-pos": "{i} de {n} · «{word}»", // needs-review
+    "tidy.health-stat": "**{active}K activa + {archive}K archivo · {pct}% del presupuesto de Claude en total.**", // needs-review
+    "tidy.health-intro-a": "📦 Tu memoria empieza a llenarse — {stat}\n\nLa memoria de WhosWhoZoo tiene tres niveles — es buen momento para conocer el segundo.\n\n  • Activa — lo que se carga en cada chat\n  • Archivo — registros antiguos, que solo se cargan con 📦 Archivo activado\n  • Almacenamiento en frío — se puede buscar siempre, nunca se carga solo (volveremos a esto cuando lo necesites)\n\nCuando la memoria activa se llena, tienes varias formas de hacer sitio:\n\n  • /archive-review — la IA sugiere registros para pasar al archivo\n  • /compact-review — la IA sugiere registros extensos que puedes acortar\n  • /browse people (o cualquier archivo) — ve todos los registros ordenados por tamaño\n  • Abre cualquier registro con /edit [nombre] y toca → Archivo para moverlo a mano\n\nSin prisa. Hazlo cuando tengas cinco minutos.", // needs-review
+    "tidy.health-intro-ab": "📦 Tu memoria se está llenando — {stat}\n\nYa has empezado a archivar (bien — ese es el segundo nivel). Es buen momento para conocer el tercero:\n\n  • Activa + Archivo — lo que ya conoces\n  • **Almacenamiento en frío** — se guarda para siempre, se busca con /recall, nunca se carga solo. Sin límite de tamaño.\n\nDos caminos desde aquí:\n\n  • /archive-review — pasa más registros activos al archivo\n  • /deep-review — pasa registros antiguos del archivo al almacenamiento en frío\n\nPara ver lo que tienes: /browse archive people muestra las personas archivadas ordenadas por tamaño. Desde cualquier ventana de /edit [nombre], el botón → Frío mueve un registro directamente. Siguen siendo tuyos — /recall [nombre o tema] encuentra al instante cualquier cosa en el almacenamiento en frío.", // needs-review
+    "tidy.health-intro-b": "📦 Ya tienes un archivo considerable — {stat}\n\nHas ido archivando con regularidad. El tercer nivel es lo que permite seguir creciendo a largo plazo:\n\n**Almacenamiento en frío** — registros que conservas pero que nunca se cargan solos. Se buscan con /recall [nombre o tema]. **Sin límite.**\n\nTres formas de empezar:\n\n  • /deep-review — la IA señala registros del archivo para mover\n  • /browse archive people — ve los registros archivados ordenados por tamaño y elige los más grandes\n  • /edit [nombre] → toca → Frío para mover uno directamente\n\nNo se borra nada. /recall lo recupera; /restore [nombre] deshace un movimiento.", // needs-review
+    "tidy.nudge-stat": "{pct}% en total ({active}K activa + {archive}K archivo)", // needs-review
+    "tidy.nudge-info-a": "📦 Memoria al {stat}. Usa /archive-review para ver sugerencias, o /browse para ver los registros por tamaño.", // needs-review
+    "tidy.nudge-info-ab": "📦 Memoria al {stat}. /archive-review para pasar de activa → archivo, o /deep-review para empezar a pasar del archivo → almacenamiento en frío.", // needs-review
+    "tidy.nudge-info-b": "📦 Memoria al {stat}. /deep-review para pasar lo más antiguo del archivo al almacenamiento en frío. /browse archive para verlo por tamaño.", // needs-review
+    "tidy.nudge-warn-a": "⚠ Memoria al {stat}. La memoria activa se está llenando — usa /archive-review o /compact-review para hacer sitio.", // needs-review
+    "tidy.nudge-warn-ab": "⚠ Memoria al {stat}. /archive-review y /deep-review ayudan. Usa /restore [nombre] si mueves algo por error.", // needs-review
+    "tidy.nudge-warn-b": "⚠ Memoria al {stat}. Ejecuta /deep-review pronto — el total está cerca del límite de Claude. /browse archive muestra lo más grande.", // needs-review
+    "tidy.nudge-crit-a": "🚨 Memoria al {stat}. A punto de llegar al límite de contexto de Claude. Ejecuta ya /archive-review para pasar registros al archivo.", // needs-review
+    "tidy.nudge-crit-ab": "🚨 Memoria al {stat}. Si activas el Archivo, se superará la ventana de contexto de Claude. Ejecuta ya /archive-review y /deep-review.", // needs-review
+    "tidy.nudge-crit-b": "🚨 Memoria al {stat}. Si activas el Archivo, se superará la ventana de contexto de Claude y tu mensaje fallará. Ejecuta ya /deep-review.", // needs-review
+    "everyday.saved-next": "Guardado. Siguiente cambio — {i} de {n}. Toca Guardar o dime qué cambiar.", // needs-review
+    "everyday.saved-plain": "Guardado.", // needs-review
+    "everyday.op-warnings": " · ⚠ Avisos: {list}", // needs-review
+    "everyday.reopened-updated": "Reabierto y actualizado — {file} ✓{warn}\n\n{summary}", // needs-review
+    "everyday.saved-confirmed": "Guardado y comprobado — {file} ✓{warn}\n\n{summary}", // needs-review
+    "everyday.saved-not-visible": "Guardado — {file} (se guardó, pero la sección aún no aparece al volver a leerla)", // needs-review
+    "everyday.saved-unverified": "Guardado — {file} (no se pudo comprobar; revisa tu conexión)", // needs-review
+    "everyday.saved-no-readback": "Guardado · no se pudo comprobar volviendo a leer", // needs-review
+    "everyday.saved-verified": "Guardado y comprobado.", // needs-review
+    "everyday.closed-loop-exists": "Ya existe una tarea cerrada llamada «{title}». Puedes abrirla para reabrirla o revisarla, o pedirme que cree una lista nueva con otro nombre.", // needs-review
+    "everyday.couldnt-save": "No se pudo guardar: {error}", // needs-review
+    "everyday.couldnt-save-create": "No se pudo guardar: {error}\n\nPídeme primero que cree un registro nuevo para {name} y luego podré añadirle cosas.", // needs-review
+    "everyday.this-person": "esta persona", // needs-review
+    "everyday.cancelled-nothing": "Cancelado — no se guardó nada.", // needs-review
+    "everyday.cancelled-more": "Cancelado — no se guardó nada. También se descartaron los demás cambios propuestos.", // needs-review
+    "everyday.checklist-failed": "No se pudo actualizar: {error}", // needs-review
+    "everyday.delete-photo": "Eliminar foto", // needs-review
+    "everyday.photo-r2-missing": "El almacenamiento de fotos (R2) no está configurado en tu worker.", // needs-review
+    "everyday.upload-failed": "No se pudo subir: {error}", // needs-review
+    "everyday.src-view": "🔗 Ver fuentes", // needs-review
+    "everyday.src-checking": "🔗 Comprobando fuentes…", // needs-review
+    "everyday.src-finding": "🔗 Buscando fuentes…", // needs-review
+    "everyday.src-relabeled-one": "La respuesta citó {names}, que no es un registro de tus notas. Estos registros coinciden con lo que dijo — puede que no sean exactamente de donde salió.", // needs-review
+    "everyday.src-relabeled-many": "La respuesta citó {names}, que no son registros de tus notas. Estos registros coinciden con lo que dijo — puede que no sean exactamente de donde salió.", // needs-review
+    "everyday.src-none": "Esta respuesta no usó ningún registro concreto.", // needs-review
+    "everyday.src-guessed": "Esta respuesta no citó fuentes. Estos registros solo coinciden con nombres que menciona — puede que no sean de donde salió.", // needs-review
+    "everyday.src-unverified-one": "Ahora mismo no se pudo comprobar uno de estos con tus notas.", // needs-review
+    "everyday.src-unverified-many": "Ahora mismo no se pudieron comprobar {n} de estos con tus notas.", // needs-review
+    "everyday.src-ambiguous": "La respuesta citó {names}, que no apunta a un único registro, así que no se sabe a cuál se refería.", // needs-review
+    "everyday.src-missing-one": "La respuesta citó este registro, pero no aparece en tus notas: {names}. Toma con cautela lo que dijo sobre él.", // needs-review
+    "everyday.src-missing-many": "La respuesta citó estos registros, pero no aparecen en tus notas: {names}. Toma con cautela lo que dijo sobre ellos.", // needs-review
+    "everyday.journal-usage": "Uso: /journal <tu entrada>\n\nO mantén pulsado el orbe en el modo conversación para empezar un diario por voz.", // needs-review
+    "everyday.polishing": "Puliendo la entrada...", // needs-review
+    "everyday.journal-summary": "Entrada de diario · {summary}", // needs-review
+    "everyday.journal-summary-date": "Entrada de diario · {date} {time}", // needs-review
+    "everyday.cmd-partial": "Parece que empezaste a escribir un comando. Escribe algunas letras más y usa ↑/↓ para elegir del menú, o /help para ver la lista completa.", // needs-review
+    "everyday.cmd-unknown": "Comando desconocido: {cmd}\n\nEscribe / y usa las flechas ↑/↓ para elegir del menú, o /help para ver la lista completa. Si querías enviar «{cmd}» como texto, quita la barra del principio.", // needs-review
+    "everyday.cache-new": "⚡ sesión nueva", // needs-review
+    "everyday.analyzing-verbosity": "Analizando si «{section}» es demasiado extenso...", // needs-review
+    "everyday.updates-ready-many": "{n} cambios de memoria listos — revisando 1 de {n}. Toca Guardar o dime qué cambiar.", // needs-review
+    "everyday.update-ready": "Cambio de memoria listo — toca Guardar o dime qué cambiar.", // needs-review
 
     // ---- Photo UI ----
     "photo.strip.label":         "Fotos ({n})", // needs-review
@@ -1692,6 +2262,291 @@ const LOCALES = {
     "everyday.delete-warn-cold": "⚠ Enregistrement du stockage à froid — impossible de le restaurer s'il est supprimé", // needs-review
     "everyday.loop-closed": "Boucle fermée ✓", // needs-review
     "everyday.loop-reopened": "Boucle rouverte", // needs-review
+    "tidy.archive-ignored-title": "Ignorés de l'archive", // needs-review
+    "tidy.deep-ignored-title": "Ignorés du stockage à froid", // needs-review
+    "tidy.audit-ignored-title": "Ignorés de l'audit", // needs-review
+    "tidy.archive-ignored-empty": "Rien d'écarté pour l'instant. Utilisez /archive-review et touchez Passer sur une suggestion pour l'ajouter ici.", // needs-review
+    "tidy.deep-ignored-empty": "Rien d'écarté pour l'instant. Utilisez /deep-review et touchez Passer sur une suggestion pour l'ajouter ici.", // needs-review
+    "tidy.audit-ignored-empty": "Rien d'écarté pour l'instant. Utilisez /audit, puis touchez Ignorer sur un résultat pour l'ajouter ici.", // needs-review
+    "tidy.ignored-count-one": "{title} (1 entrée)", // needs-review
+    "tidy.ignored-count-many": "{title} ({n} entrées)", // needs-review
+    "tidy.auto-pruned": " · {n} entrées orphelines nettoyées automatiquement", // needs-review
+    "tidy.ignored-load-failed": "Impossible de charger la liste des éléments ignorés : {error}", // needs-review
+    "tidy.unignore": "Ne plus ignorer", // needs-review
+    "tidy.removed": "Retiré", // needs-review
+    "tidy.unignore-failed": "Impossible de retirer de la liste des éléments ignorés : {error}", // needs-review
+    "tidy.prune-ghosts": "Nettoyer les orphelins", // needs-review
+    "tidy.pruned-kept": "{n} entrées orphelines nettoyées · il en reste {kept}.", // needs-review
+    "tidy.pruned": "{n} entrées orphelines nettoyées.", // needs-review
+    "tidy.prune-failed": "Échec du nettoyage : {error}", // needs-review
+    "tidy.analyzing": "Analyse de {label}...", // needs-review
+    "tidy.analyzing-cold": "Analyse de {label} pour trouver des enregistrements à passer au stockage à froid...", // needs-review
+    "tidy.label-all-files": "tous les fichiers de mémoire", // needs-review
+    "tidy.label-all-archive": "tous les fichiers d'archive", // needs-review
+    "tidy.label-deep": "approfondi", // needs-review
+    "tidy.no-archive-candidates": "Aucun enregistrement à archiver.", // needs-review
+    "tidy.no-cold-candidates": "Aucun enregistrement à passer au stockage à froid.", // needs-review
+    "tidy.archive-review-failed": "La révision de l'archive a échoué : {error}", // needs-review
+    "tidy.deep-review-failed": "La révision du stockage à froid a échoué : {error}", // needs-review
+    "tidy.candidates-found-one": "1 suggestion trouvée — faites défiler pour tout revoir avant de choisir", // needs-review
+    "tidy.candidates-found-many": "{n} suggestions trouvées — faites défiler pour tout revoir avant de choisir", // needs-review
+    "tidy.candidates-left-one": "1 suggestion — faites défiler pour tout revoir avant de choisir", // needs-review
+    "tidy.candidates-left-many": "{n} suggestions — faites défiler pour tout revoir avant de choisir", // needs-review
+    "tidy.select-all": "{file} — tout sélectionner ({n})", // needs-review
+    "tidy.view": "Voir", // needs-review
+    "tidy.hide": "Masquer", // needs-review
+    "tidy.skip": "Passer", // needs-review
+    "tidy.loading": "Chargement...", // needs-review
+    "tidy.archiving-one": "Archivage d'1 élément...", // needs-review
+    "tidy.archiving-many": "Archivage de {n} éléments...", // needs-review
+    "tidy.archived-list": "Archivés : {list}", // needs-review
+    "tidy.failed-list": "⚠ Échecs : {list}", // needs-review
+    "tidy.archive-failed": "Échec de l'archivage : {error}", // needs-review
+    "tidy.moving-cold-one": "Déplacement d'1 élément vers le stockage à froid...", // needs-review
+    "tidy.moving-cold-many": "Déplacement de {n} éléments vers le stockage à froid...", // needs-review
+    "tidy.moved-cold-list": "Déplacés vers le stockage à froid : {list}.", // needs-review
+    "tidy.cold-tutorial-one": " Utilisez /recall pour le retrouver ou /restore pour le récupérer. Le badge 🔐 en haut indique combien d'enregistrements sont au stockage à froid et les affiche tous quand vous le touchez.", // needs-review
+    "tidy.cold-tutorial-many": " Utilisez /recall pour les retrouver ou /restore pour en récupérer un. Le badge 🔐 en haut indique combien d'enregistrements sont au stockage à froid et les affiche tous quand vous le touchez.", // needs-review
+    "tidy.cold-move-hiccup": "⚠ {names} n'a pas été déplacé — rien n'a été modifié ni perdu. C'est un raté temporaire du stockage (Cloudflare KV met parfois du temps à confirmer une écriture). Relancez /deep et sélectionnez-le : cela fonctionnera.", // needs-review
+    "tidy.error-detail": " Détail de l'erreur : {detail}", // needs-review
+    "tidy.cold-move-failed": "Échec du déplacement vers le stockage à froid : {error}", // needs-review
+    "tidy.searching": "Recherche de « {query} »...", // needs-review
+    "tidy.searching-incl-archive": "Recherche de « {query} » (archive comprise)...", // needs-review
+    "tidy.searching-archived": "Recherche de « {query} » dans l'archive et le stockage à froid...", // needs-review
+    "tidy.searching-all-tiers": "Recherche de « {query} » dans tous les niveaux...", // needs-review
+    "tidy.no-archived-match": "Aucun titre archivé ne correspond à « {query} ». Essayez /references {query} pour chercher dans le contenu.", // needs-review
+    "tidy.no-heading": "Aucun titre d'enregistrement ne correspond à « {query} ». Essayez /references {query} pour chercher dans le contenu.", // needs-review
+    "tidy.no-heading-archive": "Aucun titre d'enregistrement ne correspond à « {query} ». Pour chercher dans le contenu, essayez /references {query} · pour une révision par critère, essayez /archive-review fragments deep {query}", // needs-review
+    "tidy.no-heading-content": "Aucun titre d'enregistrement ne correspond à « {query} ». Essayez /references {query} pour chercher dans le contenu des enregistrements.{hint}", // needs-review
+    "tidy.archive-hint": " · activez 📦 Archive pour inclure les anciens enregistrements, ou utilisez /recall pour chercher dans le stockage à froid", // needs-review
+    "tidy.fallback-note": " (aucun titre ne correspond — résultats trouvés dans le contenu)", // needs-review
+    "tidy.found-restore-one": "1 résultat pour « {query} ». Touchez-le pour le remettre en mémoire active :", // needs-review
+    "tidy.found-restore-many": "{n} résultats pour « {query} ». Touchez-en un pour le remettre en mémoire active :", // needs-review
+    "tidy.found-archive-one": "1 résultat pour « {query} »{note}. Touchez-le pour l'archiver :", // needs-review
+    "tidy.found-archive-many": "{n} résultats pour « {query} »{note}. Touchez-en un pour l'archiver :", // needs-review
+    "tidy.found-cold-one": "1 résultat pour « {query} ». Touchez-le pour le déplacer vers le stockage à froid :", // needs-review
+    "tidy.found-cold-many": "{n} résultats pour « {query} ». Touchez-en un pour le déplacer vers le stockage à froid :", // needs-review
+    "tidy.found-compact": "{n} résultats pour « {query} »{note}. Touchez-en un pour le compacter :", // needs-review
+    "tidy.found-edit": "{n} résultats pour « {query} »{note}. Touchez-en un pour le modifier :", // needs-review
+    "tidy.found-delete": "{n} résultats pour « {query} »{note}. Touchez-en un pour le supprimer :", // needs-review
+    "tidy.tier-active": "ACTIF", // needs-review
+    "tidy.tier-archive": "ARCHIVE", // needs-review
+    "tidy.tier-cold": "FROID", // needs-review
+    "tidy.tier-cold-storage": "STOCKAGE À FROID", // needs-review
+    "tidy.restore-to-file": "Restaurer dans {file} ?", // needs-review
+    "tidy.restore": "Restaurer", // needs-review
+    "tidy.from-cold": "le stockage à froid", // needs-review
+    "tidy.from-archive": "l'archive", // needs-review
+    "tidy.restored-from": "« {section} » a été restauré depuis {from} → {to}. Il est de nouveau en mémoire active et sera inclus dans toutes les discussions.", // needs-review
+    "tidy.restore-failed": "Échec de la restauration : {error}", // needs-review
+    "tidy.unknown-error": "erreur inconnue", // needs-review
+    "tidy.search-failed": "La recherche a échoué : {error}", // needs-review
+    "tidy.move-to-file": "Déplacer vers {file} ?", // needs-review
+    "tidy.archive-btn": "Archiver", // needs-review
+    "tidy.archived-from": "« {section} » a été archivé depuis {file}.", // needs-review
+    "tidy.move-to-cold-q": "Déplacer vers le stockage à froid ?", // needs-review
+    "tidy.move-to-cold-btn": "Déplacer vers le stockage à froid", // needs-review
+    "tidy.moved-to-cold": "« {section} » a été déplacé vers le stockage à froid.{tutorial}", // needs-review
+    "tidy.move-failed": "Échec du déplacement : {error}", // needs-review
+    "tidy.searching-refs": "Recherche des mentions de « {query} » dans tous les enregistrements...", // needs-review
+    "tidy.searching-refs-archive": "Recherche des mentions de « {query} » dans tous les enregistrements (archive comprise)...", // needs-review
+    "tidy.no-mentions": "Aucun enregistrement ne mentionne « {query} ».{hint}", // needs-review
+    "tidy.found-mentions-one": "1 enregistrement mentionne « {query} » :", // needs-review
+    "tidy.found-mentions-many": "{n} enregistrements mentionnent « {query} » :", // needs-review
+    "tidy.browsing": "Parcours de {tier} › {file}…", // needs-review
+    "tidy.browse-empty": "{tier} › {file} est vide.", // needs-review
+    "tidy.browse-count-one": "{tier} › {file} — 1 enregistrement", // needs-review
+    "tidy.browse-count-many": "{tier} › {file} — {n} enregistrements", // needs-review
+    "tidy.browse-failed": "Échec du parcours : {error}", // needs-review
+    "tidy.could-not-load-record": "Impossible de charger l'enregistrement.", // needs-review
+    "tidy.load-failed": "Échec du chargement : {error}", // needs-review
+    "tidy.restore-q": "Restaurer « {section} » dans {file} ?", // needs-review
+    "tidy.to-active": "→ Active", // needs-review
+    "tidy.to-archive": "→ Archive", // needs-review
+    "tidy.to-cold": "→ Froid", // needs-review
+    "tidy.restored-to-active-arrow": "« {section} » restauré → mémoire active.", // needs-review
+    "tidy.restored-to-archive-arrow": "« {section} » restauré → archive.", // needs-review
+    "tidy.col-name": "Nom", // needs-review
+    "tidy.col-size": "Taille", // needs-review
+    "tidy.browse-usage": "Utilisation : /browse [archive|cold] <people|loops|fragments|reflections>\n\nExemples : /browse people · /browse archive loops · /browse cold fragments\n\nAstuce : tapez /browse et utilisez les flèches ↑/↓ pour choisir dans la liste.", // needs-review
+    "tidy.could-not-load-content": "(Impossible de charger le contenu de l'enregistrement.)", // needs-review
+    "tidy.delete": "Supprimer", // needs-review
+    "tidy.restore-to-active-opt": "Restaurer en mémoire active", // needs-review
+    "tidy.restore-to-archive-opt": "Restaurer dans l'archive", // needs-review
+    "tidy.use-in-chat": "Utiliser dans la discussion", // needs-review
+    "tidy.restore-missing": "Échec de la restauration : fichier ({file}) ou section ({section}) manquant", // needs-review
+    "tidy.dest-active": "la mémoire active", // needs-review
+    "tidy.dest-archive": "l'archive", // needs-review
+    "tidy.restored-to": "« {section} » a été restauré dans {dest}.", // needs-review
+    "tidy.save-empty": "Échec de l'enregistrement : l'enregistrement ne peut pas être vide.", // needs-review
+    "tidy.saved-short": "Enregistré", // needs-review
+    "tidy.save-failed": "Échec de l'enregistrement : {error}", // needs-review
+    "tidy.loaded-from-cold": "🔐 « {section} » a été chargé depuis le stockage à froid — il reste dans la discussion jusqu'à ce que vous touchiez effacer.", // needs-review
+    "tidy.cold-file-label": "[stockage à froid]", // needs-review
+    "tidy.loading-cold": "Chargement du stockage à froid...", // needs-review
+    "tidy.cold-empty": "Le stockage à froid est vide. Utilisez /deep ou /deep-review pour y déplacer des enregistrements.", // needs-review
+    "tidy.cold-total-one": "Stockage à froid — 1 enregistrement", // needs-review
+    "tidy.cold-total-many": "Stockage à froid — {n} enregistrements", // needs-review
+    "tidy.group-people": "Personnes", // needs-review
+    "tidy.group-loops": "Boucles", // needs-review
+    "tidy.group-reflections": "Réflexions", // needs-review
+    "tidy.group-fragments": "Fragments", // needs-review
+    "tidy.group-count-one": "{label} — 1 enregistrement", // needs-review
+    "tidy.group-count-many": "{label} — {n} enregistrements", // needs-review
+    "tidy.recall-tip": "Astuce : tapez /recall [nom] pour chercher par contenu dans le stockage à froid", // needs-review
+    "tidy.cold-browse-failed": "Impossible de parcourir le stockage à froid : {error}", // needs-review
+    "tidy.searching-cold": "Recherche de « {query} » dans le stockage à froid...", // needs-review
+    "tidy.no-cold-match": "Aucun enregistrement du stockage à froid ne correspond à « {query} ». Essayez /references {query} pour chercher dans la mémoire active et l'archive.", // needs-review
+    "tidy.found-cold-records-one": "1 enregistrement du stockage à froid correspond à « {query} ». Touchez-le pour l'afficher :", // needs-review
+    "tidy.found-cold-records-many": "{n} enregistrements du stockage à froid correspondent à « {query} ». Touchez-en un pour l'afficher :", // needs-review
+    "tidy.cold-search-failed": "La recherche dans le stockage à froid a échoué : {error}", // needs-review
+    "tidy.flush-none": "Aucune entrée de journal de plus de {days} jours dans reflections.md.", // needs-review
+    "tidy.flush-moving-one": "Déplacement d'1 entrée vers archive_reflections.md...", // needs-review
+    "tidy.flush-moving-many": "Déplacement de {n} entrées vers archive_reflections.md...", // needs-review
+    "tidy.flush-archived-one": "1 entrée archivée dans archive_reflections.md.", // needs-review
+    "tidy.flush-archived-many": "{n} entrées archivées dans archive_reflections.md.", // needs-review
+    "tidy.flush-failed-list": "⚠ {n} en échec : {list}", // needs-review
+    "tidy.flush-failed": "Échec du déplacement des entrées : {error}", // needs-review
+    "tidy.flush-confirm-one": "1 entrée de journal de plus de {days} jours — la déplacer vers l'archive ?\n\nEntrée qui sera déplacée :\n{list}", // needs-review
+    "tidy.flush-confirm-many": "{n} entrées de journal de plus de {days} jours — toutes les déplacer vers l'archive ?\n\nEntrées qui seront déplacées :\n{list}", // needs-review
+    "tidy.flush-download-move": "Télécharger le zip + Déplacer", // needs-review
+    "tidy.flush-move-n": "Déplacer {n} vers l'archive", // needs-review
+    "tidy.cancelled": "Annulé.", // needs-review
+    "tidy.audit-running-quick": "Audit rapide en cours sur {scope}...", // needs-review
+    "tidy.audit-failed": "L'audit a échoué : {error}", // needs-review
+    "tidy.audit-estimate-failed": "Impossible d'estimer le coût : {error}", // needs-review
+    "tidy.audit-deep-confirm": "⚡ Lancer l'analyse approfondie ?\n\nPortée : {scope} · {records} enregistrements dans {files} fichiers\nCoût estimé : {cost} (plafond : {cap})\n\nAjoute les Quasi-doublons (jugés par Haiku) et les Noms discordants (gratuit, sans IA) aux résultats de l'analyse rapide.", // needs-review
+    "tidy.audit-large": "⚠ C'est un gros audit. Pensez à lancer d'abord /audit deep archived pour nettoyer la mémoire active et l'archive avant d'analyser le stockage à froid avec /audit deep all.", // needs-review
+    "tidy.audit-deep-cancelled": "Analyse approfondie annulée — aucun appel à l'API.", // needs-review
+    "tidy.audit-run-deep": "Lancer l'analyse approfondie", // needs-review
+    "tidy.audit-run-deep-estimate": "Lancer l'analyse approfondie (estimer le coût)", // needs-review
+    "tidy.audit-running-deep": "Analyse approfondie en cours sur {scope}...", // needs-review
+    "tidy.audit-deep-failed": "L'analyse approfondie a échoué : {error}", // needs-review
+    "tidy.audit-last": "Dernier audit : {time}", // needs-review
+    "tidy.audit-first": "Premier audit de cette mémoire.", // needs-review
+    "tidy.audit-header-quick-one": "Audit de la mémoire (analyse rapide, gratuite) — 1 résultat · portée : {scope}", // needs-review
+    "tidy.audit-header-quick-many": "Audit de la mémoire (analyse rapide, gratuite) — {n} résultats · portée : {scope}", // needs-review
+    "tidy.audit-header-deep-one": "Audit de la mémoire (analyse approfondie) — 1 résultat · portée : {scope}", // needs-review
+    "tidy.audit-header-deep-many": "Audit de la mémoire (analyse approfondie) — {n} résultats · portée : {scope}", // needs-review
+    "tidy.audit-skipped": "{icon} {label} (ignoré — analyse approfondie uniquement)", // needs-review
+    "tidy.cat.broken-characters": "Caractères abîmés", // needs-review
+    "tidy.cat.format-violations": "Erreurs de format", // needs-review
+    "tidy.cat.date-inconsistencies": "Dates incohérentes", // needs-review
+    "tidy.cat.duplicate-headers": "Titres en double", // needs-review
+    "tidy.cat.near-duplicates": "Quasi-doublons", // needs-review
+    "tidy.cat.name-mismatches": "Noms discordants", // needs-review
+    "tidy.cat.photo-issues": "Problèmes de photos", // needs-review
+    "tidy.audit-copy": "  (copie {i} sur {n})", // needs-review
+    "tidy.audit-line": " — ligne {n}", // needs-review
+    "tidy.audit-heading": "{file} → titre : « {section} »", // needs-review
+    "tidy.audit-expected": "Attendu : {value}", // needs-review
+    "tidy.audit-header-vs-created": "Date du titre {header} ≠ Créé {created}", // needs-review
+    "tidy.audit-stale-due": "Toujours ouvert avec une échéance passée ({due})", // needs-review
+    "tidy.audit-dup-detail": "Le même titre apparaît plusieurs fois dans ce fichier. Ouvrez chaque copie et fusionnez-les ou supprimez celles en trop.", // needs-review
+    "tidy.audit-open-name": "Ouvrir : {name}", // needs-review
+    "tidy.audit-open": "Ouvrir", // needs-review
+    "tidy.audit-ignore": "Ignorer", // needs-review
+    "tidy.audit-ignored": "Ignoré", // needs-review
+    "tidy.audit-ignore-failed": "Impossible d'enregistrer l'élément ignoré : {error}", // needs-review
+    "tidy.deleting": "Suppression…", // needs-review
+    "tidy.deleted": "Supprimé", // needs-review
+    "tidy.audit-cannot-open": "Ouverture impossible — référence de fichier ou de section manquante.", // needs-review
+    "tidy.audit-open-manually": "Ouvrez {file} → {section} manuellement.", // needs-review
+    "tidy.scanning-verbose": "Recherche d'enregistrements verbeux dans {file}...", // needs-review
+    "tidy.no-verbose": "Aucun enregistrement verbeux — la mémoire est bien compacte.", // needs-review
+    "tidy.compact-review-failed": "La révision de la compaction a échoué : {error}", // needs-review
+    "tidy.compact-count-one": "1 enregistrement verbeux trouvé — touchez Charger pour choisir le niveau de compaction", // needs-review
+    "tidy.compact-count-many": "{n} enregistrements verbeux trouvés — touchez Charger sur chacun pour choisir le niveau de compaction", // needs-review
+    "tidy.load": "Charger", // needs-review
+    "tidy.collapse": "▲ Replier", // needs-review
+    "tidy.smaller": "~{n} % plus court", // needs-review
+    "tidy.compact-level": "Niveau de compaction :", // needs-review
+    "tidy.level-normal": "Normal", // needs-review
+    "tidy.level-medium": "Moyen", // needs-review
+    "tidy.level-high": "Élevé", // needs-review
+    "tidy.level-warn-medium": "Les anciennes entrées de la chronologie seront résumées. Relisez attentivement.", // needs-review
+    "tidy.level-warn-high": "⚠ Agressif — ne garde que l'essentiel. Relisez chaque ligne avant d'enregistrer.", // needs-review
+    "tidy.before": "AVANT", // needs-review
+    "tidy.after": "APRÈS — modifiez ci-dessous", // needs-review
+    "tidy.could-not-load-original": "Impossible de charger l'original.", // needs-review
+    "tidy.no-compaction": "(Aucune compaction nécessaire à ce niveau)", // needs-review
+    "tidy.error": "Erreur : {error}", // needs-review
+    "tidy.compacting-one": "Compaction d'1 section...", // needs-review
+    "tidy.compacting-many": "Compaction de {n} sections...", // needs-review
+    "tidy.compacted": "Compactés : {list} · {kb} Ko économisés dans la mémoire de travail", // needs-review
+    "tidy.val-empty": "Impossible d'enregistrer un contenu vide.", // needs-review
+    "tidy.val-first-line": "La première ligne doit être le titre ## avec un nom — par ex. « ## {title} »", // needs-review
+    "tidy.val-header-changed": "Le titre a changé — gardez « ## {title} » en première ligne", // needs-review
+    "tidy.val-too-short": "Le contenu semble trop court — il a peut-être été effacé par erreur", // needs-review
+    "tidy.tier-label-active": "Active", // needs-review
+    "tidy.tier-label-archive": "Archive", // needs-review
+    "tidy.tier-label-cold": "Stockage à froid", // needs-review
+    "tidy.move-to-tier": "Déplacer vers {tier} ?", // needs-review
+    "tidy.save-failed-short": "Échec de l'enregistrement.", // needs-review
+    "tidy.save-before-move-failed": "Échec de l'enregistrement avant le déplacement.", // needs-review
+    "tidy.move-failed-short": "Échec du déplacement.", // needs-review
+    "tidy.unsupported-move": "Ce changement de niveau n'est pas possible.", // needs-review
+    "tidy.moved-to-tier": "« {section} » a été déplacé vers {tier}.", // needs-review
+    "tidy.close-failed": "Impossible de fermer : {error}", // needs-review
+    "tidy.reopen-failed": "Impossible de rouvrir : {error}", // needs-review
+    "tidy.not-found": "« {section} » introuvable.", // needs-review
+    "tidy.find-none": "Aucun résultat", // needs-review
+    "tidy.find-pos": "{i} sur {n} · « {word} »", // needs-review
+    "tidy.health-stat": "**{active}K actif + {archive}K archive · {pct} % du budget de Claude au total.**", // needs-review
+    "tidy.health-intro-a": "📦 Votre mémoire commence à se remplir — {stat}\n\nLa mémoire de WhosWhoZoo a trois niveaux — c'est le bon moment pour découvrir le deuxième.\n\n  • Active — ce qui est chargé dans chaque discussion\n  • Archive — les anciens enregistrements, chargés seulement quand 📦 Archive est activé\n  • Stockage à froid — consultable pour toujours, jamais chargé automatiquement (on y reviendra quand vous en aurez besoin)\n\nQuand la mémoire active se remplit, vous pouvez faire de la place de plusieurs façons :\n\n  • /archive-review — l'IA suggère des enregistrements à archiver\n  • /compact-review — l'IA suggère des enregistrements verbeux à resserrer\n  • /browse people (ou tout autre fichier) — voir tous les enregistrements triés par taille\n  • Ouvrez un enregistrement avec /edit [nom] et touchez → Archive pour le déplacer vous-même\n\nRien ne presse. Faites-le quand vous aurez cinq minutes.", // needs-review
+    "tidy.health-intro-ab": "📦 Votre mémoire se remplit — {stat}\n\nVous avez commencé à archiver (bien — c'est le deuxième niveau). C'est le bon moment pour découvrir le troisième :\n\n  • Active + Archive — ce que vous connaissez déjà\n  • **Stockage à froid** — conservé pour toujours, consultable avec /recall, jamais chargé automatiquement. Taille illimitée.\n\nDeux options à partir d'ici :\n\n  • /archive-review — archiver davantage d'enregistrements actifs\n  • /deep-review — passer les anciens enregistrements archivés au stockage à froid\n\nPour voir ce que vous avez : /browse archive people affiche les personnes archivées triées par taille. Depuis n'importe quelle fenêtre /edit [nom], le bouton → Froid déplace directement un enregistrement. Ils restent les vôtres —/recall [nom ou sujet] retrouve instantanément tout ce qui est au stockage à froid.", // needs-review
+    "tidy.health-intro-b": "📦 Vous avez une archive importante — {stat}\n\nVous archivez régulièrement. Le troisième niveau est ce qui permet de continuer à grandir sur le long terme :\n\n**Stockage à froid** — des enregistrements que vous gardez mais qui ne sont jamais chargés automatiquement. Consultables avec /recall [nom ou sujet]. **Illimité.**\n\nTrois façons de commencer :\n\n  • /deep-review — l'IA repère les enregistrements archivés à déplacer\n  • /browse archive people — voir les enregistrements archivés triés par taille et choisir les plus lourds\n  • /edit [nom] → touchez → Froid pour en déplacer un directement\n\nRien n'est supprimé. /recall le retrouve ; /restore [nom] annule un déplacement.", // needs-review
+    "tidy.nudge-stat": "{pct} % au total ({active}K actif + {archive}K archive)", // needs-review
+    "tidy.nudge-info-a": "📦 Mémoire à {stat}. /archive-review pour voir des suggestions, ou /browse pour voir les enregistrements par taille.", // needs-review
+    "tidy.nudge-info-ab": "📦 Mémoire à {stat}. /archive-review pour passer d'active → archive, ou /deep-review pour commencer à passer de l'archive → stockage à froid.", // needs-review
+    "tidy.nudge-info-b": "📦 Mémoire à {stat}. /deep-review pour passer les anciens éléments archivés au stockage à froid. /browse archive pour les voir par taille.", // needs-review
+    "tidy.nudge-warn-a": "⚠ Mémoire à {stat}. La mémoire active se remplit — /archive-review ou /compact-review pour faire de la place.", // needs-review
+    "tidy.nudge-warn-ab": "⚠ Mémoire à {stat}. /archive-review et /deep-review aident tous les deux. /restore [nom] si vous déplacez quelque chose par erreur.", // needs-review
+    "tidy.nudge-warn-b": "⚠ Mémoire à {stat}. Lancez /deep-review bientôt — le total approche la limite de Claude. /browse archive montre ce qui pèse le plus.", // needs-review
+    "tidy.nudge-crit-a": "🚨 Mémoire à {stat}. Presque à la limite de contexte de Claude. Lancez /archive-review maintenant pour archiver des enregistrements.", // needs-review
+    "tidy.nudge-crit-ab": "🚨 Mémoire à {stat}. Activer l'Archive dépassera la fenêtre de contexte de Claude. Lancez /archive-review et /deep-review maintenant.", // needs-review
+    "tidy.nudge-crit-b": "🚨 Mémoire à {stat}. Activer l'Archive dépassera la fenêtre de contexte de Claude — votre message échouera. Lancez /deep-review maintenant.", // needs-review
+    "everyday.saved-next": "Enregistré. Modification suivante — {i} sur {n}. Touchez Enregistrer ou dites-moi quoi changer.", // needs-review
+    "everyday.saved-plain": "Enregistré.", // needs-review
+    "everyday.op-warnings": " · ⚠ Avertissements : {list}", // needs-review
+    "everyday.reopened-updated": "Rouvert et mis à jour — {file} ✓{warn}\n\n{summary}", // needs-review
+    "everyday.saved-confirmed": "Enregistré et vérifié — {file} ✓{warn}\n\n{summary}", // needs-review
+    "everyday.saved-not-visible": "Enregistré — {file} (l'écriture est faite, mais la section n'apparaît pas encore à la relecture)", // needs-review
+    "everyday.saved-unverified": "Enregistré — {file} (impossible de vérifier, vérifiez votre connexion)", // needs-review
+    "everyday.saved-no-readback": "Enregistré · impossible de vérifier par relecture", // needs-review
+    "everyday.saved-verified": "Enregistré et vérifié.", // needs-review
+    "everyday.closed-loop-exists": "Une boucle fermée nommée « {title} » existe déjà. Vous pouvez l'ouvrir pour la rouvrir ou la relire, ou me demander de créer une nouvelle liste avec un autre nom.", // needs-review
+    "everyday.couldnt-save": "Impossible d'enregistrer : {error}", // needs-review
+    "everyday.couldnt-save-create": "Impossible d'enregistrer : {error}\n\nDemandez-moi d'abord de créer un nouvel enregistrement pour {name}, puis je pourrai y ajouter des informations.", // needs-review
+    "everyday.this-person": "cette personne", // needs-review
+    "everyday.cancelled-nothing": "Annulé — rien n'a été enregistré.", // needs-review
+    "everyday.cancelled-more": "Annulé — rien n'a été enregistré. Les autres modifications proposées ont aussi été abandonnées.", // needs-review
+    "everyday.checklist-failed": "Impossible de mettre à jour : {error}", // needs-review
+    "everyday.delete-photo": "Supprimer la photo", // needs-review
+    "everyday.photo-r2-missing": "Le stockage des photos (R2) n'est pas configuré sur votre worker.", // needs-review
+    "everyday.upload-failed": "Échec de l'envoi : {error}", // needs-review
+    "everyday.src-view": "🔗 Voir les sources", // needs-review
+    "everyday.src-checking": "🔗 Vérification des sources…", // needs-review
+    "everyday.src-finding": "🔗 Recherche des sources…", // needs-review
+    "everyday.src-relabeled-one": "La réponse cite {names}, qui n'est pas un enregistrement de vos notes. Ces enregistrements correspondent à ce qu'elle dit — ce n'est peut-être pas exactement de là que cela vient.", // needs-review
+    "everyday.src-relabeled-many": "La réponse cite {names}, qui ne sont pas des enregistrements de vos notes. Ces enregistrements correspondent à ce qu'elle dit — ce n'est peut-être pas exactement de là que cela vient.", // needs-review
+    "everyday.src-none": "Aucun enregistrement précis n'a servi pour cette réponse.", // needs-review
+    "everyday.src-guessed": "Cette réponse ne cite aucune source. Ces enregistrements correspondent seulement aux noms mentionnés — ce n'est peut-être pas de là que cela vient.", // needs-review
+    "everyday.src-unverified-one": "Impossible de vérifier l'un d'eux dans vos notes pour le moment.", // needs-review
+    "everyday.src-unverified-many": "Impossible de vérifier {n} d'entre eux dans vos notes pour le moment.", // needs-review
+    "everyday.src-ambiguous": "La réponse cite {names}, qui ne désigne pas un seul enregistrement : impossible de savoir lequel était visé.", // needs-review
+    "everyday.src-missing-one": "Cité par la réponse mais introuvable dans vos notes : {names}. Prenez avec prudence ce qu'elle dit de cet enregistrement.", // needs-review
+    "everyday.src-missing-many": "Cités par la réponse mais introuvables dans vos notes : {names}. Prenez avec prudence ce qu'elle dit de ces enregistrements.", // needs-review
+    "everyday.journal-usage": "Utilisation : /journal <votre entrée>\n\nOu maintenez l'orbe appuyé en mode conversation pour commencer un journal vocal.", // needs-review
+    "everyday.polishing": "Mise au propre de l'entrée...", // needs-review
+    "everyday.journal-summary": "Entrée de journal · {summary}", // needs-review
+    "everyday.journal-summary-date": "Entrée de journal · {date} {time}", // needs-review
+    "everyday.cmd-partial": "On dirait que vous avez commencé à taper une commande. Tapez quelques lettres de plus et utilisez ↑/↓ pour choisir dans le menu, ou /help pour la liste complète.", // needs-review
+    "everyday.cmd-unknown": "Commande inconnue : {cmd}\n\nTapez / et utilisez les flèches ↑/↓ pour choisir dans le menu, ou /help pour la liste complète. Si vous vouliez envoyer « {cmd} » comme texte, retirez la barre oblique du début.", // needs-review
+    "everyday.cache-new": "⚡ nouvelle session", // needs-review
+    "everyday.analyzing-verbosity": "Analyse de la longueur de « {section} »...", // needs-review
+    "everyday.updates-ready-many": "{n} modifications de mémoire prêtes — 1 sur {n} en cours de relecture. Touchez Enregistrer ou dites-moi quoi changer.", // needs-review
+    "everyday.update-ready": "Modification de mémoire prête — touchez Enregistrer ou dites-moi quoi changer.", // needs-review
 
     // ---- Photo UI ----
     "photo.strip.label":         "Photos ({n})", // needs-review
@@ -2254,6 +3109,291 @@ const LOCALES = {
     "everyday.delete-warn-cold": "⚠ cold storage रिकॉर्ड — हटाने के बाद वापस नहीं लाया जा सकता", // needs-review
     "everyday.loop-closed": "काम बंद हो गया ✓", // needs-review
     "everyday.loop-reopened": "काम फिर से खुल गया", // needs-review
+    "tidy.archive-ignored-title": "आर्काइव में अनदेखे", // needs-review
+    "tidy.deep-ignored-title": "cold storage में अनदेखे", // needs-review
+    "tidy.audit-ignored-title": "ऑडिट में अनदेखे", // needs-review
+    "tidy.archive-ignored-empty": "अभी तक कुछ नहीं हटाया गया। /archive-review चलाएँ और किसी भी सुझाव पर छोड़ें दबाकर उसे यहाँ जोड़ें।", // needs-review
+    "tidy.deep-ignored-empty": "अभी तक कुछ नहीं हटाया गया। /deep-review चलाएँ और किसी भी सुझाव पर छोड़ें दबाकर उसे यहाँ जोड़ें।", // needs-review
+    "tidy.audit-ignored-empty": "अभी तक कुछ नहीं हटाया गया। /audit चलाएँ, फिर किसी भी नतीजे पर अनदेखा करें दबाकर उसे यहाँ जोड़ें।", // needs-review
+    "tidy.ignored-count-one": "{title} (1 प्रविष्टि)", // needs-review
+    "tidy.ignored-count-many": "{title} ({n} प्रविष्टियाँ)", // needs-review
+    "tidy.auto-pruned": " · {n} बेकार प्रविष्टियाँ अपने-आप हटाई गईं", // needs-review
+    "tidy.ignored-load-failed": "अनदेखी सूची लोड नहीं हो सकी: {error}", // needs-review
+    "tidy.unignore": "फिर से दिखाएँ", // needs-review
+    "tidy.removed": "हटा दिया", // needs-review
+    "tidy.unignore-failed": "फिर से दिखाया नहीं जा सका: {error}", // needs-review
+    "tidy.prune-ghosts": "बेकार प्रविष्टियाँ हटाएँ", // needs-review
+    "tidy.pruned-kept": "{n} बेकार प्रविष्टियाँ हटाई गईं · {kept} बाकी हैं।", // needs-review
+    "tidy.pruned": "{n} बेकार प्रविष्टियाँ हटाई गईं।", // needs-review
+    "tidy.prune-failed": "हटाना नहीं हो सका: {error}", // needs-review
+    "tidy.analyzing": "{label} का विश्लेषण हो रहा है...", // needs-review
+    "tidy.analyzing-cold": "{label} में cold storage के लिए रिकॉर्ड खोजे जा रहे हैं...", // needs-review
+    "tidy.label-all-files": "सभी मेमोरी फ़ाइलें", // needs-review
+    "tidy.label-all-archive": "सभी आर्काइव फ़ाइलें", // needs-review
+    "tidy.label-deep": "गहराई से", // needs-review
+    "tidy.no-archive-candidates": "आर्काइव करने लायक कोई रिकॉर्ड नहीं मिला।", // needs-review
+    "tidy.no-cold-candidates": "cold storage के लायक कोई रिकॉर्ड नहीं मिला।", // needs-review
+    "tidy.archive-review-failed": "आर्काइव समीक्षा नहीं हो सकी: {error}", // needs-review
+    "tidy.deep-review-failed": "cold storage समीक्षा नहीं हो सकी: {error}", // needs-review
+    "tidy.candidates-found-one": "1 सुझाव मिला — चुनने से पहले नीचे तक सब देख लें", // needs-review
+    "tidy.candidates-found-many": "{n} सुझाव मिले — चुनने से पहले नीचे तक सब देख लें", // needs-review
+    "tidy.candidates-left-one": "1 सुझाव — चुनने से पहले नीचे तक सब देख लें", // needs-review
+    "tidy.candidates-left-many": "{n} सुझाव — चुनने से पहले नीचे तक सब देख लें", // needs-review
+    "tidy.select-all": "{file} — सभी {n} चुनें", // needs-review
+    "tidy.view": "देखें", // needs-review
+    "tidy.hide": "छिपाएँ", // needs-review
+    "tidy.skip": "छोड़ें", // needs-review
+    "tidy.loading": "लोड हो रहा है...", // needs-review
+    "tidy.archiving-one": "1 आइटम आर्काइव हो रहा है...", // needs-review
+    "tidy.archiving-many": "{n} आइटम आर्काइव हो रहे हैं...", // needs-review
+    "tidy.archived-list": "आर्काइव हुए: {list}", // needs-review
+    "tidy.failed-list": "⚠ नहीं हो सके: {list}", // needs-review
+    "tidy.archive-failed": "आर्काइव नहीं हो सका: {error}", // needs-review
+    "tidy.moving-cold-one": "1 आइटम cold storage में भेजा जा रहा है...", // needs-review
+    "tidy.moving-cold-many": "{n} आइटम cold storage में भेजे जा रहे हैं...", // needs-review
+    "tidy.moved-cold-list": "cold storage में भेजे गए: {list}।", // needs-review
+    "tidy.cold-tutorial-one": " इसे ढूँढने के लिए /recall या वापस लाने के लिए /restore चलाएँ। ऊपर का 🔐 बैज बताता है कि cold storage में कितने रिकॉर्ड हैं, और दबाने पर सब दिखाता है।", // needs-review
+    "tidy.cold-tutorial-many": " इन्हें ढूँढने के लिए /recall या किसी को वापस लाने के लिए /restore चलाएँ। ऊपर का 🔐 बैज बताता है कि cold storage में कितने रिकॉर्ड हैं, और दबाने पर सब दिखाता है।", // needs-review
+    "tidy.cold-move-hiccup": "⚠ {names} नहीं भेजा गया — कुछ भी बदला या खोया नहीं। यह स्टोरेज की अस्थायी गड़बड़ी है (Cloudflare KV कभी-कभी लिखने की पुष्टि में देर करता है)। /deep फिर से चलाएँ और इसे चुनें — इस बार हो जाएगा।", // needs-review
+    "tidy.error-detail": " गड़बड़ी का विवरण: {detail}", // needs-review
+    "tidy.cold-move-failed": "cold storage में नहीं भेजा जा सका: {error}", // needs-review
+    "tidy.searching": "\"{query}\" खोजा जा रहा है...", // needs-review
+    "tidy.searching-incl-archive": "\"{query}\" खोजा जा रहा है (आर्काइव समेत)...", // needs-review
+    "tidy.searching-archived": "आर्काइव और cold storage में \"{query}\" खोजा जा रहा है...", // needs-review
+    "tidy.searching-all-tiers": "सभी स्तरों में \"{query}\" खोजा जा रहा है...", // needs-review
+    "tidy.no-archived-match": "कोई आर्काइव शीर्षक \"{query}\" से मेल नहीं खाता। सामग्री में खोजने के लिए /references {query} आज़माएँ।", // needs-review
+    "tidy.no-heading": "कोई रिकॉर्ड शीर्षक \"{query}\" से मेल नहीं खाता। सामग्री में खोजने के लिए /references {query} आज़माएँ।", // needs-review
+    "tidy.no-heading-archive": "कोई रिकॉर्ड शीर्षक \"{query}\" से मेल नहीं खाता। सामग्री में खोजने के लिए /references {query} · शर्तों के हिसाब से समीक्षा के लिए /archive-review fragments deep {query} आज़माएँ", // needs-review
+    "tidy.no-heading-content": "कोई रिकॉर्ड शीर्षक \"{query}\" से मेल नहीं खाता। रिकॉर्ड की सामग्री में खोजने के लिए /references {query} आज़माएँ।{hint}", // needs-review
+    "tidy.archive-hint": " · पुराने रिकॉर्ड शामिल करने के लिए 📦 आर्काइव चालू करें, या cold storage में खोजने के लिए /recall चलाएँ", // needs-review
+    "tidy.fallback-note": " (कोई शीर्षक नहीं मिला — सामग्री में मिले नतीजे दिखाए जा रहे हैं)", // needs-review
+    "tidy.found-restore-one": "\"{query}\" के लिए 1 नतीजा मिला। इसे सक्रिय मेमोरी में वापस लाने के लिए दबाएँ:", // needs-review
+    "tidy.found-restore-many": "\"{query}\" के लिए {n} नतीजे मिले। किसी एक को सक्रिय मेमोरी में वापस लाने के लिए दबाएँ:", // needs-review
+    "tidy.found-archive-one": "\"{query}\" के लिए 1 नतीजा मिला{note}। आर्काइव करने के लिए इसे दबाएँ:", // needs-review
+    "tidy.found-archive-many": "\"{query}\" के लिए {n} नतीजे मिले{note}। आर्काइव करने के लिए किसी एक को दबाएँ:", // needs-review
+    "tidy.found-cold-one": "\"{query}\" के लिए 1 नतीजा मिला। cold storage में भेजने के लिए इसे दबाएँ:", // needs-review
+    "tidy.found-cold-many": "\"{query}\" के लिए {n} नतीजे मिले। cold storage में भेजने के लिए किसी एक को दबाएँ:", // needs-review
+    "tidy.found-compact": "\"{query}\" के लिए {n} नतीजे मिले{note}। कॉम्पैक्ट करने के लिए किसी एक को दबाएँ:", // needs-review
+    "tidy.found-edit": "\"{query}\" के लिए {n} नतीजे मिले{note}। बदलने के लिए किसी एक को दबाएँ:", // needs-review
+    "tidy.found-delete": "\"{query}\" के लिए {n} नतीजे मिले{note}। हटाने के लिए किसी एक को दबाएँ:", // needs-review
+    "tidy.tier-active": "सक्रिय", // needs-review
+    "tidy.tier-archive": "आर्काइव", // needs-review
+    "tidy.tier-cold": "COLD", // needs-review
+    "tidy.tier-cold-storage": "COLD STORAGE", // needs-review
+    "tidy.restore-to-file": "{file} में वापस लाएँ?", // needs-review
+    "tidy.restore": "वापस लाएँ", // needs-review
+    "tidy.from-cold": "cold storage", // needs-review
+    "tidy.from-archive": "आर्काइव", // needs-review
+    "tidy.restored-from": "\"{section}\" को {from} से वापस लाया गया → {to}। अब यह आपकी सक्रिय मेमोरी में है और हर चैट में शामिल होगा।", // needs-review
+    "tidy.restore-failed": "वापस नहीं लाया जा सका: {error}", // needs-review
+    "tidy.unknown-error": "अज्ञात गड़बड़ी", // needs-review
+    "tidy.search-failed": "खोज नहीं हो सकी: {error}", // needs-review
+    "tidy.move-to-file": "{file} में ले जाएँ?", // needs-review
+    "tidy.archive-btn": "आर्काइव करें", // needs-review
+    "tidy.archived-from": "\"{section}\" को {file} से आर्काइव किया गया।", // needs-review
+    "tidy.move-to-cold-q": "cold storage में भेजें?", // needs-review
+    "tidy.move-to-cold-btn": "cold storage में भेजें", // needs-review
+    "tidy.moved-to-cold": "\"{section}\" को cold storage में भेजा गया।{tutorial}", // needs-review
+    "tidy.move-failed": "भेजा नहीं जा सका: {error}", // needs-review
+    "tidy.searching-refs": "सभी रिकॉर्ड में \"{query}\" के ज़िक्र खोजे जा रहे हैं...", // needs-review
+    "tidy.searching-refs-archive": "सभी रिकॉर्ड में \"{query}\" के ज़िक्र खोजे जा रहे हैं (आर्काइव समेत)...", // needs-review
+    "tidy.no-mentions": "किसी रिकॉर्ड में \"{query}\" का ज़िक्र नहीं है।{hint}", // needs-review
+    "tidy.found-mentions-one": "1 रिकॉर्ड में \"{query}\" का ज़िक्र मिला:", // needs-review
+    "tidy.found-mentions-many": "{n} रिकॉर्ड में \"{query}\" का ज़िक्र मिला:", // needs-review
+    "tidy.browsing": "{tier} › {file} देखा जा रहा है…", // needs-review
+    "tidy.browse-empty": "{tier} › {file} खाली है।", // needs-review
+    "tidy.browse-count-one": "{tier} › {file} — 1 रिकॉर्ड", // needs-review
+    "tidy.browse-count-many": "{tier} › {file} — {n} रिकॉर्ड", // needs-review
+    "tidy.browse-failed": "देखा नहीं जा सका: {error}", // needs-review
+    "tidy.could-not-load-record": "रिकॉर्ड लोड नहीं हो सका।", // needs-review
+    "tidy.load-failed": "लोड नहीं हो सका: {error}", // needs-review
+    "tidy.restore-q": "\"{section}\" को {file} में वापस लाएँ?", // needs-review
+    "tidy.to-active": "→ सक्रिय", // needs-review
+    "tidy.to-archive": "→ आर्काइव", // needs-review
+    "tidy.to-cold": "→ Cold", // needs-review
+    "tidy.restored-to-active-arrow": "\"{section}\" वापस लाया गया → सक्रिय मेमोरी।", // needs-review
+    "tidy.restored-to-archive-arrow": "\"{section}\" वापस लाया गया → आर्काइव।", // needs-review
+    "tidy.col-name": "नाम", // needs-review
+    "tidy.col-size": "आकार", // needs-review
+    "tidy.browse-usage": "इस्तेमाल: /browse [archive|cold] <people|loops|fragments|reflections>\n\nउदाहरण: /browse people · /browse archive loops · /browse cold fragments\n\nसुझाव: /browse लिखें और सूची में से चुनने के लिए ↑/↓ तीर इस्तेमाल करें।", // needs-review
+    "tidy.could-not-load-content": "(रिकॉर्ड की सामग्री लोड नहीं हो सकी।)", // needs-review
+    "tidy.delete": "हटाएँ", // needs-review
+    "tidy.restore-to-active-opt": "सक्रिय मेमोरी में वापस लाएँ", // needs-review
+    "tidy.restore-to-archive-opt": "आर्काइव में वापस लाएँ", // needs-review
+    "tidy.use-in-chat": "चैट में इस्तेमाल करें", // needs-review
+    "tidy.restore-missing": "वापस नहीं लाया जा सका: फ़ाइल ({file}) या हिस्सा ({section}) नहीं है", // needs-review
+    "tidy.dest-active": "सक्रिय मेमोरी", // needs-review
+    "tidy.dest-archive": "आर्काइव", // needs-review
+    "tidy.restored-to": "\"{section}\" को {dest} में वापस लाया गया।", // needs-review
+    "tidy.save-empty": "सेव नहीं हो सका: रिकॉर्ड खाली नहीं हो सकता।", // needs-review
+    "tidy.saved-short": "सेव हो गया", // needs-review
+    "tidy.save-failed": "सेव नहीं हो सका: {error}", // needs-review
+    "tidy.loaded-from-cold": "🔐 \"{section}\" cold storage से लोड हुआ — जब तक आप हटाएँ नहीं दबाते, यह चैट में रहेगा।", // needs-review
+    "tidy.cold-file-label": "[cold storage]", // needs-review
+    "tidy.loading-cold": "cold storage लोड हो रहा है...", // needs-review
+    "tidy.cold-empty": "cold storage खाली है। रिकॉर्ड यहाँ भेजने के लिए /deep या /deep-review चलाएँ।", // needs-review
+    "tidy.cold-total-one": "Cold Storage — 1 रिकॉर्ड", // needs-review
+    "tidy.cold-total-many": "Cold Storage — {n} रिकॉर्ड", // needs-review
+    "tidy.group-people": "लोग", // needs-review
+    "tidy.group-loops": "काम", // needs-review
+    "tidy.group-reflections": "विचार", // needs-review
+    "tidy.group-fragments": "टुकड़े", // needs-review
+    "tidy.group-count-one": "{label} — 1 रिकॉर्ड", // needs-review
+    "tidy.group-count-many": "{label} — {n} रिकॉर्ड", // needs-review
+    "tidy.recall-tip": "सुझाव: cold storage में सामग्री से खोजने के लिए /recall [नाम] लिखें", // needs-review
+    "tidy.cold-browse-failed": "cold storage देखा नहीं जा सका: {error}", // needs-review
+    "tidy.searching-cold": "cold storage में \"{query}\" खोजा जा रहा है...", // needs-review
+    "tidy.no-cold-match": "cold storage का कोई रिकॉर्ड \"{query}\" से मेल नहीं खाता। सक्रिय मेमोरी और आर्काइव में खोजने के लिए /references {query} आज़माएँ।", // needs-review
+    "tidy.found-cold-records-one": "cold storage में \"{query}\" से मेल खाता 1 रिकॉर्ड मिला। देखने के लिए इसे दबाएँ:", // needs-review
+    "tidy.found-cold-records-many": "cold storage में \"{query}\" से मेल खाते {n} रिकॉर्ड मिले। देखने के लिए किसी एक को दबाएँ:", // needs-review
+    "tidy.cold-search-failed": "cold storage में खोज नहीं हो सकी: {error}", // needs-review
+    "tidy.flush-none": "reflections.md में {days} दिन से पुरानी कोई डायरी प्रविष्टि नहीं मिली।", // needs-review
+    "tidy.flush-moving-one": "1 प्रविष्टि archive_reflections.md में भेजी जा रही है...", // needs-review
+    "tidy.flush-moving-many": "{n} प्रविष्टियाँ archive_reflections.md में भेजी जा रही हैं...", // needs-review
+    "tidy.flush-archived-one": "1 प्रविष्टि archive_reflections.md में आर्काइव हुई।", // needs-review
+    "tidy.flush-archived-many": "{n} प्रविष्टियाँ archive_reflections.md में आर्काइव हुईं।", // needs-review
+    "tidy.flush-failed-list": "⚠ {n} नहीं हो सकीं: {list}", // needs-review
+    "tidy.flush-failed": "प्रविष्टियाँ नहीं भेजी जा सकीं: {error}", // needs-review
+    "tidy.flush-confirm-one": "{days} दिन से पुरानी 1 डायरी प्रविष्टि — इसे आर्काइव में भेजें?\n\nभेजी जाने वाली प्रविष्टि:\n{list}", // needs-review
+    "tidy.flush-confirm-many": "{days} दिन से पुरानी {n} डायरी प्रविष्टियाँ — सबको आर्काइव में भेजें?\n\nभेजी जाने वाली प्रविष्टियाँ:\n{list}", // needs-review
+    "tidy.flush-download-move": "zip डाउनलोड करें + भेजें", // needs-review
+    "tidy.flush-move-n": "{n} को आर्काइव में भेजें", // needs-review
+    "tidy.cancelled": "रद्द किया गया।", // needs-review
+    "tidy.audit-running-quick": "{scope} पर तेज़ ऑडिट चल रहा है...", // needs-review
+    "tidy.audit-failed": "ऑडिट नहीं हो सका: {error}", // needs-review
+    "tidy.audit-estimate-failed": "लागत का अनुमान नहीं लग सका: {error}", // needs-review
+    "tidy.audit-deep-confirm": "⚡ गहरी जाँच चलाएँ?\n\nदायरा: {scope} · {files} फ़ाइलों में {records} रिकॉर्ड\nअनुमानित लागत: {cost} (सीमा: {cap})\n\nतेज़ जाँच के नतीजों के साथ लगभग-दोहराव (Haiku से जाँचे गए) और नाम में अंतर (मुफ़्त, बिना AI) भी जोड़ता है।", // needs-review
+    "tidy.audit-large": "⚠ यह बड़ा ऑडिट है। cold storage को /audit deep all से जाँचने से पहले, सक्रिय मेमोरी और आर्काइव साफ़ करने के लिए पहले /audit deep archived चलाने पर विचार करें।", // needs-review
+    "tidy.audit-deep-cancelled": "गहरी जाँच रद्द — कोई API कॉल नहीं हुई।", // needs-review
+    "tidy.audit-run-deep": "गहरी जाँच चलाएँ", // needs-review
+    "tidy.audit-run-deep-estimate": "गहरी जाँच चलाएँ (लागत का अनुमान)", // needs-review
+    "tidy.audit-running-deep": "{scope} पर गहरी जाँच चल रही है...", // needs-review
+    "tidy.audit-deep-failed": "गहरी जाँच नहीं हो सकी: {error}", // needs-review
+    "tidy.audit-last": "पिछला ऑडिट: {time}", // needs-review
+    "tidy.audit-first": "इस मेमोरी का पहला ऑडिट।", // needs-review
+    "tidy.audit-header-quick-one": "मेमोरी ऑडिट (तेज़ जाँच, मुफ़्त) — 1 नतीजा · दायरा: {scope}", // needs-review
+    "tidy.audit-header-quick-many": "मेमोरी ऑडिट (तेज़ जाँच, मुफ़्त) — {n} नतीजे · दायरा: {scope}", // needs-review
+    "tidy.audit-header-deep-one": "मेमोरी ऑडिट (गहरी जाँच) — 1 नतीजा · दायरा: {scope}", // needs-review
+    "tidy.audit-header-deep-many": "मेमोरी ऑडिट (गहरी जाँच) — {n} नतीजे · दायरा: {scope}", // needs-review
+    "tidy.audit-skipped": "{icon} {label} (छोड़ा गया — सिर्फ़ गहरी जाँच में)", // needs-review
+    "tidy.cat.broken-characters": "बिगड़े अक्षर", // needs-review
+    "tidy.cat.format-violations": "फ़ॉर्मैट की गड़बड़ियाँ", // needs-review
+    "tidy.cat.date-inconsistencies": "तारीखों में अंतर", // needs-review
+    "tidy.cat.duplicate-headers": "दोहराए गए शीर्षक", // needs-review
+    "tidy.cat.near-duplicates": "लगभग-दोहराव", // needs-review
+    "tidy.cat.name-mismatches": "नाम में अंतर", // needs-review
+    "tidy.cat.photo-issues": "फ़ोटो की गड़बड़ियाँ", // needs-review
+    "tidy.audit-copy": "  ({n} में से प्रति {i})", // needs-review
+    "tidy.audit-line": " — पंक्ति {n}", // needs-review
+    "tidy.audit-heading": "{file} → शीर्षक: \"{section}\"", // needs-review
+    "tidy.audit-expected": "होना चाहिए: {value}", // needs-review
+    "tidy.audit-header-vs-created": "शीर्षक की तारीख {header} ≠ बनाया गया {created}", // needs-review
+    "tidy.audit-stale-due": "खुला है, पर तय तारीख निकल चुकी ({due})", // needs-review
+    "tidy.audit-dup-detail": "यह शीर्षक इस फ़ाइल में एक से ज़्यादा बार है। हर प्रति खोलें और उन्हें मिलाएँ या फ़ालतू हटाएँ।", // needs-review
+    "tidy.audit-open-name": "खोलें: {name}", // needs-review
+    "tidy.audit-open": "खोलें", // needs-review
+    "tidy.audit-ignore": "अनदेखा करें", // needs-review
+    "tidy.audit-ignored": "अनदेखा किया", // needs-review
+    "tidy.audit-ignore-failed": "अनदेखा करना सेव नहीं हो सका: {error}", // needs-review
+    "tidy.deleting": "हटाया जा रहा है…", // needs-review
+    "tidy.deleted": "हटा दिया", // needs-review
+    "tidy.audit-cannot-open": "खोला नहीं जा सकता — फ़ाइल या हिस्से का हवाला नहीं है।", // needs-review
+    "tidy.audit-open-manually": "{file} → {section} खुद खोलें।", // needs-review
+    "tidy.scanning-verbose": "{file} में लंबे रिकॉर्ड खोजे जा रहे हैं...", // needs-review
+    "tidy.no-verbose": "कोई लंबा रिकॉर्ड नहीं मिला — मेमोरी कसी हुई है।", // needs-review
+    "tidy.compact-review-failed": "कॉम्पैक्ट समीक्षा नहीं हो सकी: {error}", // needs-review
+    "tidy.compact-count-one": "1 लंबा रिकॉर्ड मिला — कॉम्पैक्ट का स्तर चुनने के लिए लोड करें दबाएँ", // needs-review
+    "tidy.compact-count-many": "{n} लंबे रिकॉर्ड मिले — हर एक पर कॉम्पैक्ट का स्तर चुनने के लिए लोड करें दबाएँ", // needs-review
+    "tidy.load": "लोड करें", // needs-review
+    "tidy.collapse": "▲ छोटा करें", // needs-review
+    "tidy.smaller": "~{n}% छोटा", // needs-review
+    "tidy.compact-level": "कॉम्पैक्ट का स्तर:", // needs-review
+    "tidy.level-normal": "सामान्य", // needs-review
+    "tidy.level-medium": "मध्यम", // needs-review
+    "tidy.level-high": "ज़्यादा", // needs-review
+    "tidy.level-warn-medium": "पुरानी टाइमलाइन प्रविष्टियाँ सारांश में बदल दी जाएँगी। ध्यान से देखें।", // needs-review
+    "tidy.level-warn-high": "⚠ बहुत कड़ा — सिर्फ़ ज़रूरी बातें रखता है। सेव करने से पहले हर पंक्ति देखें।", // needs-review
+    "tidy.before": "पहले", // needs-review
+    "tidy.after": "बाद में — नीचे बदलें", // needs-review
+    "tidy.could-not-load-original": "मूल रिकॉर्ड लोड नहीं हो सका।", // needs-review
+    "tidy.no-compaction": "(इस स्तर पर कॉम्पैक्ट करने की ज़रूरत नहीं)", // needs-review
+    "tidy.error": "गड़बड़ी: {error}", // needs-review
+    "tidy.compacting-one": "1 हिस्सा कॉम्पैक्ट हो रहा है...", // needs-review
+    "tidy.compacting-many": "{n} हिस्से कॉम्पैक्ट हो रहे हैं...", // needs-review
+    "tidy.compacted": "कॉम्पैक्ट हुए: {list} · काम की मेमोरी में {kb} KB बचे", // needs-review
+    "tidy.val-empty": "खाली सामग्री सेव नहीं की जा सकती।", // needs-review
+    "tidy.val-first-line": "पहली पंक्ति नाम के साथ ## शीर्षक होनी चाहिए — जैसे \"## {title}\"", // needs-review
+    "tidy.val-header-changed": "शीर्षक बदल गया — पहली पंक्ति \"## {title}\" ही रखें", // needs-review
+    "tidy.val-too-short": "सामग्री बहुत छोटी लग रही है — शायद गलती से मिट गई", // needs-review
+    "tidy.tier-label-active": "सक्रिय", // needs-review
+    "tidy.tier-label-archive": "आर्काइव", // needs-review
+    "tidy.tier-label-cold": "Cold Storage", // needs-review
+    "tidy.move-to-tier": "{tier} में ले जाएँ?", // needs-review
+    "tidy.save-failed-short": "सेव नहीं हो सका।", // needs-review
+    "tidy.save-before-move-failed": "ले जाने से पहले सेव नहीं हो सका।", // needs-review
+    "tidy.move-failed-short": "ले जाया नहीं जा सका।", // needs-review
+    "tidy.unsupported-move": "यह स्तर बदलाव संभव नहीं है।", // needs-review
+    "tidy.moved-to-tier": "\"{section}\" को {tier} में ले जाया गया।", // needs-review
+    "tidy.close-failed": "बंद नहीं हो सका: {error}", // needs-review
+    "tidy.reopen-failed": "फिर से नहीं खुल सका: {error}", // needs-review
+    "tidy.not-found": "\"{section}\" नहीं मिला।", // needs-review
+    "tidy.find-none": "कोई मेल नहीं", // needs-review
+    "tidy.find-pos": "{n} में से {i} · \"{word}\"", // needs-review
+    "tidy.health-stat": "**{active}K सक्रिय + {archive}K आर्काइव · कुल मिलाकर Claude के बजट का {pct}%।**", // needs-review
+    "tidy.health-intro-a": "📦 आपकी मेमोरी भरने लगी है — {stat}\n\nWhosWhoZoo की मेमोरी के तीन स्तर हैं — दूसरे स्तर को जानने का यह अच्छा मौका है।\n\n  • सक्रिय — जो हर चैट में लोड होता है\n  • आर्काइव — पुराने रिकॉर्ड, जो सिर्फ़ 📦 आर्काइव चालू होने पर लोड होते हैं\n  • Cold storage — हमेशा खोजे जा सकते हैं, कभी अपने-आप लोड नहीं होते (ज़रूरत पड़ने पर हम इस पर लौटेंगे)\n\nसक्रिय मेमोरी भरने पर जगह बनाने के कुछ तरीके हैं:\n\n  • /archive-review — AI आर्काइव में भेजने लायक रिकॉर्ड सुझाता है\n  • /compact-review — AI लंबे रिकॉर्ड सुझाता है जिन्हें आप छोटा कर सकते हैं\n  • /browse people (या कोई भी फ़ाइल) — सभी रिकॉर्ड आकार के क्रम में देखें\n  • /edit [नाम] से कोई भी रिकॉर्ड खोलें और उसे खुद भेजने के लिए → आर्काइव दबाएँ\n\nकोई जल्दी नहीं। जब पाँच मिनट हों, तब कर लें।", // needs-review
+    "tidy.health-intro-ab": "📦 आपकी मेमोरी भर रही है — {stat}\n\nआपने आर्काइव करना शुरू कर दिया है (बढ़िया — यही दूसरा स्तर है)। अब तीसरे स्तर को जानने का अच्छा मौका है:\n\n  • सक्रिय + आर्काइव — जो आप पहले से जानते हैं\n  • **Cold storage** — हमेशा के लिए रखा जाता है, /recall से खोजा जा सकता है, कभी अपने-आप लोड नहीं होता। आकार की कोई सीमा नहीं।\n\nयहाँ से दो रास्ते:\n\n  • /archive-review — और सक्रिय रिकॉर्ड आर्काइव में भेजें\n  • /deep-review — पुराने आर्काइव रिकॉर्ड cold storage में भेजें\n\nआपके पास क्या है, यह देखने के लिए: /browse archive people आर्काइव किए गए लोगों को आकार के क्रम में दिखाता है। किसी भी /edit [नाम] विंडो में → Cold बटन रिकॉर्ड को सीधे भेज देता है। वे आपके ही रहते हैं — /recall [नाम या विषय] cold storage में कुछ भी तुरंत ढूँढ लेता है।", // needs-review
+    "tidy.health-intro-b": "📦 आपका आर्काइव काफ़ी बड़ा हो गया है — {stat}\n\nआप नियमित रूप से आर्काइव कर रहे हैं। लंबे समय तक बढ़ते रहने के लिए तीसरा स्तर ही रास्ता है:\n\n**Cold storage** — ऐसे रिकॉर्ड जो आप रखते हैं पर कभी अपने-आप लोड नहीं होते। /recall [नाम या विषय] से खोजे जा सकते हैं। **कोई सीमा नहीं।**\n\nशुरू करने के तीन तरीके:\n\n  • /deep-review — AI भेजने लायक आर्काइव रिकॉर्ड दिखाता है\n  • /browse archive people — आर्काइव रिकॉर्ड आकार के क्रम में देखें; सबसे बड़े चुनें\n  • /edit [नाम] → सीधे भेजने के लिए → Cold दबाएँ\n\nकुछ भी हटाया नहीं जाता। /recall उसे वापस लाता है; /restore [नाम] भेजे गए रिकॉर्ड को वापस ला देता है।", // needs-review
+    "tidy.nudge-stat": "कुल {pct}% ({active}K सक्रिय + {archive}K आर्काइव)", // needs-review
+    "tidy.nudge-info-a": "📦 मेमोरी {stat} पर है। सुझाव देखने के लिए /archive-review, या रिकॉर्ड आकार के क्रम में देखने के लिए /browse चलाएँ।", // needs-review
+    "tidy.nudge-info-ab": "📦 मेमोरी {stat} पर है। सक्रिय → आर्काइव के लिए /archive-review, या आर्काइव → cold storage शुरू करने के लिए /deep-review चलाएँ।", // needs-review
+    "tidy.nudge-info-b": "📦 मेमोरी {stat} पर है। पुराने आर्काइव आइटम cold storage में भेजने के लिए /deep-review चलाएँ। उन्हें आकार के क्रम में देखने के लिए /browse archive।", // needs-review
+    "tidy.nudge-warn-a": "⚠ मेमोरी {stat} पर है। सक्रिय मेमोरी भर रही है — जगह बनाने के लिए /archive-review या /compact-review चलाएँ।", // needs-review
+    "tidy.nudge-warn-ab": "⚠ मेमोरी {stat} पर है। /archive-review और /deep-review दोनों मदद करते हैं। गलती से कुछ भेज दें तो /restore [नाम]।", // needs-review
+    "tidy.nudge-warn-b": "⚠ मेमोरी {stat} पर है। जल्दी /deep-review चलाएँ — कुल मिलाकर Claude की सीमा के करीब है। सबसे बड़े रिकॉर्ड /browse archive में दिखते हैं।", // needs-review
+    "tidy.nudge-crit-a": "🚨 मेमोरी {stat} पर है। Claude की संदर्भ सीमा लगभग पूरी। रिकॉर्ड आर्काइव में भेजने के लिए अभी /archive-review चलाएँ।", // needs-review
+    "tidy.nudge-crit-ab": "🚨 मेमोरी {stat} पर है। आर्काइव चालू करने पर Claude की संदर्भ सीमा पार हो जाएगी। अभी /archive-review और /deep-review चलाएँ।", // needs-review
+    "tidy.nudge-crit-b": "🚨 मेमोरी {stat} पर है। आर्काइव चालू करने पर Claude की संदर्भ सीमा पार हो जाएगी — आपका संदेश नहीं जाएगा। अभी /deep-review चलाएँ।", // needs-review
+    "everyday.saved-next": "सेव हो गया। अगला बदलाव — {n} में से {i}। सेव करें दबाएँ या बताएँ क्या बदलना है।", // needs-review
+    "everyday.saved-plain": "सेव हो गया।", // needs-review
+    "everyday.op-warnings": " · ⚠ चेतावनियाँ: {list}", // needs-review
+    "everyday.reopened-updated": "फिर से खोला और बदला गया — {file} ✓{warn}\n\n{summary}", // needs-review
+    "everyday.saved-confirmed": "सेव हुआ और जाँचा गया — {file} ✓{warn}\n\n{summary}", // needs-review
+    "everyday.saved-not-visible": "सेव हुआ — {file} (लिखा गया, पर दोबारा पढ़ने पर हिस्सा अभी नहीं दिख रहा)", // needs-review
+    "everyday.saved-unverified": "सेव हुआ — {file} (जाँच नहीं हो सकी, अपना कनेक्शन देखें)", // needs-review
+    "everyday.saved-no-readback": "सेव हुआ · दोबारा पढ़कर जाँच नहीं हो सकी", // needs-review
+    "everyday.saved-verified": "सेव हुआ और जाँचा गया।", // needs-review
+    "everyday.closed-loop-exists": "\"{title}\" नाम का एक बंद काम पहले से है। उसे फिर से खोलने या देखने के लिए खोलें, या मुझसे किसी और नाम से नई सूची बनाने को कहें।", // needs-review
+    "everyday.couldnt-save": "सेव नहीं हो सका: {error}", // needs-review
+    "everyday.couldnt-save-create": "सेव नहीं हो सका: {error}\n\nपहले मुझसे {name} के लिए नया रिकॉर्ड बनाने को कहें, फिर उसमें जानकारी जोड़ी जा सकेगी।", // needs-review
+    "everyday.this-person": "इस व्यक्ति", // needs-review
+    "everyday.cancelled-nothing": "रद्द — कुछ भी सेव नहीं हुआ।", // needs-review
+    "everyday.cancelled-more": "रद्द — कुछ भी सेव नहीं हुआ। बाकी सुझाए गए बदलाव भी हटा दिए गए।", // needs-review
+    "everyday.checklist-failed": "अपडेट नहीं हो सका: {error}", // needs-review
+    "everyday.delete-photo": "फ़ोटो हटाएँ", // needs-review
+    "everyday.photo-r2-missing": "आपके worker पर फ़ोटो स्टोरेज (R2) सेट नहीं है।", // needs-review
+    "everyday.upload-failed": "अपलोड नहीं हो सका: {error}", // needs-review
+    "everyday.src-view": "🔗 स्रोत देखें", // needs-review
+    "everyday.src-checking": "🔗 स्रोत जाँचे जा रहे हैं…", // needs-review
+    "everyday.src-finding": "🔗 स्रोत खोजे जा रहे हैं…", // needs-review
+    "everyday.src-relabeled-one": "जवाब में {names} का हवाला है, जो आपके नोट्स में कोई रिकॉर्ड नहीं है। ये रिकॉर्ड जवाब की बात से मेल खाते हैं — हो सकता है बात ठीक यहीं से न आई हो।", // needs-review
+    "everyday.src-relabeled-many": "जवाब में {names} का हवाला है, जो आपके नोट्स में रिकॉर्ड नहीं हैं। ये रिकॉर्ड जवाब की बात से मेल खाते हैं — हो सकता है बात ठीक यहीं से न आई हो।", // needs-review
+    "everyday.src-none": "इस जवाब के लिए कोई खास रिकॉर्ड इस्तेमाल नहीं हुआ।", // needs-review
+    "everyday.src-guessed": "इस जवाब में कोई स्रोत नहीं बताया गया। ये रिकॉर्ड सिर्फ़ उसमें आए नामों से मेल खाते हैं — हो सकता है बात यहाँ से न आई हो।", // needs-review
+    "everyday.src-unverified-one": "इनमें से एक को अभी आपके नोट्स से नहीं जाँचा जा सका।", // needs-review
+    "everyday.src-unverified-many": "इनमें से {n} को अभी आपके नोट्स से नहीं जाँचा जा सका।", // needs-review
+    "everyday.src-ambiguous": "जवाब में {names} का हवाला है, जो किसी एक रिकॉर्ड की ओर इशारा नहीं करता, इसलिए पता नहीं चलता कि कौन-सा मतलब था।", // needs-review
+    "everyday.src-missing-one": "जवाब में हवाला है, पर आपके नोट्स में कहीं नहीं मिला: {names}। उस रिकॉर्ड के बारे में कही बात पर सावधानी से भरोसा करें।", // needs-review
+    "everyday.src-missing-many": "जवाब में हवाला है, पर आपके नोट्स में कहीं नहीं मिले: {names}। उन रिकॉर्ड के बारे में कही बात पर सावधानी से भरोसा करें।", // needs-review
+    "everyday.journal-usage": "इस्तेमाल: /journal <आपकी प्रविष्टि>\n\nया आवाज़ से डायरी शुरू करने के लिए बातचीत मोड में गोले को दबाए रखें।", // needs-review
+    "everyday.polishing": "प्रविष्टि सँवारी जा रही है...", // needs-review
+    "everyday.journal-summary": "डायरी प्रविष्टि · {summary}", // needs-review
+    "everyday.journal-summary-date": "डायरी प्रविष्टि · {date} {time}", // needs-review
+    "everyday.cmd-partial": "लगता है आपने कमांड लिखना शुरू किया है। कुछ और अक्षर लिखें और मेनू से चुनने के लिए ↑/↓ इस्तेमाल करें, या पूरी सूची के लिए /help।", // needs-review
+    "everyday.cmd-unknown": "अनजान कमांड: {cmd}\n\n/ लिखें और मेनू से चुनने के लिए ↑/↓ तीर इस्तेमाल करें, या पूरी सूची के लिए /help। अगर आप \"{cmd}\" को टेक्स्ट की तरह भेजना चाहते थे, तो शुरू का / हटा दें।", // needs-review
+    "everyday.cache-new": "⚡ नया सत्र", // needs-review
+    "everyday.analyzing-verbosity": "\"{section}\" कितना लंबा है, यह जाँचा जा रहा है...", // needs-review
+    "everyday.updates-ready-many": "मेमोरी के {n} बदलाव तैयार — {n} में से 1 देखा जा रहा है। सेव करें दबाएँ या बताएँ क्या बदलना है।", // needs-review
+    "everyday.update-ready": "मेमोरी का बदलाव तैयार — सेव करें दबाएँ या बताएँ क्या बदलना है।", // needs-review
 
     // ---- Photo UI ----
     "photo.strip.label":         "फ़ोटो ({n})", // needs-review

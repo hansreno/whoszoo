@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.17
-const APP_VERSION = "1.9.17";
+// WhosZoo — Frontend App v1.9.18
+const APP_VERSION = "1.9.18";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -438,80 +438,30 @@ function _memoryHealth(d) {
 }
 
 function _firstTimeIntro(h) {
-  const stat = `**${h.activeK}K active + ${h.archiveK}K archive · ${h.combinedPct}% of Claude's budget combined.**`;
-  if (h.track === "A") {
-    return [
-      `📦 Your memory is starting to fill up — ${stat}`,
-      "",
-      "WhosWhoZoo's memory has three tiers — now's a good moment to meet the second one.",
-      "",
-      "  • Active — what's loaded into every chat",
-      "  • Archive — older records, loaded only when 📦 Archive is ON",
-      "  • Cold storage — searchable forever, never auto-loaded (we'll come back to this when you need it)",
-      "",
-      "When active fills up, you have a few ways to free space:",
-      "",
-      "  • /archive-review — AI suggests records to move into archive",
-      "  • /compact-review — AI suggests verbose records you can tighten in place",
-      "  • /browse people (or any file) — see all records sorted by size",
-      "  • Open any record with /edit [name] and tap → Archive to move it manually",
-      "",
-      "No rush. Run any of these when you have five minutes.",
-    ].join("\n");
-  }
-  if (h.track === "AB") {
-    return [
-      `📦 Your memory is filling up — ${stat}`,
-      "",
-      "You've started archiving (good — that's the second tier). Now's a good moment to meet the third:",
-      "",
-      "  • Active + Archive — what you already know",
-      "  • **Cold storage** — kept forever, searchable via /recall, never auto-loaded. Unlimited size.",
-      "",
-      "Two paths from here:",
-      "",
-      "  • /archive-review — move more active records into archive",
-      "  • /deep-review — move older archive records into cold storage",
-      "",
-      "To inspect what you have: /browse archive people shows archived people sorted by size. From any /edit [name] modal, the → Cold button moves a record directly. They stay yours — /recall [name or topic] finds anything in cold storage instantly.",
-    ].join("\n");
-  }
-  // Track B
-  return [
-    `📦 You've got a substantial archive — ${stat}`,
-    "",
-    "You've been archiving regularly. The third tier is what unblocks long-term growth:",
-    "",
-    "**Cold storage** — records you keep but never auto-load. Searchable via /recall [name or topic]. **Unlimited.**",
-    "",
-    "Three ways to start:",
-    "",
-    "  • /deep-review — AI surfaces archive records to move",
-    "  • /browse archive people — see archived records sorted by size; pick the heaviest",
-    "  • /edit [name] → tap → Cold to move one directly",
-    "",
-    "Nothing is deleted. /recall brings it back; /restore [name] undoes a move.",
-  ].join("\n");
+  const stat = t("tidy.health-stat", { active: h.activeK, archive: h.archiveK, pct: h.combinedPct });
+  if (h.track === "A") return t("tidy.health-intro-a", { stat });
+  if (h.track === "AB") return t("tidy.health-intro-ab", { stat });
+  return t("tidy.health-intro-b", { stat });
 }
 
 function _repeatNudge(h) {
-  const stat = `${h.combinedPct}% combined (${h.activeK}K active + ${h.archiveK}K archive)`;
+  const stat = t("tidy.nudge-stat", { pct: h.combinedPct, active: h.activeK, archive: h.archiveK });
   // Tier 70-85
   if (h.tier === "info") {
-    if (h.track === "A")  return `📦 Memory at ${stat}. /archive-review to surface candidates, or /browse to see records by size.`;
-    if (h.track === "AB") return `📦 Memory at ${stat}. /archive-review for active → archive, or /deep-review to start moving archive → cold storage.`;
-    return                       `📦 Memory at ${stat}. /deep-review to move older archive items to cold storage. /browse archive to see them by size.`;
+    if (h.track === "A")  return t("tidy.nudge-info-a", { stat });
+    if (h.track === "AB") return t("tidy.nudge-info-ab", { stat });
+    return                       t("tidy.nudge-info-b", { stat });
   }
   // Tier 85-95
   if (h.tier === "warn") {
-    if (h.track === "A")  return `⚠ Memory at ${stat}. Active is filling up — /archive-review or /compact-review to free space.`;
-    if (h.track === "AB") return `⚠ Memory at ${stat}. /archive-review and /deep-review both help. /restore [name] if you move something by mistake.`;
-    return                       `⚠ Memory at ${stat}. Run /deep-review soon — combined is close to Claude's limit. /browse archive shows what's biggest.`;
+    if (h.track === "A")  return t("tidy.nudge-warn-a", { stat });
+    if (h.track === "AB") return t("tidy.nudge-warn-ab", { stat });
+    return                       t("tidy.nudge-warn-b", { stat });
   }
   // Tier 95+
-  if (h.track === "A")  return `🚨 Memory at ${stat}. About to hit Claude's context limit. Run /archive-review to move records to archive now.`;
-  if (h.track === "AB") return `🚨 Memory at ${stat}. Turning Archive ON will exceed Claude's context window. Run /archive-review and /deep-review now.`;
-  return                       `🚨 Memory at ${stat}. Turning Archive ON will exceed Claude's context window — your message will fail. Run /deep-review now.`;
+  if (h.track === "A")  return t("tidy.nudge-crit-a", { stat });
+  if (h.track === "AB") return t("tidy.nudge-crit-ab", { stat });
+  return                       t("tidy.nudge-crit-b", { stat });
 }
 
 // ---- "Since last time" card (v1.9.16) ----
@@ -2433,11 +2383,11 @@ async function sendMessage(text, brief = false, silent = false) {
     inputEl.value = "";
     inputEl.style.height = "auto";
     runReviewIgnoredList({
-      title: "Archive ignored",
+      title: t("tidy.archive-ignored-title"),
       listEndpoint: "/archiveDismissed",
       undismissEndpoint: "/archiveUndismiss",
       pruneEndpoint: "/archivePrune",
-      emptyHint: "Nothing dismissed yet. Use /archive-review and tap Skip on any candidate to add it here.",
+      emptyHint: t("tidy.archive-ignored-empty"),
     });
     return;
   }
@@ -2452,8 +2402,8 @@ async function sendMessage(text, brief = false, silent = false) {
     const context = archiveReviewMatch[3] || null;
     const fileMap = { people: "people.md", loops: "loops.md", reflections: "reflections.md", fragments: "fragments.md" };
     const targetFile = fileArg ? fileMap[fileArg.toLowerCase()] : null;
-    const label = [targetFile || "all memory files", isDeep ? "deep" : "", context ? `"${context}"` : ""].filter(Boolean).join(" · ");
-    appendMessage("system", `Analyzing ${label}...`);
+    const label = [targetFile || t("tidy.label-all-files"), isDeep ? t("tidy.label-deep") : "", context ? `"${context}"` : ""].filter(Boolean).join(" · ");
+    appendMessage("system", t("tidy.analyzing", { label }));
     runArchiveReview(targetFile, isDeep, context);
     return;
   }
@@ -2463,11 +2413,11 @@ async function sendMessage(text, brief = false, silent = false) {
     inputEl.value = "";
     inputEl.style.height = "auto";
     runReviewIgnoredList({
-      title: "Deep-archive ignored",
+      title: t("tidy.deep-ignored-title"),
       listEndpoint: "/deepDismissed",
       undismissEndpoint: "/deepUndismiss",
       pruneEndpoint: "/deepPrune",
-      emptyHint: "Nothing dismissed yet. Use /deep-review and tap Skip on any candidate to add it here.",
+      emptyHint: t("tidy.deep-ignored-empty"),
     });
     return;
   }
@@ -2479,8 +2429,8 @@ async function sendMessage(text, brief = false, silent = false) {
     inputEl.style.height = "auto";
     const fileArg = deepReviewMatch[1];
     const context = deepReviewMatch[2] || null;
-    const label = [fileArg ? `archive_${fileArg}` : "all archive files", context ? `"${context}"` : ""].filter(Boolean).join(" · ");
-    appendMessage("system", `Analyzing ${label} for cold storage candidates...`);
+    const label = [fileArg ? `archive_${fileArg}` : t("tidy.label-all-archive"), context ? `"${context}"` : ""].filter(Boolean).join(" · ");
+    appendMessage("system", t("tidy.analyzing-cold", { label }));
     runDeepReview(fileArg || null, context);
     return;
   }
@@ -2492,16 +2442,16 @@ async function sendMessage(text, brief = false, silent = false) {
     inputEl.value = "";
     inputEl.style.height = "auto";
     const query = restoreMatch[1].trim();
-    appendMessage("system", `Searching all archived tiers for "${query}"...`);
+    appendMessage("system", t("tidy.searching-archived", { query }));
     try {
       const qp = `/findSections?query=${encodeURIComponent(query)}&titleOnly=true&scope=allarchived`;
       const res = await api(qp, "GET");
       const data = await res.json();
       if (!data.ok || !data.results.length) {
-        appendMessage("system", `No archived heading matches "${query}". Try /references ${query} to search content.`);
+        appendMessage("system", t("tidy.no-archived-match", { query }));
         return;
       }
-      const msgEl = appendMessage("system", `Found ${data.results.length} match${data.results.length !== 1 ? "es" : ""} for "${query}". Tap one to restore to active memory:`);
+      const msgEl = appendMessage("system", t(data.results.length === 1 ? "tidy.found-restore-one" : "tidy.found-restore-many", { n: data.results.length, query }));
       const listEl = document.createElement("div");
       listEl.className = "delete-results-list";
       data.results.forEach(r => {
@@ -2511,8 +2461,8 @@ async function sendMessage(text, brief = false, silent = false) {
         item.setAttribute("tabindex", "0");
         item.setAttribute("role", "button");
         item.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); item.click(); } });
-        const tierLabel = isDeep ? "DEEP" : "ARCHIVE";
-        item.innerHTML = `<span class="delete-result-file">${escapeHtml(r.file)} <span style="font-size:0.75em;opacity:0.7">[${tierLabel}]</span></span> › <span class="delete-result-section">${escapeHtml(r.section)}</span><span class="delete-result-preview">${escapeHtml(r.preview)}</span>`;
+        const tierLabel = isDeep ? t("tidy.tier-cold") : t("tidy.tier-archive");
+        item.innerHTML = `<span class="delete-result-file">${escapeHtml(r.file)} <span style="font-size:0.75em;opacity:0.7">[${escapeHtml(tierLabel)}]</span></span> › <span class="delete-result-section">${escapeHtml(r.section)}</span><span class="delete-result-preview">${escapeHtml(r.preview)}</span>`;
         item.addEventListener("click", async () => {
           if (item.classList.contains("delete-result-done") || item.querySelector(".archive-expand")) return;
           const liveFileMap = {
@@ -2524,7 +2474,7 @@ async function sendMessage(text, brief = false, silent = false) {
           const destFile = liveFileMap[r.file] || r.file;
           const expand = document.createElement("div");
           expand.className = "archive-expand";
-          expand.innerHTML = `<div class="archive-expand-content">Loading...</div><div class="archive-confirm-row"><span class="archive-confirm-label">Restore to ${destFile}?</span><button class="archive-yes-btn">Restore</button><button class="archive-no-btn">Cancel</button></div>`;
+          expand.innerHTML = `<div class="archive-expand-content">${escapeHtml(t("tidy.loading"))}</div><div class="archive-confirm-row"><span class="archive-confirm-label">${escapeHtml(t("tidy.restore-to-file", { file: destFile }))}</span><button class="archive-yes-btn">${escapeHtml(t("tidy.restore"))}</button><button class="archive-no-btn">${escapeHtml(t("modal.btn-cancel"))}</button></div>`;
           item.appendChild(expand);
           try {
             const cr = await api(`/getMemoryFile?filename=${encodeURIComponent(r.file)}&section=${encodeURIComponent(r.section)}`, "GET");
@@ -2541,15 +2491,15 @@ async function sendMessage(text, brief = false, silent = false) {
               const res = await api(endpoint, "POST", payload);
               const d = await res.json();
               if (d.ok) {
-                const fromTier = isDeep ? "cold storage" : "archive";
-                appendMessage("system", `Restored "${r.section}" from ${fromTier} → ${d.restoredTo}. It is now in your active memory and will be included in all chats.`);
+                const fromTier = isDeep ? t("tidy.from-cold") : t("tidy.from-archive");
+                appendMessage("system", t("tidy.restored-from", { section: r.section, from: fromTier, to: d.restoredTo }));
                 item.classList.add("delete-result-done");
                 if (isDeep) refreshDeepBadge();
               } else {
-                appendMessage("system", `Restore failed: ${d.error || "unknown error"}`);
+                appendMessage("system", t("tidy.restore-failed", { error: d.error || t("tidy.unknown-error") }));
               }
             } catch (err) {
-              appendMessage("system", `Restore failed: ${errorText(err)}`);
+              appendMessage("system", t("tidy.restore-failed", { error: errorText(err) }));
             }
           });
           expand.querySelector(".archive-no-btn").addEventListener("click", (e) => {
@@ -2562,7 +2512,7 @@ async function sendMessage(text, brief = false, silent = false) {
       });
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Search failed: ${errorText(err)}`);
+      appendMessage("system", t("tidy.search-failed", { error: errorText(err) }));
     }
     return;
   }
@@ -2576,17 +2526,17 @@ async function sendMessage(text, brief = false, silent = false) {
     const fileArg = archiveSectionMatch[1];
     const query = archiveSectionMatch[2].trim();
     const targetFile = fileArg ? fileMap[fileArg.toLowerCase()] : null;
-    appendMessage("system", `Searching for "${query}"...`);
+    appendMessage("system", t("tidy.searching", { query }));
     try {
       const qp = `/findSections?query=${encodeURIComponent(query)}&titleOnly=true${targetFile ? `&file=${encodeURIComponent(targetFile)}` : ""}`;
       const res = await api(qp, "GET");
       const data = await res.json();
       if (!data.ok || !data.results.length) {
-        appendMessage("system", `No record heading matches "${query}". For content search try /references ${query} · for criteria-based review try /archive-review fragments deep ${query}`);
+        appendMessage("system", t("tidy.no-heading-archive", { query }));
         return;
       }
-      const fallbackNote = data.fallback ? " (no heading match — showing content matches)" : "";
-      const msgEl = appendMessage("system", `Found ${data.results.length} match${data.results.length !== 1 ? "es" : ""} for "${query}"${fallbackNote}. Tap one to archive:`);
+      const fallbackNote = data.fallback ? t("tidy.fallback-note") : "";
+      const msgEl = appendMessage("system", t(data.results.length === 1 ? "tidy.found-archive-one" : "tidy.found-archive-many", { n: data.results.length, query, note: fallbackNote }));
       const listEl = document.createElement("div");
       listEl.className = "delete-results-list";
       data.results.forEach(r => {
@@ -2601,7 +2551,7 @@ async function sendMessage(text, brief = false, silent = false) {
           // Load full record content then show inline confirm
           const expand = document.createElement("div");
           expand.className = "archive-expand";
-          expand.innerHTML = `<div class="archive-expand-content">Loading...</div><div class="archive-confirm-row"><span class="archive-confirm-label">Move to archive_${escapeHtml(r.file.replace('.md',''))}?</span><button class="archive-yes-btn">Archive</button><button class="archive-no-btn">Cancel</button></div>`;
+          expand.innerHTML = `<div class="archive-expand-content">${escapeHtml(t("tidy.loading"))}</div><div class="archive-confirm-row"><span class="archive-confirm-label">${escapeHtml(t("tidy.move-to-file", { file: "archive_" + r.file.replace('.md','') }))}</span><button class="archive-yes-btn">${escapeHtml(t("tidy.archive-btn"))}</button><button class="archive-no-btn">${escapeHtml(t("modal.btn-cancel"))}</button></div>`;
           item.appendChild(expand);
           // Load content
           try {
@@ -2618,13 +2568,13 @@ async function sendMessage(text, brief = false, silent = false) {
               const d = await res.json();
               const result = d.results && d.results[0];
               if (result && result.ok) {
-                appendMessage("system", `Archived "${r.section}" from ${r.file}.`);
+                appendMessage("system", t("tidy.archived-from", { section: r.section, file: r.file }));
                 item.classList.add("delete-result-done");
               } else {
-                appendMessage("system", `Archive failed: ${result?.error || "unknown error"}`);
+                appendMessage("system", t("tidy.archive-failed", { error: result?.error || t("tidy.unknown-error") }));
               }
             } catch (err) {
-              appendMessage("system", `Archive failed: ${errorText(err)}`);
+              appendMessage("system", t("tidy.archive-failed", { error: errorText(err) }));
             }
           });
           expand.querySelector(".archive-no-btn").addEventListener("click", (e) => {
@@ -2637,7 +2587,7 @@ async function sendMessage(text, brief = false, silent = false) {
       });
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Search failed: ${errorText(err)}`);
+      appendMessage("system", t("tidy.search-failed", { error: errorText(err) }));
     }
     return;
   }
@@ -2652,16 +2602,16 @@ async function sendMessage(text, brief = false, silent = false) {
     const fileArg = deepSectionMatch[1];
     const query = deepSectionMatch[2].trim();
     const targetFile = fileArg ? fileMap[fileArg.toLowerCase()] : null;
-    appendMessage("system", `Searching for "${query}" in all tiers...`);
+    appendMessage("system", t("tidy.searching-all-tiers", { query }));
     try {
       const qp = `/findSections?query=${encodeURIComponent(query)}&titleOnly=true&scope=all${targetFile ? `&file=${encodeURIComponent(targetFile)}` : ""}`;
       const res = await api(qp, "GET");
       const data = await res.json();
       if (!data.ok || !data.results.length) {
-        appendMessage("system", `No record heading matches "${query}". Try /references ${query} to search content.`);
+        appendMessage("system", t("tidy.no-heading", { query }));
         return;
       }
-      const msgEl = appendMessage("system", `Found ${data.results.length} match${data.results.length !== 1 ? "es" : ""} for "${query}". Tap one to move to cold storage:`);
+      const msgEl = appendMessage("system", t(data.results.length === 1 ? "tidy.found-cold-one" : "tidy.found-cold-many", { n: data.results.length, query }));
       const listEl = document.createElement("div");
       listEl.className = "delete-results-list";
       data.results.forEach(r => {
@@ -2675,7 +2625,7 @@ async function sendMessage(text, brief = false, silent = false) {
           if (item.classList.contains("delete-result-done") || item.querySelector(".archive-expand")) return;
           const expand = document.createElement("div");
           expand.className = "archive-expand";
-          expand.innerHTML = `<div class="archive-expand-content">Loading...</div><div class="archive-confirm-row"><span class="archive-confirm-label">Move to cold storage?</span><button class="archive-yes-btn">Move to Cold Storage</button><button class="archive-no-btn">Cancel</button></div>`;
+          expand.innerHTML = `<div class="archive-expand-content">${escapeHtml(t("tidy.loading"))}</div><div class="archive-confirm-row"><span class="archive-confirm-label">${escapeHtml(t("tidy.move-to-cold-q"))}</span><button class="archive-yes-btn">${escapeHtml(t("tidy.move-to-cold-btn"))}</button><button class="archive-no-btn">${escapeHtml(t("modal.btn-cancel"))}</button></div>`;
           item.appendChild(expand);
           try {
             const cr = await api(`/getMemoryFile?filename=${encodeURIComponent(r.file)}&section=${encodeURIComponent(r.section)}`, "GET");
@@ -2692,15 +2642,15 @@ async function sendMessage(text, brief = false, silent = false) {
               const result = d.results && d.results[0];
               if (result && result.ok) {
                 const deepCountNow = parseInt(document.getElementById("deep-record-count")?.textContent || "0", 10) || 0;
-                const tutorial = deepCountNow === 0 ? " Use /recall to find it or /restore to bring it back. The 🔐 badge in the header shows your cold storage count and browses all records when tapped." : "";
-                appendMessage("system", `Moved "${r.section}" to cold storage.${tutorial}`);
+                const tutorial = deepCountNow === 0 ? t("tidy.cold-tutorial-one") : "";
+                appendMessage("system", t("tidy.moved-to-cold", { section: r.section, tutorial }));
                 item.classList.add("delete-result-done");
                 refreshDeepBadge();
               } else {
-                appendMessage("system", `Move failed: ${result?.error || "unknown error"}`);
+                appendMessage("system", t("tidy.move-failed", { error: result?.error || t("tidy.unknown-error") }));
               }
             } catch (err) {
-              appendMessage("system", `Move failed: ${errorText(err)}`);
+              appendMessage("system", t("tidy.move-failed", { error: errorText(err) }));
             }
           });
           expand.querySelector(".archive-no-btn").addEventListener("click", (e) => {
@@ -2713,7 +2663,7 @@ async function sendMessage(text, brief = false, silent = false) {
       });
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Search failed: ${errorText(err)}`);
+      appendMessage("system", t("tidy.search-failed", { error: errorText(err) }));
     }
     return;
   }
@@ -2732,15 +2682,15 @@ async function sendMessage(text, brief = false, silent = false) {
       cold:    { people: "deeparchive_people.md", loops: "deeparchive_loops.md",reflections: "deeparchive_reflections.md",fragments: "deeparchive_fragments.md" },
     };
     const filename = fileMap[tier][fileType];
-    const tierLabel = tier === "active" ? "ACTIVE" : tier === "archive" ? "ARCHIVE" : "COLD STORAGE";
-    const msgEl = appendMessage("system", `Browsing ${tierLabel} › ${fileType}…`);
+    const tierLabel = tier === "active" ? t("tidy.tier-active") : tier === "archive" ? t("tidy.tier-archive") : t("tidy.tier-cold-storage");
+    const msgEl = appendMessage("system", t("tidy.browsing", { tier: tierLabel, file: fileType }));
     try {
       const res = await api(`/browseFile?filename=${encodeURIComponent(filename)}`, "GET");
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "Browse failed");
       const items = data.sections || data.headers.map(h => ({ title: h, tokLabel: null }));
-      if (!items.length) { msgEl.textContent = `${tierLabel} › ${fileType} is empty.`; return; }
-      msgEl.textContent = `${tierLabel} › ${fileType} — ${items.length} record${items.length !== 1 ? "s" : ""}`;
+      if (!items.length) { msgEl.textContent = t("tidy.browse-empty", { tier: tierLabel, file: fileType }); return; }
+      msgEl.textContent = t(items.length === 1 ? "tidy.browse-count-one" : "tidy.browse-count-many", { tier: tierLabel, file: fileType, n: items.length });
 
       const listEl = document.createElement("div");
       listEl.className = "browse-list";
@@ -2792,11 +2742,11 @@ async function sendMessage(text, brief = false, silent = false) {
             // Load content and open edit modal
             try {
               const cr = await api(`/getMemoryFile?filename=${encodeURIComponent(filename)}&section=${encodeURIComponent(sectionTitle)}`, "GET");
-              if (!cr.ok) { appendMessage("system", "Could not load record."); return; }
+              if (!cr.ok) { appendMessage("system", t("tidy.could-not-load-record")); return; }
               const content = await cr.text();
               showEditModal(sectionTitle, filename, content, null);
             } catch (err) {
-              appendMessage("system", `Load failed: ${errorText(err)}`);
+              appendMessage("system", t("tidy.load-failed", { error: errorText(err) }));
             }
           } else {
             // Cold storage — show restore buttons inline
@@ -2804,12 +2754,12 @@ async function sendMessage(text, brief = false, silent = false) {
             const destFile = liveFileMap[filename] || filename;
             const expand = document.createElement("div");
             expand.className = "browse-expand archive-expand";
-            expand.innerHTML = `<div class="archive-expand-content">Loading…</div><div class="archive-confirm-row"><span class="archive-confirm-label">Restore "${escapeHtml(sectionTitle)}" to ${escapeHtml(destFile)}?</span><button class="archive-yes-btn">→ Active</button><button class="archive-yes-btn browse-archive-btn">→ Archive</button><button class="archive-no-btn">Cancel</button></div>`;
+            expand.innerHTML = `<div class="archive-expand-content">${escapeHtml(t("tidy.loading"))}</div><div class="archive-confirm-row"><span class="archive-confirm-label">${escapeHtml(t("tidy.restore-q", { section: sectionTitle, file: destFile }))}</span><button class="archive-yes-btn">${escapeHtml(t("tidy.to-active"))}</button><button class="archive-yes-btn browse-archive-btn">${escapeHtml(t("tidy.to-archive"))}</button><button class="archive-no-btn">${escapeHtml(t("modal.btn-cancel"))}</button></div>`;
             item.appendChild(expand);
             try {
               const cr = await api(`/getMemoryFile?filename=${encodeURIComponent(filename)}&section=${encodeURIComponent(sectionTitle)}`, "GET");
-              expand.querySelector(".archive-expand-content").textContent = cr.ok ? await cr.text() : "Could not load.";
-            } catch { expand.querySelector(".archive-expand-content").textContent = "Could not load."; }
+              expand.querySelector(".archive-expand-content").textContent = cr.ok ? await cr.text() : t("everyday.load-failed");
+            } catch { expand.querySelector(".archive-expand-content").textContent = t("everyday.load-failed"); }
 
             expand.querySelectorAll(".archive-yes-btn").forEach(btn => {
               btn.addEventListener("click", async e => {
@@ -2820,14 +2770,14 @@ async function sendMessage(text, brief = false, silent = false) {
                   const res = await api("/restoreFromDeep", "POST", { filename, section: sectionTitle, toArchive });
                   const d = await res.json();
                   if (d.ok) {
-                    appendMessage("system", `Restored "${sectionTitle}" → ${toArchive ? "archive" : "active memory"}.`);
+                    appendMessage("system", t(toArchive ? "tidy.restored-to-archive-arrow" : "tidy.restored-to-active-arrow", { section: sectionTitle }));
                     item.classList.add("browse-done");
                     item.style.opacity = "0.4";
                     refreshDeepBadge();
                   } else {
-                    appendMessage("system", `Restore failed: ${d.error}`);
+                    appendMessage("system", t("tidy.restore-failed", { error: d.error }));
                   }
-                } catch (err) { appendMessage("system", `Restore failed: ${errorText(err)}`); }
+                } catch (err) { appendMessage("system", t("tidy.restore-failed", { error: errorText(err) })); }
               });
             });
             expand.querySelector(".archive-no-btn").addEventListener("click", e => { e.stopPropagation(); expand.remove(); });
@@ -2854,8 +2804,8 @@ async function sendMessage(text, brief = false, silent = false) {
             : [...builtItems];
         builtItems.forEach(({ el }) => el.remove());
         sorted.forEach(({ el }) => listEl.appendChild(el));
-        nameHeaderEl.textContent = "Name" + (browseSort.col === "name" ? (browseSort.dir === "asc" ? " ▲" : " ▼") : "");
-        if (tokHeaderEl) tokHeaderEl.textContent = "Size" + (browseSort.col === "tok" ? (browseSort.dir === "asc" ? " ▲" : " ▼") : "");
+        nameHeaderEl.textContent = t("tidy.col-name") + (browseSort.col === "name" ? (browseSort.dir === "asc" ? " ▲" : " ▼") : "");
+        if (tokHeaderEl) tokHeaderEl.textContent = t("tidy.col-size") + (browseSort.col === "tok" ? (browseSort.dir === "asc" ? " ▲" : " ▼") : "");
       };
 
       const cycleSort = col => {
@@ -2867,11 +2817,11 @@ async function sendMessage(text, brief = false, silent = false) {
 
       const headerEl = document.createElement("div");
       headerEl.className = "browse-header";
-      nameHeaderEl.textContent = "Name";
+      nameHeaderEl.textContent = t("tidy.col-name");
       nameHeaderEl.addEventListener("click", () => cycleSort("name"));
       headerEl.appendChild(nameHeaderEl);
       if (tokHeaderEl) {
-        tokHeaderEl.textContent = "Size";
+        tokHeaderEl.textContent = t("tidy.col-size");
         tokHeaderEl.addEventListener("click", () => cycleSort("tok"));
         headerEl.appendChild(tokHeaderEl);
       }
@@ -2880,7 +2830,7 @@ async function sendMessage(text, brief = false, silent = false) {
 
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Browse failed: ${errorText(err)}`);
+      appendMessage("system", t("tidy.browse-failed", { error: errorText(err) }));
     }
     return;
   }
@@ -2893,12 +2843,7 @@ async function sendMessage(text, brief = false, silent = false) {
     hideCmdSuggestions();
     inputEl.focus();
     inputEl.select();
-    appendMessage(
-      "system",
-      "Usage: /browse [archive|cold] <people|loops|fragments|reflections>\n\n" +
-      "Examples: /browse people · /browse archive loops · /browse cold fragments\n\n" +
-      "Tip: type /browse and use ↑/↓ arrows to pick from the list."
-    );
+    appendMessage("system", t("tidy.browse-usage"));
     return;
   }
 
@@ -2910,7 +2855,7 @@ async function sendMessage(text, brief = false, silent = false) {
     const fileMap = { people: "people.md", loops: "loops.md", reflections: "reflections.md", fragments: "fragments.md" };
     const fileArg = compactReviewMatch[1];
     const targetFile = fileArg ? fileMap[fileArg.toLowerCase()] : null;
-    appendMessage("system", `Scanning ${targetFile || "all memory files"} for verbose records...`);
+    appendMessage("system", t("tidy.scanning-verbose", { file: targetFile || t("tidy.label-all-files") }));
     runCompactReview(targetFile);
     return;
   }
@@ -2924,21 +2869,21 @@ async function sendMessage(text, brief = false, silent = false) {
     const fileArg = compactSectionMatch[1];
     const query = compactSectionMatch[2].trim();
     const targetFile = fileArg ? fileMap[fileArg.toLowerCase()] : null;
-    appendMessage("system", `Searching for "${query}"...`);
+    appendMessage("system", t("tidy.searching", { query }));
     try {
       const qp = `/findSections?query=${encodeURIComponent(query)}&titleOnly=true${targetFile ? `&file=${encodeURIComponent(targetFile)}` : ""}`;
       const res = await api(qp, "GET");
       const data = await res.json();
       if (!data.ok || !data.results.length) {
-        appendMessage("system", `No record heading matches "${query}". Try /references ${query} to search record content.`);
+        appendMessage("system", t("tidy.no-heading-content", { query, hint: "" }));
         return;
       }
-      const fallbackNote = data.fallback ? " (no heading match — showing content matches)" : "";
+      const fallbackNote = data.fallback ? t("tidy.fallback-note") : "";
       if (data.results.length === 1) {
         showCompactModal([{ file: data.results[0].file, sectionTitle: data.results[0].section, verbosityScore: null, tokenSavings: null }]);
         return;
       }
-      const msgEl = appendMessage("system", `Found ${data.results.length} matches for "${query}"${fallbackNote}. Tap one to compact:`);
+      const msgEl = appendMessage("system", t("tidy.found-compact", { n: data.results.length, query, note: fallbackNote }));
       const listEl = document.createElement("div");
       listEl.className = "delete-results-list";
       data.results.forEach(r => {
@@ -2952,7 +2897,7 @@ async function sendMessage(text, brief = false, silent = false) {
       });
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Search failed: ${errorText(err)}`);
+      appendMessage("system", t("tidy.search-failed", { error: errorText(err) }));
     }
     return;
   }
@@ -2966,23 +2911,23 @@ async function sendMessage(text, brief = false, silent = false) {
     const fileArg = editSectionMatch[1];
     const query = editSectionMatch[2].trim();
     const targetFile = fileArg ? fileMap[fileArg.toLowerCase()] : null;
-    appendMessage("system", `Searching for "${query}"${archiveMode === 1 ? " (including archive)" : ""}...`);
+    appendMessage("system", t(archiveMode === 1 ? "tidy.searching-incl-archive" : "tidy.searching", { query }));
     try {
       const qp = `/findSections?query=${encodeURIComponent(query)}&titleOnly=true${targetFile ? `&file=${encodeURIComponent(targetFile)}` : ""}${archiveMode === 1 ? "&scope=all" : ""}`;
       const res = await api(qp, "GET");
       const data = await res.json();
       if (!data.ok || !data.results.length) {
-        const archiveHint = !archiveMode ? " · enable 📦 Archive to include older records, or use /recall to search cold storage" : "";
-        appendMessage("system", `No record heading matches "${query}". Try /references ${query} to search record content.${archiveHint}`);
+        const archiveHint = !archiveMode ? t("tidy.archive-hint") : "";
+        appendMessage("system", t("tidy.no-heading-content", { query, hint: archiveHint }));
         return;
       }
-      const fallbackNote = data.fallback ? " (no heading match — showing content matches)" : "";
+      const fallbackNote = data.fallback ? t("tidy.fallback-note") : "";
       if (data.results.length === 1) {
         runEditSection(data.results[0].file, data.results[0].section, null, data.results[0].occurrenceIndex);
         return;
       }
       // Multiple matches — show tappable list
-      const msgEl = appendMessage("system", `Found ${data.results.length} matches for "${query}"${fallbackNote}. Tap one to edit:`);
+      const msgEl = appendMessage("system", t("tidy.found-edit", { n: data.results.length, query, note: fallbackNote }));
       const listEl = document.createElement("div");
       listEl.className = "delete-results-list";
       data.results.forEach(r => {
@@ -2996,7 +2941,7 @@ async function sendMessage(text, brief = false, silent = false) {
       });
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Search failed: ${errorText(err)}`);
+      appendMessage("system", t("tidy.search-failed", { error: errorText(err) }));
     }
     return;
   }
@@ -3007,22 +2952,22 @@ async function sendMessage(text, brief = false, silent = false) {
     inputEl.value = "";
     inputEl.style.height = "auto";
     const query = deleteMatch[1].trim();
-    appendMessage("system", `Searching for "${query}"${archiveMode ? " (including archive)" : ""}...`);
+    appendMessage("system", t(archiveMode ? "tidy.searching-incl-archive" : "tidy.searching", { query }));
     try {
       const res = await api(`/findSections?query=${encodeURIComponent(query)}&titleOnly=true${archiveMode ? "&scope=all" : ""}`, "GET");
       const data = await res.json();
       if (!data.ok || !data.results.length) {
-        const archiveHint = !archiveMode ? " · enable 📦 Archive to include older records, or use /recall to search cold storage" : "";
-        appendMessage("system", `No record heading matches "${query}". Try /references ${query} to search record content.${archiveHint}`);
+        const archiveHint = !archiveMode ? t("tidy.archive-hint") : "";
+        appendMessage("system", t("tidy.no-heading-content", { query, hint: archiveHint }));
         return;
       }
-      const fallbackNote = data.fallback ? " (no heading match — showing content matches)" : "";
+      const fallbackNote = data.fallback ? t("tidy.fallback-note") : "";
       if (data.results.length === 1) {
         showDeleteModal(data.results[0].file, data.results[0].section, null, false, data.results[0].occurrenceIndex);
         return;
       }
       // Multiple matches — show numbered list
-      const msgEl = appendMessage("system", `Found ${data.results.length} matches for "${query}"${fallbackNote}. Tap one to delete:`);
+      const msgEl = appendMessage("system", t("tidy.found-delete", { n: data.results.length, query, note: fallbackNote }));
       const listEl = document.createElement("div");
       listEl.className = "delete-results-list";
       data.results.forEach(r => {
@@ -3036,7 +2981,7 @@ async function sendMessage(text, brief = false, silent = false) {
       });
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Search failed: ${errorText(err)}`);
+      appendMessage("system", t("tidy.search-failed", { error: errorText(err) }));
     }
     return;
   }
@@ -3047,16 +2992,16 @@ async function sendMessage(text, brief = false, silent = false) {
     inputEl.value = "";
     inputEl.style.height = "auto";
     const query = referencesMatch[1].trim();
-    appendMessage("system", `Searching all records for references to "${query}"${archiveMode ? " (including archive)" : ""}...`);
+    appendMessage("system", t(archiveMode ? "tidy.searching-refs-archive" : "tidy.searching-refs", { query }));
     try {
       const res = await api(`/findSections?query=${encodeURIComponent(query)}${archiveMode ? "&scope=all" : ""}`, "GET");
       const data = await res.json();
       if (!data.ok || !data.results.length) {
-        const archiveHint = !archiveMode ? " · enable 📦 Archive to include older records, or use /recall to search cold storage" : "";
-        appendMessage("system", `No records mention "${query}".${archiveHint}`);
+        const archiveHint = !archiveMode ? t("tidy.archive-hint") : "";
+        appendMessage("system", t("tidy.no-mentions", { query, hint: archiveHint }));
         return;
       }
-      const msgEl = appendMessage("system", `Found ${data.results.length} record${data.results.length !== 1 ? "s" : ""} mentioning "${query}":`);
+      const msgEl = appendMessage("system", t(data.results.length === 1 ? "tidy.found-mentions-one" : "tidy.found-mentions-many", { n: data.results.length, query }));
       const listEl = document.createElement("div");
       listEl.className = "delete-results-list";
       data.results.forEach(r => {
@@ -3068,7 +3013,7 @@ async function sendMessage(text, brief = false, silent = false) {
       });
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Search failed: ${errorText(err)}`);
+      appendMessage("system", t("tidy.search-failed", { error: errorText(err) }));
     }
     return;
   }
@@ -3092,8 +3037,8 @@ async function sendMessage(text, brief = false, silent = false) {
         try {
           hostEl.style.opacity = "0.5";
           const res = await api(`/getMemoryFile?filename=${encodeURIComponent(r.file)}&section=${encodeURIComponent(r.section)}`, "GET");
-          content = res.ok ? await res.text() : "(Could not load record content.)";
-        } catch { content = "(Could not load record content.)"; }
+          content = res.ok ? await res.text() : t("tidy.could-not-load-content");
+        } catch { content = t("tidy.could-not-load-content"); }
         finally { hostEl.style.opacity = ""; }
       }
       const expand = document.createElement("div");
@@ -3104,7 +3049,7 @@ async function sendMessage(text, brief = false, silent = false) {
       //   secondary primary (Use in chat) on the right.
       // .archive-no-btn (Cancel) gets margin-left:auto via CSS so Delete
       // sits alone on the left and everything else clusters right.
-      expand.innerHTML = `<textarea class="archive-expand-textarea" spellcheck="false"></textarea><div class="archive-confirm-row vault-action-row"><button class="recall-delete-btn btn-ghost">Delete</button><button class="archive-no-btn">Cancel</button><select class="vault-restore-select"><option value="active">Restore to active</option><option value="archive">Restore to archive</option></select><button class="archive-yes-btn">Restore</button><button class="vault-save-btn" disabled>Save</button><button class="vault-context-btn">Use in chat</button></div>`;
+      expand.innerHTML = `<textarea class="archive-expand-textarea" spellcheck="false"></textarea><div class="archive-confirm-row vault-action-row"><button class="recall-delete-btn btn-ghost">${escapeHtml(t("tidy.delete"))}</button><button class="archive-no-btn">${escapeHtml(t("modal.btn-cancel"))}</button><select class="vault-restore-select"><option value="active">${escapeHtml(t("tidy.restore-to-active-opt"))}</option><option value="archive">${escapeHtml(t("tidy.restore-to-archive-opt"))}</option></select><button class="archive-yes-btn">${escapeHtml(t("tidy.restore"))}</button><button class="vault-save-btn" disabled>${escapeHtml(t("modal.btn-save"))}</button><button class="vault-context-btn">${escapeHtml(t("tidy.use-in-chat"))}</button></div>`;
       const ta       = expand.querySelector(".archive-expand-textarea");
       const saveBtn  = expand.querySelector(".vault-save-btn");
       ta.value = content;
@@ -3126,27 +3071,27 @@ async function sendMessage(text, brief = false, silent = false) {
         e.stopPropagation();
         const dest = expand.querySelector(".vault-restore-select").value;
         const restorePayload = { filename: r.file, section: r.section, toArchive: dest === "archive" };
-        if (!r.file || !r.section) { appendMessage("system", `Restore failed: missing file (${r.file}) or section (${r.section})`); return; }
+        if (!r.file || !r.section) { appendMessage("system", t("tidy.restore-missing", { file: r.file, section: r.section })); return; }
         try {
           const res = await api("/restoreFromDeep", "POST", restorePayload);
           const data = await res.json();
-          if (!data.ok) { appendMessage("system", `Restore failed: ${data.error}`); return; }
+          if (!data.ok) { appendMessage("system", t("tidy.restore-failed", { error: data.error })); return; }
           expand.remove();
           hostEl.classList.add("delete-result-done");
-          const destLabel = dest === "archive" ? "archive" : "active memory";
-          appendMessage("system", `"${r.section}" restored to ${destLabel}.`);
+          const destLabel = dest === "archive" ? t("tidy.dest-archive") : t("tidy.dest-active");
+          appendMessage("system", t("tidy.restored-to", { section: r.section, dest: destLabel }));
           refreshDeepBadge();
-        } catch (err) { appendMessage("system", `Restore failed: ${errorText(err)}`); }
+        } catch (err) { appendMessage("system", t("tidy.restore-failed", { error: errorText(err) })); }
       });
       // Save edits back to the deep-archive file. Uses /replaceSection so
       // header changes are validated for collision (same path Edit Record uses).
       saveBtn.addEventListener("click", async (e) => {
         e.stopPropagation();
         const newText = ta.value.trim();
-        if (!newText) { appendMessage("system", "Save failed: record cannot be empty."); return; }
+        if (!newText) { appendMessage("system", t("tidy.save-empty")); return; }
         saveBtn.disabled = true;
         const prevLabel = saveBtn.textContent;
-        saveBtn.textContent = "Saving…";
+        saveBtn.textContent = t("everyday.saving");
         try {
           const sectionHash = ta.dataset.openHash || "";
           const res = await api("/replaceSection", "POST", { filename: r.file, sectionTitle: r.section, compactedText: newText, ...(sectionHash ? { sectionHash } : {}), ...(typeof r.occurrenceIndex === "number" ? { occurrenceIndex: r.occurrenceIndex } : {}) });
@@ -3156,12 +3101,12 @@ async function sendMessage(text, brief = false, silent = false) {
             onReload: async () => {
               try {
                 const rr = await api(`/getMemoryFile?filename=${encodeURIComponent(r.file)}&section=${encodeURIComponent(r.section)}`, "GET");
-                if (!rr.ok) { appendMessage("system", "Reload failed — could not fetch fresh content."); return; }
+                if (!rr.ok) { appendMessage("system", t("everyday.reload-failed")); return; }
                 const fresh = await rr.text();
                 ta.value = fresh;
                 ta.dataset.openHash = await _sha256Hex(fresh);
               } catch (e) {
-                appendMessage("system", `Reload failed: ${errorText(e)}`);
+                appendMessage("system", t("everyday.reload-failed-detail", { error: errorText(e) }));
               }
             },
           })) {
@@ -3170,7 +3115,7 @@ async function sendMessage(text, brief = false, silent = false) {
             return;
           }
           if (!data.ok) {
-            appendMessage("system", `Save failed: ${data.error || "unknown error"}`);
+            appendMessage("system", t("tidy.save-failed", { error: data.error || t("tidy.unknown-error") }));
             saveBtn.disabled = false;
             saveBtn.textContent = prevLabel;
             return;
@@ -3178,10 +3123,10 @@ async function sendMessage(text, brief = false, silent = false) {
           // Reset the dirty baseline so Save re-disables until the next edit.
           ta.dataset.originalContent = ta.value;
           content = ta.value; // so Use in chat (below) picks up edits
-          saveBtn.textContent = "Saved";
+          saveBtn.textContent = t("tidy.saved-short");
           setTimeout(() => { if (saveBtn.isConnected) saveBtn.textContent = prevLabel; }, 1200);
         } catch (err) {
-          appendMessage("system", `Save failed: ${errorText(err)}`);
+          appendMessage("system", t("tidy.save-failed", { error: errorText(err) }));
           saveBtn.disabled = false;
           saveBtn.textContent = prevLabel;
         }
@@ -3195,7 +3140,7 @@ async function sendMessage(text, brief = false, silent = false) {
         pendingRecallContext = { section: r.section, file: r.file, content: useContent };
         updateVaultBar();
         updateMemoryBadge(_workingBytes);
-        appendMessage("system", `🔐 "${r.section}" loaded from cold storage — stays in chat until you tap clear.`);
+        appendMessage("system", t("tidy.loaded-from-cold", { section: r.section }));
       });
       // Delete from cold storage — uses the standard delete-confirm modal,
       // which surfaces the "no restore path" warning automatically since
@@ -3218,7 +3163,7 @@ async function sendMessage(text, brief = false, silent = false) {
       item.setAttribute("role", "button");
       item.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); item.click(); } });
       const fileDisplay = r.file.replace("deeparchive_", "").replace(".md", "").replace(/_/g, " ");
-      const fileLabel = `<span class="delete-result-file">${escapeHtml(fileDisplay)} <span style="font-size:0.75em;opacity:0.7">[cold storage]</span></span>`;
+      const fileLabel = `<span class="delete-result-file">${escapeHtml(fileDisplay)} <span style="font-size:0.75em;opacity:0.7">${escapeHtml(t("tidy.cold-file-label"))}</span></span>`;
       item.innerHTML = `${fileLabel} › <span class="delete-result-section">${escapeHtml(r.section)}</span>${r.preview ? `<span class="delete-result-preview">${escapeHtml(r.preview)}</span>` : ""}`;
       item.addEventListener("click", () => openColdRecord(r, item));
       listEl.appendChild(item);
@@ -3230,14 +3175,14 @@ async function sendMessage(text, brief = false, silent = false) {
       // with token sizes, click-to-expand showing the full record + Use in
       // chat / Restore / Delete. Mirrors the look of /browse cold per-file
       // but stacks all four sections in one chat message.
-      appendMessage("system", "Loading cold storage contents...");
+      appendMessage("system", t("tidy.loading-cold"));
       try {
         const files = ["deeparchive_people.md", "deeparchive_loops.md", "deeparchive_reflections.md", "deeparchive_fragments.md"];
         const labels = {
-          "deeparchive_people.md":      "People",
-          "deeparchive_loops.md":       "Loops",
-          "deeparchive_reflections.md": "Reflections",
-          "deeparchive_fragments.md":   "Fragments",
+          "deeparchive_people.md":      t("tidy.group-people"),
+          "deeparchive_loops.md":       t("tidy.group-loops"),
+          "deeparchive_reflections.md": t("tidy.group-reflections"),
+          "deeparchive_fragments.md":   t("tidy.group-fragments"),
         };
         const responses = await Promise.all(files.map(f =>
           api(`/browseFile?filename=${encodeURIComponent(f)}`, "GET")
@@ -3246,10 +3191,10 @@ async function sendMessage(text, brief = false, silent = false) {
         ));
         const total = responses.reduce((s, r) => s + (r.sections?.length || 0), 0);
         if (total === 0) {
-          appendMessage("system", "Cold storage is empty. Use /deep or /deep-review to move records here.");
+          appendMessage("system", t("tidy.cold-empty"));
           return;
         }
-        const msgEl = appendMessage("system", `Cold Storage — ${total} record${total !== 1 ? "s" : ""}`);
+        const msgEl = appendMessage("system", t(total === 1 ? "tidy.cold-total-one" : "tidy.cold-total-many", { n: total }));
 
         const parseTokLabel = label => {
           if (!label) return 0;
@@ -3265,7 +3210,7 @@ async function sendMessage(text, brief = false, silent = false) {
           // Section header showing the file label + count.
           const groupHeader = document.createElement("div");
           groupHeader.className = "browse-group-header";
-          groupHeader.textContent = `${labels[file]} — ${items.length} record${items.length !== 1 ? "s" : ""}`;
+          groupHeader.textContent = t(items.length === 1 ? "tidy.group-count-one" : "tidy.group-count-many", { label: labels[file], n: items.length });
           msgEl.appendChild(groupHeader);
 
           // Browse-style list with Name / Size sort header.
@@ -3287,7 +3232,7 @@ async function sendMessage(text, brief = false, silent = false) {
 
             const tierBadge = document.createElement("span");
             tierBadge.className = "browse-item-tier";
-            tierBadge.textContent = "COLD";
+            tierBadge.textContent = t("tidy.tier-cold");
             row.appendChild(tierBadge);
 
             if (tokLabel) {
@@ -3325,8 +3270,8 @@ async function sendMessage(text, brief = false, silent = false) {
                 : [...builtItems];
             builtItems.forEach(({ el }) => el.remove());
             sorted.forEach(({ el }) => listEl.appendChild(el));
-            nameHeaderEl.textContent = "Name" + (sortState.col === "name" ? (sortState.dir === "asc" ? " ▲" : " ▼") : "");
-            if (tokHeaderEl) tokHeaderEl.textContent = "Size" + (sortState.col === "tok" ? (sortState.dir === "asc" ? " ▲" : " ▼") : "");
+            nameHeaderEl.textContent = t("tidy.col-name") + (sortState.col === "name" ? (sortState.dir === "asc" ? " ▲" : " ▼") : "");
+            if (tokHeaderEl) tokHeaderEl.textContent = t("tidy.col-size") + (sortState.col === "tok" ? (sortState.dir === "asc" ? " ▲" : " ▼") : "");
           };
           const cycleSort = col => {
             sortState = sortState.col !== col ? { col, dir: "asc" }
@@ -3335,11 +3280,11 @@ async function sendMessage(text, brief = false, silent = false) {
             applySort();
           };
 
-          nameHeaderEl.textContent = "Name";
+          nameHeaderEl.textContent = t("tidy.col-name");
           nameHeaderEl.addEventListener("click", () => cycleSort("name"));
           headerEl.appendChild(nameHeaderEl);
           if (tokHeaderEl) {
-            tokHeaderEl.textContent = "Size";
+            tokHeaderEl.textContent = t("tidy.col-size");
             tokHeaderEl.addEventListener("click", () => cycleSort("tok"));
             headerEl.appendChild(tokHeaderEl);
           }
@@ -3349,30 +3294,30 @@ async function sendMessage(text, brief = false, silent = false) {
 
         const hint = document.createElement("div");
         hint.style.cssText = "font-size:0.75em;opacity:0.5;padding:6px 2px 2px";
-        hint.textContent = "Tip: type /recall [name] to search cold storage by content";
+        hint.textContent = t("tidy.recall-tip");
         msgEl.appendChild(hint);
       } catch (err) {
-        appendMessage("system", `Cold storage browse failed: ${errorText(err)}`);
+        appendMessage("system", t("tidy.cold-browse-failed", { error: errorText(err) }));
       }
       return;
     }
 
     // Search mode
-    appendMessage("system", `Searching cold storage for "${query}"...`);
+    appendMessage("system", t("tidy.searching-cold", { query }));
     try {
       const res = await api("/recall", "POST", { query, maxResults: 5 });
       const data = await res.json();
       if (!data.ok || !data.results || !data.results.length) {
-        appendMessage("system", `No cold storage records match "${query}". Try /references ${query} to search active and archive memory.`);
+        appendMessage("system", t("tidy.no-cold-match", { query }));
         return;
       }
-      const msgEl = appendMessage("system", `Found ${data.results.length} cold storage record${data.results.length !== 1 ? "s" : ""} matching "${query}". Tap one to preview:`);
+      const msgEl = appendMessage("system", t(data.results.length === 1 ? "tidy.found-cold-records-one" : "tidy.found-cold-records-many", { n: data.results.length, query }));
       const listEl = document.createElement("div");
       listEl.className = "delete-results-list";
       data.results.forEach(r => buildRecallItem(r, listEl));
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Cold storage search failed: ${errorText(err)}`);
+      appendMessage("system", t("tidy.cold-search-failed", { error: errorText(err) }));
     }
     return;
   }
@@ -3383,11 +3328,11 @@ async function sendMessage(text, brief = false, silent = false) {
     inputEl.value = "";
     inputEl.style.height = "auto";
     runReviewIgnoredList({
-      title: "Archive ignored",
+      title: t("tidy.archive-ignored-title"),
       listEndpoint: "/archiveDismissed",
       undismissEndpoint: "/archiveUndismiss",
       pruneEndpoint: "/archivePrune",
-      emptyHint: "Nothing dismissed yet. Use /archive-review and tap Skip on any candidate to add it here.",
+      emptyHint: t("tidy.archive-ignored-empty"),
     });
     return;
   }
@@ -3397,11 +3342,11 @@ async function sendMessage(text, brief = false, silent = false) {
     inputEl.value = "";
     inputEl.style.height = "auto";
     runReviewIgnoredList({
-      title: "Deep-archive ignored",
+      title: t("tidy.deep-ignored-title"),
       listEndpoint: "/deepDismissed",
       undismissEndpoint: "/deepUndismiss",
       pruneEndpoint: "/deepPrune",
-      emptyHint: "Nothing dismissed yet. Use /deep-review and tap Skip on any candidate to add it here.",
+      emptyHint: t("tidy.deep-ignored-empty"),
     });
     return;
   }
@@ -3431,12 +3376,12 @@ async function sendMessage(text, brief = false, silent = false) {
         if (new Date(m[1]) < cutoffUTC) aged.push(title);
       }
       if (!aged.length) {
-        appendMessage("system", `No journal entries older than ${days} days found in reflections.md.`);
+        appendMessage("system", t("tidy.flush-none", { days }));
         return;
       }
       // Extract full section blocks for zip export
       // Use trim() on both sides to guard against trailing-whitespace mismatch
-      const titleSet = new Set(aged.map(t => t.trim()));
+      const titleSet = new Set(aged.map(title => title.trim()));
       const agedBlocks = [];
       let si = 0;
       while (si < lines.length) {
@@ -3449,18 +3394,18 @@ async function sendMessage(text, brief = false, silent = false) {
       }
       const doMove = async (btnRow) => {
         btnRow.remove();
-        appendMessage("system", `Moving ${aged.length} entr${aged.length !== 1 ? "ies" : "y"} to archive_reflections.md...`);
+        appendMessage("system", t(aged.length === 1 ? "tidy.flush-moving-one" : "tidy.flush-moving-many", { n: aged.length }));
         try {
-          const moves = aged.map(t => ({ sourceFile: "reflections.md", sectionTitle: t }));
+          const moves = aged.map(title => ({ sourceFile: "reflections.md", sectionTitle: title }));
           const mvRes = await api("/moveToArchive", "POST", { moves });
           const mvData = await mvRes.json();
           const succeeded = mvData.results.filter(r => r.ok).length;
           const failed = mvData.results.filter(r => !r.ok);
-          let msg = `Archived ${succeeded} entr${succeeded !== 1 ? "ies" : "y"} to archive_reflections.md.`;
-          if (failed.length) msg += `\n⚠ ${failed.length} failed: ${failed.map(f => f.sectionTitle).join(", ")}`;
+          let msg = t(succeeded === 1 ? "tidy.flush-archived-one" : "tidy.flush-archived-many", { n: succeeded });
+          if (failed.length) msg += "\n" + t("tidy.flush-failed-list", { n: failed.length, list: failed.map(f => f.sectionTitle).join(", ") });
           appendMessage("system", msg);
         } catch (err) {
-          appendMessage("system", `Flush failed: ${errorText(err)}`);
+          appendMessage("system", t("tidy.flush-failed", { error: errorText(err) }));
         }
       };
       // Build a readable label for each entry: timestamp + first non-metadata content line
@@ -3470,12 +3415,12 @@ async function sendMessage(text, brief = false, silent = false) {
         const preview = firstContent ? ` — ${firstContent.trim().slice(0, 60)}${firstContent.trim().length > 60 ? "…" : ""}` : "";
         return `  · ${aged[i]}${preview}`;
       });
-      const msgEl = appendMessage("system", `${aged.length} journal entr${aged.length !== 1 ? "ies" : "y"} older than ${days} days — move all to archive?\n\nEntries that will be moved:\n${entryLabels.join("\n")}`);
+      const msgEl = appendMessage("system", t(aged.length === 1 ? "tidy.flush-confirm-one" : "tidy.flush-confirm-many", { n: aged.length, days, list: entryLabels.join("\n") }));
       const btnRow = document.createElement("div");
       btnRow.className = "delete-results-list";
       const dlMoveBtn = document.createElement("button");
       dlMoveBtn.className = "btn-archive-confirm";
-      dlMoveBtn.textContent = "Download zip + Move";
+      dlMoveBtn.textContent = t("tidy.flush-download-move");
       dlMoveBtn.addEventListener("click", async () => {
         const dateStr = new Date().toISOString().split("T")[0];
         const zipContent = `# Journal Archive — ${dateStr}\n\nExported from WhosWhoZoo before archiving.\n\n---\n\n` + agedBlocks.join("\n\n---\n\n");
@@ -3491,18 +3436,18 @@ async function sendMessage(text, brief = false, silent = false) {
       });
       const moveBtn = document.createElement("button");
       moveBtn.className = "btn-archive-confirm";
-      moveBtn.textContent = `Move ${aged.length} to archive`;
+      moveBtn.textContent = t("tidy.flush-move-n", { n: aged.length });
       moveBtn.addEventListener("click", () => doMove(btnRow));
       const cancelBtn = document.createElement("button");
       cancelBtn.className = "btn-secondary";
-      cancelBtn.textContent = "Cancel";
-      cancelBtn.addEventListener("click", () => { btnRow.remove(); appendMessage("system", "Cancelled."); });
+      cancelBtn.textContent = t("modal.btn-cancel");
+      cancelBtn.addEventListener("click", () => { btnRow.remove(); appendMessage("system", t("tidy.cancelled")); });
       btnRow.appendChild(dlMoveBtn);
       btnRow.appendChild(moveBtn);
       btnRow.appendChild(cancelBtn);
       msgEl.appendChild(btnRow);
     } catch (err) {
-      appendMessage("system", `Flush failed: ${errorText(err)}`);
+      appendMessage("system", t("tidy.flush-failed", { error: errorText(err) }));
     }
     return;
   }
@@ -3515,10 +3460,10 @@ async function sendMessage(text, brief = false, silent = false) {
     hideCmdSuggestions();
     const entryText = journalMatch ? journalMatch[1].trim() : null;
     if (!entryText) {
-      appendMessage("system", 'Usage: /journal <your entry>\n\nOr hold the orb in conversation mode to start a voice journal session.');
+      appendMessage("system", t("everyday.journal-usage"));
       return;
     }
-    const thinking = appendMessage("thinking", "Polishing entry...");
+    const thinking = appendMessage("thinking", t("everyday.polishing"));
     try {
       const res = await api("/polishText", "POST", { text: entryText });
       const data = await res.json();
@@ -3541,8 +3486,8 @@ async function sendMessage(text, brief = false, silent = false) {
         filename: "reflections.md",
         section: `${header}\n\n${polishedBody}\n`,
         summary: headerSummary
-          ? `Journal entry · ${headerSummary}`
-          : `Journal entry · ${dateStr} ${timeStr}`,
+          ? t("everyday.journal-summary", { summary: headerSummary })
+          : t("everyday.journal-summary-date", { date: dateStr, time: timeStr }),
       };
       writeQueue = [];
       writeQueueTotal = 0;
@@ -3581,8 +3526,8 @@ async function sendMessage(text, brief = false, silent = false) {
     appendMessage(
       "system",
       isBare
-        ? "Looks like you started typing a command. Type more characters and use ↑/↓ to pick from the menu, or /help for the full list."
-        : `Unknown command: ${typed}\n\nType / and use ↑/↓ arrows to pick from the menu, or /help for the full list. If you meant to send "${typed}" as text, remove the leading slash.`
+        ? t("everyday.cmd-partial")
+        : t("everyday.cmd-unknown", { cmd: typed })
     );
     return;
   }
@@ -3720,7 +3665,7 @@ async function sendMessage(text, brief = false, silent = false) {
         cacheBadge.title = t("tooltip.cache-hit");
         cacheBadge.classList.remove("hidden");
       } else if (cacheWrite > 0) {
-        cacheBadge.textContent = "⚡ new session";
+        cacheBadge.textContent = t("everyday.cache-new");
         cacheBadge.className = "cache-badge miss";
         cacheBadge.title = t("tooltip.cache-miss");
         cacheBadge.classList.remove("hidden");
@@ -3822,7 +3767,7 @@ async function sendMessage(text, brief = false, silent = false) {
       const crFile = compactRequest.file || null;
       const crSection = compactRequest.section || null;
       if (crSection) {
-        appendMessage("system", `Analyzing "${crSection}" for verbosity...`);
+        appendMessage("system", t("everyday.analyzing-verbosity", { section: crSection }));
         runCompactSection(crFile, crSection);
       }
     }
@@ -3863,8 +3808,8 @@ async function sendMessage(text, brief = false, silent = false) {
           setConvState("paused");
           convOverlay.classList.add("conv-overlay--minimized");
           const speakMsg = writeQueueTotal > 1
-            ? `${writeQueueTotal} memory updates ready — reviewing 1 of ${writeQueueTotal}. Tap Save or tell me what to change.`
-            : "Memory update ready — tap Save or tell me what to change.";
+            ? t("everyday.updates-ready-many", { n: writeQueueTotal })
+            : t("everyday.update-ready");
           await speakText(speakMsg);
         }
       }
@@ -4465,7 +4410,7 @@ function appendSourcesFooter(msgEl, replyText, queryText = "", precomputedSource
   bar.className = "sources-bar";
   const btn = document.createElement("button");
   btn.className = "sources-link";
-  btn.textContent = "🔗 View sources";
+  btn.textContent = t("everyday.src-view");
 
   function note(text) {
     const el = document.createElement("div");
@@ -4486,15 +4431,15 @@ function appendSourcesFooter(msgEl, replyText, queryText = "", precomputedSource
     btn.remove();
     const quote = list => list.map(m => `“${m.section}”`).join(", ");
     if (relabeled.length && sourceList.length) {
-      note(`The answer cited ${quote(relabeled)}, which ${relabeled.length === 1 ? "isn't a record" : "aren't records"} in your notes. These records match what it said — they may not be exactly where it came from.`);
+      note(t(relabeled.length === 1 ? "everyday.src-relabeled-one" : "everyday.src-relabeled-many", { names: quote(relabeled) }));
       guessed = false; missing = []; ambiguous = [];
     }
     if ((!sourceList || sourceList.length === 0) && missing.length === 0 && ambiguous.length === 0) {
-      note("No specific records were used for this response.");
+      note(t("everyday.src-none"));
       return;
     }
     if (guessed && sourceList.length) {
-      note("No sources were cited with this answer. These records only match names it mentions — they may not be where it came from.");
+      note(t("everyday.src-guessed"));
     }
     if (sourceList.length) {
       const listEl = document.createElement("div");
@@ -4509,13 +4454,13 @@ function appendSourcesFooter(msgEl, replyText, queryText = "", precomputedSource
       bar.appendChild(listEl);
     }
     if (unverified) {
-      note(`Couldn't check ${unverified === 1 ? "one of these" : unverified + " of these"} against your notes just now.`);
+      note(t(unverified === 1 ? "everyday.src-unverified-one" : "everyday.src-unverified-many", { n: unverified }));
     }
     if (ambiguous.length) {
-      note(`The answer cited ${quote(ambiguous)}, which doesn't point to a single record, so it can't tell which one was meant.`);
+      note(t("everyday.src-ambiguous", { names: quote(ambiguous) }));
     }
     if (missing.length) {
-      note(`Cited by the answer but not found anywhere in your notes: ${quote(missing)}. Treat what it said about ${missing.length === 1 ? "that record" : "those records"} with caution.`);
+      note(t(missing.length === 1 ? "everyday.src-missing-one" : "everyday.src-missing-many", { names: quote(missing) }));
     }
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
@@ -4530,12 +4475,12 @@ function appendSourcesFooter(msgEl, replyText, queryText = "", precomputedSource
       // against memory before showing it as a source. A record is only
       // called missing after every memory file has answered with a plain 404.
       btn.disabled = true;
-      btn.textContent = "🔗 Checking sources…";
+      btn.textContent = t("everyday.src-checking");
       const { found, ...rest } = await verifyCitedSources(precomputedSources);
       // Not one citation names a real record: find the records that match
       // what the answer said, rather than showing a caution and nothing else.
       if (found.length === 0 && rest.missing.length + rest.ambiguous.length > 0) {
-        btn.textContent = "🔗 Finding sources…";
+        btn.textContent = t("everyday.src-finding");
         try {
           const res = await api("/attributeSources", "POST", { replyText, queryText, includeArchive: archiveMode >= 1 });
           const data = await res.json();
@@ -4548,14 +4493,14 @@ function appendSourcesFooter(msgEl, replyText, queryText = "", precomputedSource
     }
     // Fallback: ask Haiku (only fires if Claude omitted the <sources> tag)
     btn.disabled = true;
-    btn.textContent = "🔗 Finding sources…";
+    btn.textContent = t("everyday.src-finding");
     try {
       const res = await api("/attributeSources", "POST", { replyText, queryText, includeArchive: archiveMode >= 1 });
       const data = await res.json();
       renderSources(data.ok ? (data.sources || []) : [], { guessed: true });
     } catch {
       btn.disabled = false;
-      btn.textContent = "🔗 View sources";
+      btn.textContent = t("everyday.src-view");
     }
   }, { once: true });
 
@@ -5239,7 +5184,7 @@ previewConfirm.addEventListener("click", async () => {
     if (writeQueue.length > 0) {
       pendingWrite = writeQueue.shift();
       showPreview(pendingWrite);
-      if (convMode) await speakText(`Saved. Next update — ${writeQueueTotal - writeQueue.length} of ${writeQueueTotal}. Tap Save or tell me what to change.`);
+      if (convMode) await speakText(t("everyday.saved-next", { i: writeQueueTotal - writeQueue.length, n: writeQueueTotal }));
       return;
     }
     writeQueueTotal = 0;
@@ -5388,11 +5333,11 @@ previewConfirm.addEventListener("click", async () => {
     }
 
     const opWarnStr = data.opWarnings?.length
-      ? ` · ⚠ Op warnings: ${data.opWarnings.join("; ")}`
+      ? t("everyday.op-warnings", { list: data.opWarnings.join("; ") })
       : "";
 
     // Read-back verification — confirm the data is actually in KV
-    let confirmMsg = "Saved.";
+    let confirmMsg = t("everyday.saved-plain");
     try {
       const verRes = await api(`/getMemoryFile?filename=${encodeURIComponent(pendingWrite.filename)}`, "GET", null);
       if (verRes.ok) {
@@ -5400,15 +5345,15 @@ previewConfirm.addEventListener("click", async () => {
         const heading = savedSection ? `## ${savedSection}` : null;
         const verified = !heading || verText.includes(heading);
         confirmMsg = data.reopened
-          ? `Reopened and updated — ${pendingWrite.filename} ✓${opWarnStr}\n\n${savedSummary}`
+          ? t("everyday.reopened-updated", { file: pendingWrite.filename, warn: opWarnStr, summary: savedSummary })
           : verified
-            ? `Saved confirmed — ${pendingWrite.filename} ✓${opWarnStr}\n\n${savedSummary}`
-            : `Saved — ${pendingWrite.filename} (write landed but section not yet visible in read-back)`;
+            ? t("everyday.saved-confirmed", { file: pendingWrite.filename, warn: opWarnStr, summary: savedSummary })
+            : t("everyday.saved-not-visible", { file: pendingWrite.filename });
       } else {
-        confirmMsg = `Saved — ${pendingWrite.filename} (could not verify write, check your connection)`;
+        confirmMsg = t("everyday.saved-unverified", { file: pendingWrite.filename });
       }
     } catch {
-      confirmMsg = "Saved · could not verify KV read-back";
+      confirmMsg = t("everyday.saved-no-readback");
     }
 
     const confirmEl = appendMessage("assistant", confirmMsg);
@@ -5417,13 +5362,13 @@ previewConfirm.addEventListener("click", async () => {
     // Do not push save confirmations to messages — Claude reloads KV fresh on every
     // /chat request, so the history assertion is redundant and can become stale or
     // misleading if verification fails or if a subsequent write changes the same field.
-    if (convMode) await speakText("Saved and verified.");
+    if (convMode) await speakText(t("everyday.saved-verified"));
   } catch (err) {
     if (err.message === "exists_closed" && err.existsClosedSection) {
       const sectionTitle = err.existsClosedSection.replace(/^#+\s*(?:👤\s*)?/, "").trim();
       const file = err.existsClosedFile;
       const msgEl = appendMessage("assistant",
-        `A closed loop named "${sectionTitle}" already exists. You can open it to reopen or review it, or ask me to create a new list with a different name.`);
+        t("everyday.closed-loop-exists", { title: sectionTitle }));
       const btn = document.createElement("button");
       btn.className = "source-btn";
       btn.style.marginTop = "8px";
@@ -5441,8 +5386,8 @@ previewConfirm.addEventListener("click", async () => {
       const isNotFound = err.message && err.message.toLowerCase().includes("section not found");
       const notFoundName = isNotFound ? err.message.replace(/section not found:?\s*/i, "").trim() : null;
       const msg = isNotFound
-        ? `Couldn't save: ${errorText(err)}\n\nAsk me to create a new record for ${notFoundName || "this person"} first, then I can add to it.`
-        : `Couldn't save: ${errorText(err)}`;
+        ? t("everyday.couldnt-save-create", { error: errorText(err), name: notFoundName || t("everyday.this-person") })
+        : t("everyday.couldnt-save", { error: errorText(err) });
       appendMessage("assistant", msg);
       showToast(errorText(err));
     }
@@ -5459,7 +5404,7 @@ previewReject.addEventListener("click", () => {
   pendingWrite = null;
   writeQueue = [];
   writeQueueTotal = 0;
-  appendMessage("system", hadMore ? "Cancelled — nothing saved. Remaining proposed updates also discarded." : "Cancelled — nothing saved.");
+  appendMessage("system", hadMore ? t("everyday.cancelled-more") : t("everyday.cancelled-nothing"));
   if (wasInsert) messages.push({ role: "user", content: "The record was not saved. If I ask you to re-propose it, start fresh with insertSection — do not patch." });
   messagesEl.scrollTop = messagesEl.scrollHeight;
   if (convMode) resumeConvListening();
@@ -5473,7 +5418,7 @@ previewOverlay.addEventListener("click", e => {
     pendingWrite = null;
     writeQueue = [];
     writeQueueTotal = 0;
-    appendMessage("system", hadMore ? "Cancelled — nothing saved. Remaining proposed updates also discarded." : "Cancelled — nothing saved.");
+    appendMessage("system", hadMore ? t("everyday.cancelled-more") : t("everyday.cancelled-nothing"));
     messagesEl.scrollTop = messagesEl.scrollHeight;
     if (convMode) resumeConvListening();
   }
@@ -5541,14 +5486,14 @@ updateArchiveBtn();
 
 // ---- Audit ----
 async function runAuditQuick(scope) {
-  appendMessage("system", `Running Quick audit on ${scope}...`);
+  appendMessage("system", t("tidy.audit-running-quick", { scope }));
   try {
     const res = await api("/audit", "POST", { scope });
     const data = await res.json();
     if (!data.ok) throw new Error(data.error || "Audit failed");
     renderAuditFindings(data, "quick");
   } catch (err) {
-    appendMessage("assistant", `Audit failed: ${errorText(err)}`);
+    appendMessage("assistant", t("tidy.audit-failed", { error: errorText(err) }));
   }
 }
 
@@ -5559,22 +5504,17 @@ async function runAuditDeepWithConfirmation(scope) {
     estimate = await res.json();
     if (!estimate.ok) throw new Error(estimate.error || "Cost estimate failed");
   } catch (err) {
-    appendMessage("assistant", `Could not estimate cost: ${errorText(err)}`);
+    appendMessage("assistant", t("tidy.audit-estimate-failed", { error: errorText(err) }));
     return;
   }
 
   const fmt = n => "$" + n.toFixed(n >= 0.01 ? 2 : 4);
   const lines = [
-    `⚡ Run Deep scan?`,
-    ``,
-    `Scope: ${scope} · ${estimate.recordCount} records across ${estimate.fileCount} files`,
-    `Estimated cost: ${fmt(estimate.estimate)} (cap: ${fmt(estimate.ceiling)})`,
-    ``,
-    `Adds Near-duplicates (Haiku-judged) and Name Mismatches (free, deterministic) on top of the Quick scan findings.`,
+    t("tidy.audit-deep-confirm", { scope, records: estimate.recordCount, files: estimate.fileCount, cost: fmt(estimate.estimate), cap: fmt(estimate.ceiling) }),
   ];
   if (estimate.warnLargeAudit) {
     lines.push("");
-    lines.push(`⚠ This is a large audit. Consider running /audit deep archived first to clean active+archive before scanning cold storage with /audit deep all.`);
+    lines.push(t("tidy.audit-large"));
   }
   const msgEl = appendMessage("system", lines.join("\n"));
 
@@ -5582,24 +5522,24 @@ async function runAuditDeepWithConfirmation(scope) {
   btnRow.className = "delete-results-list";
   const cancelBtn = document.createElement("button");
   cancelBtn.className = "btn-ghost";
-  cancelBtn.textContent = "Cancel";
+  cancelBtn.textContent = t("modal.btn-cancel");
   cancelBtn.addEventListener("click", () => {
     btnRow.remove();
-    appendMessage("system", "Deep scan cancelled — no API call made.");
+    appendMessage("system", t("tidy.audit-deep-cancelled"));
   });
   const runBtn = document.createElement("button");
   runBtn.className = "btn-archive-confirm";
-  runBtn.textContent = "Run Deep scan";
+  runBtn.textContent = t("tidy.audit-run-deep");
   runBtn.addEventListener("click", async () => {
     btnRow.remove();
-    appendMessage("system", `Running Deep scan on ${scope}...`);
+    appendMessage("system", t("tidy.audit-running-deep", { scope }));
     try {
       const res = await api("/auditDeep", "POST", { scope });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "Deep scan failed");
       renderAuditFindings(data, "deep");
     } catch (err) {
-      appendMessage("assistant", `Deep scan failed: ${errorText(err)}`);
+      appendMessage("assistant", t("tidy.audit-deep-failed", { error: errorText(err) }));
     }
   });
   btnRow.appendChild(cancelBtn);
@@ -5614,14 +5554,14 @@ async function runAuditIgnored() {
     data = await res.json();
     if (!data.ok) throw new Error(data.error || "Could not load ignored list");
   } catch (err) {
-    appendMessage("assistant", `Failed to load ignored list: ${errorText(err)}`);
+    appendMessage("assistant", t("tidy.ignored-load-failed", { error: errorText(err) }));
     return;
   }
   const total = data.ignored.length;
-  const msgEl = appendMessage("system", `Audit ignored (${total} entr${total !== 1 ? "ies" : "y"})${data.prunedCount ? ` · auto-pruned ${data.prunedCount} ghost entries` : ""}`);
+  const msgEl = appendMessage("system", t(total === 1 ? "tidy.ignored-count-one" : "tidy.ignored-count-many", { title: t("tidy.audit-ignored-title"), n: total }) + (data.prunedCount ? t("tidy.auto-pruned", { n: data.prunedCount }) : ""));
 
   if (total === 0) {
-    appendMessage("system", "Nothing dismissed yet. Use /audit, then tap Ignore on any finding to add it here.");
+    appendMessage("system", t("tidy.audit-ignored-empty"));
     return;
   }
 
@@ -5637,7 +5577,7 @@ async function runAuditIgnored() {
     if (items.length === 0) continue;
     const head = document.createElement("div");
     head.className = "audit-ignored-cat";
-    head.textContent = `${cat.icon} ${cat.label} (${items.length})`;
+    head.textContent = `${cat.icon} ${auditCatLabel(cat)} (${items.length})`;
     container.appendChild(head);
     for (const entry of items) {
       const row = document.createElement("div");
@@ -5652,13 +5592,13 @@ async function runAuditIgnored() {
       row.appendChild(aged);
       const btn = document.createElement("button");
       btn.className = "btn-archive-confirm";
-      btn.textContent = "Un-ignore";
+      btn.textContent = t("tidy.unignore");
       btn.addEventListener("click", async () => {
         try {
           await api("/auditUnignore", "POST", { signature: entry.signature });
           row.classList.add("audit-ignored-removed");
-          btn.disabled = true; btn.textContent = "Removed";
-        } catch (e) { appendMessage("assistant", `Could not un-ignore: ${errorText(e)}`); }
+          btn.disabled = true; btn.textContent = t("tidy.removed");
+        } catch (e) { appendMessage("assistant", t("tidy.unignore-failed", { error: errorText(e) })); }
       });
       row.appendChild(btn);
       container.appendChild(row);
@@ -5670,13 +5610,13 @@ async function runAuditIgnored() {
   footer.className = "audit-footer";
   const pruneBtn = document.createElement("button");
   pruneBtn.className = "btn-ghost";
-  pruneBtn.textContent = "Prune ghosts";
+  pruneBtn.textContent = t("tidy.prune-ghosts");
   pruneBtn.addEventListener("click", async () => {
     try {
       const res = await api("/auditPrune", "POST", {});
       const d = await res.json();
-      appendMessage("system", `Pruned ${d.pruned} ghost entries · ${d.kept} remaining.`);
-    } catch (e) { appendMessage("assistant", `Prune failed: ${errorText(e)}`); }
+      appendMessage("system", t("tidy.pruned-kept", { n: d.pruned, kept: d.kept }));
+    } catch (e) { appendMessage("assistant", t("tidy.prune-failed", { error: errorText(e) })); }
   });
   footer.appendChild(pruneBtn);
   container.appendChild(footer);
@@ -5705,12 +5645,12 @@ async function runReviewIgnoredList({ title, listEndpoint, undismissEndpoint, pr
     if (!data.ok) throw new Error(data.error || "Could not load ignored list");
     dismissed = data.dismissed || {};
   } catch (err) {
-    appendMessage("assistant", `Failed to load ${title.toLowerCase()}: ${errorText(err)}`);
+    appendMessage("assistant", t("tidy.ignored-load-failed", { error: errorText(err) }));
     return;
   }
   const entries = Object.entries(dismissed).filter(([, v]) => Array.isArray(v) && v.length > 0);
   const total = entries.reduce((sum, [, v]) => sum + v.length, 0);
-  const msgEl = appendMessage("system", `${title} (${total} entr${total !== 1 ? "ies" : "y"})`);
+  const msgEl = appendMessage("system", t(total === 1 ? "tidy.ignored-count-one" : "tidy.ignored-count-many", { title, n: total }));
 
   if (total === 0) {
     appendMessage("system", emptyHint);
@@ -5738,13 +5678,13 @@ async function runReviewIgnoredList({ title, listEndpoint, undismissEndpoint, pr
       row.appendChild(spacer);
       const btn = document.createElement("button");
       btn.className = "btn-archive-confirm";
-      btn.textContent = "Un-ignore";
+      btn.textContent = t("tidy.unignore");
       btn.addEventListener("click", async () => {
         try {
           await api(undismissEndpoint, "POST", { file, section });
           row.classList.add("audit-ignored-removed");
-          btn.disabled = true; btn.textContent = "Removed";
-        } catch (e) { appendMessage("assistant", `Could not un-ignore: ${errorText(e)}`); }
+          btn.disabled = true; btn.textContent = t("tidy.removed");
+        } catch (e) { appendMessage("assistant", t("tidy.unignore-failed", { error: errorText(e) })); }
       });
       row.appendChild(btn);
       container.appendChild(row);
@@ -5756,13 +5696,13 @@ async function runReviewIgnoredList({ title, listEndpoint, undismissEndpoint, pr
   footer.className = "audit-footer";
   const pruneBtn = document.createElement("button");
   pruneBtn.className = "btn-ghost";
-  pruneBtn.textContent = "Prune ghosts";
+  pruneBtn.textContent = t("tidy.prune-ghosts");
   pruneBtn.addEventListener("click", async () => {
     try {
       const res = await api(pruneEndpoint, "POST", {});
       const d = await res.json();
-      appendMessage("system", `Pruned ${d.pruned || 0} ghost entries.`);
-    } catch (e) { appendMessage("assistant", `Prune failed: ${errorText(e)}`); }
+      appendMessage("system", t("tidy.pruned", { n: d.pruned || 0 }));
+    } catch (e) { appendMessage("assistant", t("tidy.prune-failed", { error: errorText(e) })); }
   });
   footer.appendChild(pruneBtn);
   container.appendChild(footer);
@@ -5771,11 +5711,10 @@ async function runReviewIgnoredList({ title, listEndpoint, undismissEndpoint, pr
 function renderAuditFindings(data, mode) {
   const total = data.findings.length;
   const lastAuditLine = data.lastAudit
-    ? `Last audit: ${_relativeTimeFrom(data.lastAudit.at)}`
-    : "First audit on this memory.";
-  const headerText = mode === "deep"
-    ? `Memory audit (Deep scan) — ${total} finding${total !== 1 ? "s" : ""} · scope: ${data.scope}`
-    : `Memory audit (Quick scan, free) — ${total} finding${total !== 1 ? "s" : ""} · scope: ${data.scope}`;
+    ? t("tidy.audit-last", { time: _relativeTimeFrom(data.lastAudit.at) })
+    : t("tidy.audit-first");
+  const headerKey = (mode === "deep" ? "tidy.audit-header-deep-" : "tidy.audit-header-quick-") + (total === 1 ? "one" : "many");
+  const headerText = t(headerKey, { n: total, scope: data.scope });
 
   const msgEl = appendMessage("system", `${headerText}\n${lastAuditLine}`);
   const container = document.createElement("div");
@@ -5803,8 +5742,8 @@ function renderAuditFindings(data, mode) {
     chev.textContent = (items.length > 0) ? "▼" : "▶";
     head.appendChild(chev);
     const labelText = skipped
-      ? `${cat.icon} ${cat.label} (skipped — Deep scan only)`
-      : `${cat.icon} ${cat.label} (${items.length})`;
+      ? t("tidy.audit-skipped", { icon: cat.icon, label: auditCatLabel(cat) })
+      : `${cat.icon} ${auditCatLabel(cat)} (${items.length})`;
     const label = document.createElement("span");
     label.textContent = " " + labelText;
     head.appendChild(label);
@@ -5830,7 +5769,7 @@ function renderAuditFindings(data, mode) {
     footer.className = "audit-footer";
     const btn = document.createElement("button");
     btn.className = "btn-archive-confirm";
-    btn.textContent = "Run Deep scan (estimate cost)";
+    btn.textContent = t("tidy.audit-run-deep-estimate");
     btn.addEventListener("click", () => runAuditDeepWithConfirmation(data.scope));
     footer.appendChild(btn);
     container.appendChild(footer);
@@ -5849,13 +5788,13 @@ function _renderAuditCard(f) {
     const a = labels?.[0] || "?", b = labels?.[1] || "?";
     headLine.textContent = `${a} ⟷ ${b}`;
   } else if (f.category === "duplicate-headers") {
-    const copy = (f.copyNumber && f.totalCopies) ? `  (copy ${f.copyNumber} of ${f.totalCopies})` : "";
-    const loc = f.lineNumber ? ` — line ${f.lineNumber}` : "";
+    const copy = (f.copyNumber && f.totalCopies) ? t("tidy.audit-copy", { i: f.copyNumber, n: f.totalCopies }) : "";
+    const loc = f.lineNumber ? t("tidy.audit-line", { n: f.lineNumber }) : "";
     headLine.textContent = `${f.file} → ${f.section || ""}${loc}${copy}`;
   } else if (f.category === "format-violations") {
-    headLine.textContent = `${f.file} → heading: "${f.section || ""}"`;
+    headLine.textContent = t("tidy.audit-heading", { file: f.file, section: f.section || "" });
   } else {
-    const loc = f.lineNumber ? ` — line ${f.lineNumber}` : "";
+    const loc = f.lineNumber ? t("tidy.audit-line", { n: f.lineNumber }) : "";
     headLine.textContent = `${f.file} → ${f.section || ""}${loc}`;
   }
   card.appendChild(headLine);
@@ -5863,10 +5802,10 @@ function _renderAuditCard(f) {
   const detail = document.createElement("div");
   detail.className = "audit-card-detail";
   if (f.snippet)   detail.textContent = `"${f.snippet}"`;
-  else if (f.expected) detail.textContent = `Expected: ${f.expected}`;
-  else if (f.kind === "header-vs-created") detail.textContent = `Header date ${f.headerDate} ≠ Created ${f.createdDate}`;
-  else if (f.kind === "stale-due") detail.textContent = `Open status with past Due (${f.dueDate})`;
-  else if (f.category === "duplicate-headers") detail.textContent = "Same header appears in this file more than once. Open each copy and merge or delete.";
+  else if (f.expected) detail.textContent = t("tidy.audit-expected", { value: f.expected });
+  else if (f.kind === "header-vs-created") detail.textContent = t("tidy.audit-header-vs-created", { header: f.headerDate, created: f.createdDate });
+  else if (f.kind === "stale-due") detail.textContent = t("tidy.audit-stale-due", { due: f.dueDate });
+  else if (f.category === "duplicate-headers") detail.textContent = t("tidy.audit-dup-detail");
   else if (f.reason) detail.textContent = f.reason;
   if (detail.textContent) card.appendChild(detail);
 
@@ -5881,7 +5820,7 @@ function _renderAuditCard(f) {
     const truncate = s => (s && s.length > 38) ? s.slice(0, 36) + "…" : (s || "?");
     for (let i = 0; i < f.pair.length; i++) {
       const btn = document.createElement("button");
-      btn.textContent = `Open: ${truncate(f.pair[i])}`;
+      btn.textContent = t("tidy.audit-open-name", { name: truncate(f.pair[i]) });
       // Teal outline — navigation/primary action of the audit card.
       // Paired against the ghost-gray Ignore for clear visual hierarchy.
       btn.className = "archive-view-btn";
@@ -5895,24 +5834,24 @@ function _renderAuditCard(f) {
   } else if (f.category === "photo-issues" && f.deletePhotoFilename) {
     // Orphaned R2 object — show Delete button instead of Open
     const delBtn = document.createElement("button");
-    delBtn.textContent = "Delete from R2";
+    delBtn.textContent = t("audit.btn-delete-r2");
     delBtn.className = "archive-view-btn";
     delBtn.addEventListener("click", async () => {
       delBtn.disabled = true;
-      delBtn.textContent = "Deleting…";
+      delBtn.textContent = t("tidy.deleting");
       try {
         const r = await api("/deletePhoto", "POST", { filename: f.deletePhotoFilename });
         const d = await r.json();
         if (d.ok) {
           card.classList.add("audit-card-ignored");
-          delBtn.textContent = "Deleted";
+          delBtn.textContent = t("tidy.deleted");
         } else {
-          delBtn.textContent = "Delete from R2";
+          delBtn.textContent = t("audit.btn-delete-r2");
           delBtn.disabled = false;
           showToast(t("everyday.delete-failed", { error: d.error || "unknown" }));
         }
       } catch (err) {
-        delBtn.textContent = "Delete from R2";
+        delBtn.textContent = t("audit.btn-delete-r2");
         delBtn.disabled = false;
         showToast(t("everyday.delete-failed", { error: errorText(err) }));
       }
@@ -5921,7 +5860,7 @@ function _renderAuditCard(f) {
     openButtons.push(delBtn);
   } else {
     const openBtn = document.createElement("button");
-    openBtn.textContent = f.category === "photo-issues" ? "Open record" : "Open";
+    openBtn.textContent = f.category === "photo-issues" ? t("audit.btn-open-record") : t("tidy.audit-open");
     openBtn.className = "archive-view-btn";
     openBtn.addEventListener("click", () => _openAuditTarget(f));
     row.appendChild(openBtn);
@@ -5929,7 +5868,7 @@ function _renderAuditCard(f) {
   }
 
   const ignoreBtn = document.createElement("button");
-  ignoreBtn.textContent = "Ignore";
+  ignoreBtn.textContent = t("tidy.audit-ignore");
   ignoreBtn.className = "btn-ghost";
   ignoreBtn.title = t("tooltip.audit-ignore");
   ignoreBtn.addEventListener("click", async () => {
@@ -5938,9 +5877,9 @@ function _renderAuditCard(f) {
       card.classList.add("audit-card-ignored");
       openButtons.forEach(b => b.disabled = true);
       ignoreBtn.disabled = true;
-      ignoreBtn.textContent = "Ignored";
+      ignoreBtn.textContent = t("tidy.audit-ignored");
     } catch (e) {
-      appendMessage("assistant", `Could not save ignore: ${errorText(e)}`);
+      appendMessage("assistant", t("tidy.audit-ignore-failed", { error: errorText(e) }));
     }
   });
   row.appendChild(ignoreBtn);
@@ -5956,11 +5895,18 @@ function _openAuditTarget(f) {
   // between two records with the same header. Other categories don't need it.
   const occurrenceIndex = (typeof f.occurrenceIndex === "number") ? f.occurrenceIndex : null;
   if (!file || !section) {
-    appendMessage("system", "Cannot open — missing file/section reference.");
+    appendMessage("system", t("tidy.audit-cannot-open"));
     return;
   }
   if (typeof runEditSection === "function") runEditSection(file, section, null, occurrenceIndex);
-  else appendMessage("system", `Open ${file} → ${section} manually.`);
+  else appendMessage("system", t("tidy.audit-open-manually", { file, section }));
+}
+
+// Audit category names come from the worker in English; show the app's own
+// translation when it has one, so a new category still shows its English name.
+function auditCatLabel(cat) {
+  const key = `tidy.cat.${cat.id}`;
+  return LOCALES.en[key] ? t(key) : cat.label;
 }
 
 function _relativeTimeFrom(ts) {
@@ -5983,12 +5929,12 @@ async function runArchiveReview(targetFile, deep = false, context = null) {
     const data = await res.json();
     if (!data.ok) throw new Error(data.error || "Analysis failed");
     if (!data.candidates || data.candidates.length === 0) {
-      appendMessage("system", "No archive candidates found.");
+      appendMessage("system", t("tidy.no-archive-candidates"));
       return;
     }
     showArchiveModal(data.candidates);
   } catch (err) {
-    appendMessage("assistant", `Archive review failed: ${errorText(err)}`);
+    appendMessage("assistant", t("tidy.archive-review-failed", { error: errorText(err) }));
   }
 }
 
@@ -5999,7 +5945,7 @@ function showArchiveModal(candidates) {
     byFile[c.file].push(c);
   }
   const total = candidates.length;
-  archiveModalBody.innerHTML = `<p class="archive-modal-count">${total} candidate${total !== 1 ? "s" : ""} found — scroll to review all before selecting</p>`;
+  archiveModalBody.innerHTML = `<p class="archive-modal-count">${escapeHtml(t(total === 1 ? "tidy.candidates-found-one" : "tidy.candidates-found-many", { n: total }))}</p>`;
   for (const [file, items] of Object.entries(byFile)) {
     const group = document.createElement("div");
     group.className = "archive-group";
@@ -6008,7 +5954,7 @@ function showArchiveModal(candidates) {
     const selectAll = document.createElement("input");
     selectAll.type = "checkbox";
     const label = document.createElement("span");
-    label.textContent = file.replace(".md", "").toUpperCase() + ` — select all ${items.length}`;
+    label.textContent = t("tidy.select-all", { file: file.replace(".md", "").toUpperCase(), n: items.length });
     hdr.appendChild(selectAll);
     hdr.appendChild(label);
     group.appendChild(hdr);
@@ -6028,18 +5974,18 @@ function showArchiveModal(candidates) {
       itemLabel.appendChild(txt);
       const viewBtn = document.createElement("button");
       viewBtn.className = "archive-view-btn";
-      viewBtn.textContent = "View";
+      viewBtn.textContent = t("tidy.view");
       const previewArea = document.createElement("div");
       previewArea.className = "archive-preview-area";
       const previewPre = document.createElement("pre");
       previewPre.className = "archive-preview-text";
-      previewPre.textContent = "Loading...";
+      previewPre.textContent = t("tidy.loading");
       previewArea.appendChild(previewPre);
       viewBtn.addEventListener("click", async () => {
         const isOpen = previewArea.classList.contains("open");
         if (isOpen) {
           previewArea.classList.remove("open");
-          viewBtn.textContent = "View";
+          viewBtn.textContent = t("tidy.view");
           return;
         }
         if (!previewArea.dataset.loaded) {
@@ -6047,20 +5993,20 @@ function showArchiveModal(candidates) {
           viewBtn.disabled = true;
           try {
             const res = await api(`/getMemoryFile?filename=${encodeURIComponent(item.file)}&section=${encodeURIComponent(item.sectionTitle)}`, "GET");
-            previewPre.textContent = res.ok ? await res.text() : "Could not load.";
+            previewPre.textContent = res.ok ? await res.text() : t("everyday.load-failed");
           } catch {
-            previewPre.textContent = "Could not load.";
+            previewPre.textContent = t("everyday.load-failed");
           }
           previewArea.dataset.loaded = "1";
           viewBtn.disabled = false;
         }
         previewArea.classList.add("open");
-        viewBtn.textContent = "Hide";
+        viewBtn.textContent = t("tidy.hide");
       });
 
       const skipBtn = document.createElement("button");
       skipBtn.className = "archive-skip-btn";
-      skipBtn.textContent = "Skip";
+      skipBtn.textContent = t("tidy.skip");
       skipBtn.title = t("tooltip.skip-suggest");
       skipBtn.addEventListener("click", async (e) => {
         e.preventDefault();
@@ -6072,7 +6018,7 @@ function showArchiveModal(candidates) {
         if (remaining === 0) group.remove();
         const totalRemaining = archiveModalBody.querySelectorAll(".archive-item").length;
         const countEl = archiveModalBody.querySelector(".archive-modal-count");
-        if (countEl) countEl.textContent = `${totalRemaining} candidate${totalRemaining !== 1 ? "s" : ""} — scroll to review all before selecting`;
+        if (countEl) countEl.textContent = t(totalRemaining === 1 ? "tidy.candidates-left-one" : "tidy.candidates-left-many", { n: totalRemaining });
       });
       row.appendChild(itemLabel);
       row.appendChild(viewBtn);
@@ -6093,7 +6039,7 @@ function showArchiveModal(candidates) {
 
 function updateArchiveConfirmBtn() {
   const count = archiveModalBody.querySelectorAll(".archive-chk:checked").length;
-  archiveConfirm.textContent = `Archive Selected (${count})`;
+  archiveConfirm.textContent = t("modal.btn-archive-confirm", { n: count });
   archiveConfirm.disabled = count === 0;
 }
 
@@ -6103,17 +6049,17 @@ archiveConfirm.addEventListener("click", async () => {
   const checked = archiveModalBody.querySelectorAll(".archive-chk:checked");
   const moves = Array.from(checked).map(c => ({ sourceFile: c.dataset.file, sectionTitle: c.dataset.section }));
   archiveModal.classList.add("hidden");
-  appendMessage("system", `Archiving ${moves.length} item${moves.length !== 1 ? "s" : ""}...`);
+  appendMessage("system", t(moves.length === 1 ? "tidy.archiving-one" : "tidy.archiving-many", { n: moves.length }));
   try {
     const res = await api("/moveToArchive", "POST", { moves });
     const data = await res.json();
     const succeeded = data.results.filter(r => r.ok).map(r => r.sectionTitle);
     const failed = data.results.filter(r => !r.ok).map(r => `${r.sectionTitle} (${r.error})`);
-    let msg = `Archived: ${succeeded.join(", ")}`;
-    if (failed.length) msg += `\n⚠ Failed: ${failed.join(", ")}`;
+    let msg = t("tidy.archived-list", { list: succeeded.join(", ") });
+    if (failed.length) msg += "\n" + t("tidy.failed-list", { list: failed.join(", ") });
     appendMessage("system", msg);
   } catch (err) {
-    appendMessage("assistant", `Archive failed: ${errorText(err)}`);
+    appendMessage("assistant", t("tidy.archive-failed", { error: errorText(err) }));
   }
 });
 
@@ -6127,12 +6073,12 @@ async function runDeepReview(fileArg = null, context = null) {
     const data = await res.json();
     if (!data.ok) throw new Error(data.error || "Analysis failed");
     if (!data.candidates || data.candidates.length === 0) {
-      appendMessage("system", "No cold storage candidates found.");
+      appendMessage("system", t("tidy.no-cold-candidates"));
       return;
     }
     showDeepModal(data.candidates);
   } catch (err) {
-    appendMessage("assistant", `Deep review failed: ${errorText(err)}`);
+    appendMessage("assistant", t("tidy.deep-review-failed", { error: errorText(err) }));
   }
 }
 
@@ -6143,7 +6089,7 @@ function showDeepModal(candidates) {
     byFile[c.file].push(c);
   }
   const total = candidates.length;
-  deepModalBody.innerHTML = `<p class="archive-modal-count">${total} candidate${total !== 1 ? "s" : ""} found — scroll to review all before selecting</p>`;
+  deepModalBody.innerHTML = `<p class="archive-modal-count">${escapeHtml(t(total === 1 ? "tidy.candidates-found-one" : "tidy.candidates-found-many", { n: total }))}</p>`;
   for (const [file, items] of Object.entries(byFile)) {
     const group = document.createElement("div");
     group.className = "archive-group";
@@ -6152,7 +6098,7 @@ function showDeepModal(candidates) {
     const selectAll = document.createElement("input");
     selectAll.type = "checkbox";
     const label = document.createElement("span");
-    label.textContent = file.replace(".md", "").toUpperCase() + ` — select all ${items.length}`;
+    label.textContent = t("tidy.select-all", { file: file.replace(".md", "").toUpperCase(), n: items.length });
     hdr.appendChild(selectAll);
     hdr.appendChild(label);
     group.appendChild(hdr);
@@ -6172,32 +6118,32 @@ function showDeepModal(candidates) {
       itemLabel.appendChild(txt);
       const viewBtn = document.createElement("button");
       viewBtn.className = "archive-view-btn";
-      viewBtn.textContent = "View";
+      viewBtn.textContent = t("tidy.view");
       const previewArea = document.createElement("div");
       previewArea.className = "archive-preview-area";
       const previewPre = document.createElement("pre");
       previewPre.className = "archive-preview-text";
-      previewPre.textContent = "Loading...";
+      previewPre.textContent = t("tidy.loading");
       previewArea.appendChild(previewPre);
       viewBtn.addEventListener("click", async () => {
         const isOpen = previewArea.classList.contains("open");
-        if (isOpen) { previewArea.classList.remove("open"); viewBtn.textContent = "View"; return; }
+        if (isOpen) { previewArea.classList.remove("open"); viewBtn.textContent = t("tidy.view"); return; }
         if (!previewArea.dataset.loaded) {
           viewBtn.textContent = "...";
           viewBtn.disabled = true;
           try {
             const res = await api(`/getMemoryFile?filename=${encodeURIComponent(item.file)}&section=${encodeURIComponent(item.sectionTitle)}`, "GET");
-            previewPre.textContent = res.ok ? await res.text() : "Could not load.";
-          } catch { previewPre.textContent = "Could not load."; }
+            previewPre.textContent = res.ok ? await res.text() : t("everyday.load-failed");
+          } catch { previewPre.textContent = t("everyday.load-failed"); }
           previewArea.dataset.loaded = "1";
           viewBtn.disabled = false;
         }
         previewArea.classList.add("open");
-        viewBtn.textContent = "Hide";
+        viewBtn.textContent = t("tidy.hide");
       });
       const skipBtn = document.createElement("button");
       skipBtn.className = "archive-skip-btn";
-      skipBtn.textContent = "Skip";
+      skipBtn.textContent = t("tidy.skip");
       skipBtn.title = t("tooltip.skip-suggest");
       skipBtn.addEventListener("click", async (e) => {
         e.preventDefault();
@@ -6209,7 +6155,7 @@ function showDeepModal(candidates) {
         if (remaining === 0) group.remove();
         const totalRemaining = deepModalBody.querySelectorAll(".archive-item").length;
         const countEl = deepModalBody.querySelector(".archive-modal-count");
-        if (countEl) countEl.textContent = `${totalRemaining} candidate${totalRemaining !== 1 ? "s" : ""} — scroll to review all before selecting`;
+        if (countEl) countEl.textContent = t(totalRemaining === 1 ? "tidy.candidates-left-one" : "tidy.candidates-left-many", { n: totalRemaining });
       });
       row.appendChild(itemLabel);
       row.appendChild(viewBtn);
@@ -6230,7 +6176,7 @@ function showDeepModal(candidates) {
 
 function updateDeepConfirmBtn() {
   const count = deepModalBody.querySelectorAll(".deep-chk:checked").length;
-  deepConfirm.textContent = `Move to Cold Storage (${count})`;
+  deepConfirm.textContent = t("modal.btn-deep-confirm", { n: count });
   deepConfirm.disabled = count === 0;
 }
 
@@ -6241,26 +6187,26 @@ deepConfirm.addEventListener("click", async () => {
   const moves = Array.from(checked).map(c => ({ sourceFile: c.dataset.file, sectionTitle: c.dataset.section }));
   const deepCountBefore = parseInt(document.getElementById("deep-record-count")?.textContent || "0", 10) || 0;
   deepModal.classList.add("hidden");
-  appendMessage("system", `Moving ${moves.length} item${moves.length !== 1 ? "s" : ""} to cold storage...`);
+  appendMessage("system", t(moves.length === 1 ? "tidy.moving-cold-one" : "tidy.moving-cold-many", { n: moves.length }));
   try {
     const res = await api("/moveToDeep", "POST", { moves });
     const data = await res.json();
     const succeeded = data.results.filter(r => r.ok).map(r => r.sectionTitle);
     const failed = data.results.filter(r => !r.ok);
-    const tutorial = deepCountBefore === 0 ? " Use /recall to find them or /restore to bring any back. The 🔐 badge in the header shows your cold storage count and browses all records when tapped." : "";
+    const tutorial = deepCountBefore === 0 ? (succeeded.length === 1 ? t("tidy.cold-tutorial-one") : t("tidy.cold-tutorial-many")) : "";
     let msg = succeeded.length
-      ? `Moved to cold storage: ${succeeded.join(", ")}.${tutorial}`
+      ? t("tidy.moved-cold-list", { list: succeeded.join(", ") }) + tutorial
       : "";
     if (failed.length) {
       const hasVerifyFail = failed.some(r => r.error && r.error.includes("verified"));
       const failNames = failed.map(r => r.sectionTitle).join(", ");
-      msg += `\n⚠ ${failNames} was not moved — nothing was changed or lost. This is a temporary storage hiccup (Cloudflare KV occasionally lags on a write verify). Run /deep again and select it — it will go through.`;
-      if (!hasVerifyFail) msg += ` Error detail: ${failed.map(r => r.error).join(", ")}`;
+      msg += "\n" + t("tidy.cold-move-hiccup", { names: failNames });
+      if (!hasVerifyFail) msg += t("tidy.error-detail", { detail: failed.map(r => r.error).join(", ") });
     }
     appendMessage("system", msg.trim());
     if (succeeded.length) refreshDeepBadge();
   } catch (err) {
-    appendMessage("assistant", `Deep archive move failed: ${errorText(err)}`);
+    appendMessage("assistant", t("tidy.cold-move-failed", { error: errorText(err) }));
   }
 });
 
@@ -6268,20 +6214,20 @@ deepConfirm.addEventListener("click", async () => {
 // allowHeaderChange: true for manual Edit Record (user can rename the section);
 // false for Compact preview (AI-generated content must preserve the header).
 function validateCompactEdit(compactedText, sectionTitle, beforeText, allowHeaderChange = false) {
-  if (!compactedText.trim()) return "Cannot save empty content.";
+  if (!compactedText.trim()) return t("tidy.val-empty");
   const firstLine = compactedText.trim().split("\n")[0];
-  if (!/^##\s+\S/.test(firstLine)) return `First line must be the ## header with a name — e.g. "## ${sectionTitle}"`;
+  if (!/^##\s+\S/.test(firstLine)) return t("tidy.val-first-line", { title: sectionTitle });
   if (!allowHeaderChange) {
     const norm = s => s.replace(/[^\w\s]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
     const expectedNorm = norm(sectionTitle);
     const actualNorm = norm(firstLine.replace(/^##\s+/, ""));
     if (!actualNorm.includes(expectedNorm) && !expectedNorm.includes(actualNorm)) {
-      return `Header changed — keep "## ${sectionTitle}" as the first line`;
+      return t("tidy.val-header-changed", { title: sectionTitle });
     }
   }
-  if (beforeText && beforeText !== "Loading..." && beforeText !== "Could not load original.") {
+  if (beforeText && beforeText !== t("tidy.loading") && beforeText !== t("tidy.could-not-load-original") && !beforeText.startsWith(t("tidy.error", { error: "" }))) {
     if (compactedText.trim().length < beforeText.length * 0.08) {
-      return "Content looks too short — may have been accidentally cleared";
+      return t("tidy.val-too-short");
     }
   }
   return null;
@@ -6296,12 +6242,12 @@ async function runCompactReview(targetFile) {
     const data = await res.json();
     if (!data.ok) throw new Error(data.error || "Analysis failed");
     if (!data.candidates || data.candidates.length === 0) {
-      appendMessage("system", "No verbose records found — memory looks tight.");
+      appendMessage("system", t("tidy.no-verbose"));
       return;
     }
     showCompactModal(data.candidates);
   } catch (err) {
-    appendMessage("assistant", `Compact review failed: ${errorText(err)}`);
+    appendMessage("assistant", t("tidy.compact-review-failed", { error: errorText(err) }));
   }
 }
 
@@ -6318,7 +6264,7 @@ function showCompactModal(candidates) {
     byFile[c.file].push(c);
   }
   const total = candidates.length;
-  compactModalBody.innerHTML = `<p class="compact-modal-count">${total} verbose record${total !== 1 ? "s" : ""} found — tap Load on each to choose a compaction level</p>`;
+  compactModalBody.innerHTML = `<p class="compact-modal-count">${escapeHtml(t(total === 1 ? "tidy.compact-count-one" : "tidy.compact-count-many", { n: total }))}</p>`;
   let previewsLoaded = 0;
   const tallyEl = document.createElement("p");
   tallyEl.className = "compact-preview-tally hidden";
@@ -6368,17 +6314,17 @@ function showCompactModal(candidates) {
       const savingsBadge = document.createElement("span");
       savingsBadge.className = "compact-savings-badge";
       if (item.tokenSavings) {
-        savingsBadge.textContent = `~${item.tokenSavings}% smaller`;
+        savingsBadge.textContent = t("tidy.smaller", { n: item.tokenSavings });
         badgeWrap.appendChild(savingsBadge);
       }
 
       const previewBtn = document.createElement("button");
       previewBtn.className = "compact-edit-btn";
-      previewBtn.textContent = "Load";
+      previewBtn.textContent = t("tidy.load");
 
       const skipBtn = document.createElement("button");
       skipBtn.className = "compact-skip-btn";
-      skipBtn.textContent = "Skip";
+      skipBtn.textContent = t("tidy.skip");
 
       row.appendChild(itemLabel);
       row.appendChild(badgeWrap);
@@ -6394,19 +6340,19 @@ function showCompactModal(candidates) {
       levelRow.className = "compact-level-row";
       const levelLabel = document.createElement("span");
       levelLabel.className = "compact-level-label";
-      levelLabel.textContent = "Compaction level:";
+      levelLabel.textContent = t("tidy.compact-level");
       levelRow.appendChild(levelLabel);
       const levels = ["normal", "medium", "high"];
       const levelWarnings = {
-        medium: "Older timeline entries will be collapsed into summaries. Review carefully.",
-        high: "⚠ Aggressive — strips to essentials only. Review every line before saving.",
+        medium: t("tidy.level-warn-medium"),
+        high: t("tidy.level-warn-high"),
       };
       let selectedLevel = "normal";
       const chips = {};
       levels.forEach(lv => {
         const chip = document.createElement("button");
         chip.className = "compact-level-chip" + (lv === "normal" ? " active" : "");
-        chip.textContent = lv.charAt(0).toUpperCase() + lv.slice(1);
+        chip.textContent = t(`tidy.level-${lv}`);
         chip.dataset.level = lv;
         chip.addEventListener("click", () => {
           selectedLevel = lv;
@@ -6425,14 +6371,14 @@ function showCompactModal(candidates) {
       // Before/After
       const beforeLabel = document.createElement("div");
       beforeLabel.className = "compact-section-label";
-      beforeLabel.textContent = "BEFORE";
+      beforeLabel.textContent = t("tidy.before");
       const beforePre = document.createElement("pre");
       beforePre.className = "compact-before-text";
       beforePre.textContent = "";
 
       const afterLabel = document.createElement("div");
       afterLabel.className = "compact-section-label compact-after-label";
-      afterLabel.textContent = "AFTER — edit below";
+      afterLabel.textContent = t("tidy.after");
       const ta = document.createElement("textarea");
       ta.rows = 4;
       ta.addEventListener("input", () => {
@@ -6459,14 +6405,14 @@ function showCompactModal(candidates) {
         chk.checked = false;
         updateCompactConfirmBtn();
         ta.value = "";
-        beforePre.textContent = "Loading...";
+        beforePre.textContent = t("tidy.loading");
         try {
           const res = await api("/analyzeCompact", "POST", { section: item.sectionTitle, file: item.file, level: selectedLevel });
           const data = await res.json();
           if (!data.ok) throw new Error(data.error || "Preview failed");
           // Load live Before content for staleness hash
           const beforeRes = await api(`/getMemoryFile?filename=${encodeURIComponent(item.file)}&section=${encodeURIComponent(item.sectionTitle)}`, "GET");
-          const beforeText = beforeRes.ok ? await beforeRes.text() : "Could not load original.";
+          const beforeText = beforeRes.ok ? await beforeRes.text() : t("tidy.could-not-load-original");
           beforePre.textContent = beforeText;
           if (beforeRes.ok) chk.dataset.sectionHash = await _sha256Hex(beforeText);
           if (data.candidates && data.candidates.length > 0) {
@@ -6474,7 +6420,7 @@ function showCompactModal(candidates) {
             ta.value = c.compactedText || "";
             ta.rows = Math.max(4, ta.value.split("\n").length + 1);
             if (c.tokenSavings) {
-              savingsBadge.textContent = `~${c.tokenSavings}% smaller`;
+              savingsBadge.textContent = t("tidy.smaller", { n: c.tokenSavings });
               if (!savingsBadge.parentNode) badgeWrap.appendChild(savingsBadge);
             }
             chk.disabled = false;
@@ -6486,23 +6432,23 @@ function showCompactModal(candidates) {
             tallyEl.classList.remove("hidden");
           } else {
             ta.value = "";
-            beforePre.textContent += "\n\n(No compaction needed at this level)";
+            beforePre.textContent += "\n\n" + t("tidy.no-compaction");
           }
         } catch (err) {
-          beforePre.textContent = `Error: ${errorText(err)}`;
+          beforePre.textContent = t("tidy.error", { error: errorText(err) });
           ta.value = "";
         }
-        previewBtn.textContent = "▲ Collapse";
+        previewBtn.textContent = t("tidy.collapse");
         previewBtn.disabled = false;
       };
 
       previewBtn.addEventListener("click", () => {
         if (panel.classList.contains("open")) {
           panel.classList.remove("open");
-          previewBtn.textContent = "Load";
+          previewBtn.textContent = t("tidy.load");
         } else {
           panel.classList.add("open");
-          previewBtn.textContent = "▲ Collapse";
+          previewBtn.textContent = t("tidy.collapse");
         }
       });
 
@@ -6513,7 +6459,7 @@ function showCompactModal(candidates) {
         if (remaining === 0) group.remove();
         const totalRemaining = compactModalBody.querySelectorAll(".compact-item").length;
         const countEl = compactModalBody.querySelector(".compact-modal-count");
-        if (countEl) countEl.textContent = `${totalRemaining} verbose record${totalRemaining !== 1 ? "s" : ""} found — tap Load on each to choose a compaction level`;
+        if (countEl) countEl.textContent = t(totalRemaining === 1 ? "tidy.compact-count-one" : "tidy.compact-count-many", { n: totalRemaining });
       });
 
       chk.addEventListener("change", updateCompactConfirmBtn);
@@ -6532,7 +6478,7 @@ function showCompactModal(candidates) {
 
 function updateCompactConfirmBtn() {
   const count = compactModalBody.querySelectorAll(".compact-chk:checked:not(:disabled)").length;
-  compactConfirm.textContent = `Compact Selected (${count})`;
+  compactConfirm.textContent = t("modal.btn-compact-confirm", { n: count });
   compactConfirm.disabled = count === 0;
 }
 
@@ -6568,7 +6514,7 @@ compactConfirm.addEventListener("click", async () => {
   if (hasErrors) return; // stay open, let user fix
 
   compactModal.classList.add("hidden");
-  appendMessage("system", `Compacting ${items.length} section${items.length !== 1 ? "s" : ""}...`);
+  appendMessage("system", t(items.length === 1 ? "tidy.compacting-one" : "tidy.compacting-many", { n: items.length }));
 
   let totalSaved = 0;
   const succeeded = [];
@@ -6590,8 +6536,8 @@ compactConfirm.addEventListener("click", async () => {
   }
 
   const savedKb = (totalSaved / 1024).toFixed(1);
-  let msg = `Compacted: ${succeeded.join(", ")} · ${savedKb} KB saved from working memory`;
-  if (failed.length) msg += `\n⚠ Failed: ${failed.join(", ")}`;
+  let msg = t("tidy.compacted", { list: succeeded.join(", "), kb: savedKb });
+  if (failed.length) msg += "\n" + t("tidy.failed-list", { list: failed.join(", ") });
   appendMessage("system", msg);
 });
 
@@ -6777,7 +6723,7 @@ async function runEditSection(file, sectionName, keyword, occurrenceIndex) {
       }
     } catch {}
   }
-  appendMessage("system", `"${sectionName}" not found.`);
+  appendMessage("system", t("tidy.not-found", { section: sectionName }));
 }
 
 // ---- Find bar state ----
@@ -6809,9 +6755,9 @@ function scrollTaToMatch(idx, keyword) {
 
 function updateFindLabel() {
   if (!_findMatches.length) {
-    editModalFindLabel.textContent = "No matches";
+    editModalFindLabel.textContent = t("tidy.find-none");
   } else {
-    editModalFindLabel.textContent = `${_findIndex + 1} of ${_findMatches.length} · "${editModalTa.dataset.highlightKeyword}"`;
+    editModalFindLabel.textContent = t("tidy.find-pos", { i: _findIndex + 1, n: _findMatches.length, word: editModalTa.dataset.highlightKeyword });
   }
 }
 
@@ -6907,7 +6853,7 @@ function buildChecklistPanel(content, sectionTitle, file) {
         item.lineText = prevLine;
         row.className = "checklist-item" + (prevChecked ? " done" : "");
         box.textContent = prevChecked ? "✓" : "";
-        showToast("Couldn't update: " + err.message);
+        showToast(t("everyday.checklist-failed", { error: errorText(err) }));
       }
       row.classList.remove("saving");
       delete row.dataset.busy;
@@ -7022,7 +6968,7 @@ function makePhotoThumb(filename, photoLine, file, section) {
   const delBtn = document.createElement("button");
   delBtn.className = "photo-thumb-delete";
   delBtn.textContent = "✕";
-  delBtn.title = "Delete photo";
+  delBtn.title = t("everyday.delete-photo");
   delBtn.addEventListener("click", async e => {
     e.stopPropagation();
     if (delBtn.dataset.busy) return;
@@ -7211,8 +7157,8 @@ document.getElementById("edit-modal-photo-input").addEventListener("change", asy
     const upData = await upRes.json();
     if (!upData.ok) {
       showToast(upData.error === "r2_not_configured"
-        ? "Photo storage (R2) is not configured on your worker."
-        : "Upload failed: " + (upData.error || "unknown error"));
+        ? t("everyday.photo-r2-missing")
+        : t("everyday.upload-failed", { error: upData.error || t("tidy.unknown-error") }));
       spinner.remove();
       return;
     }
@@ -7271,7 +7217,7 @@ async function showEditModal(sectionTitle, file, content, keyword, occurrenceInd
   currentEditTarget = { filename: file, section: sectionTitle, occurrenceIndex };
   editModalSectionName.textContent = `${file.replace(".md", "").toUpperCase()} › ${sectionTitle}`;
   const tier = file.startsWith("deeparchive_") ? "cold" : file.startsWith("archive_") ? "archive" : "active";
-  editModalTierBadge.textContent = tier === "cold" ? "Cold Storage" : tier === "archive" ? "Archive" : "Active";
+  editModalTierBadge.textContent = tierLabel(tier);
   editModalTierBadge.className = `edit-modal-tier-badge tier-${tier}`;
   editModalTa.value = content;
   editModalTa.dataset.originalContent = content;
@@ -7385,7 +7331,7 @@ editModalSave.addEventListener("click", async () => {
       appendMessage("system", t("everyday.saved", { title: sectionTitle }));
     } else {
       editModalTa.classList.add("compact-ta-error");
-      editModalError.textContent = data.error || "Save failed.";
+      editModalError.textContent = data.error || t("tidy.save-failed-short");
       editModalError.classList.add("visible");
     }
   } catch (err) {
@@ -7398,12 +7344,14 @@ editModalSave.addEventListener("click", async () => {
 });
 
 // ---- Edit Modal tier-move buttons ----
+// Labels are looked up when shown (not stored here), so they follow the
+// language the app is in.
 const TIER_BTN_CONFIGS = {
-  active:  [{ target: "archive", label: "→ Archive" }, { target: "cold",    label: "→ Cold"    }],
-  archive: [{ target: "active",  label: "→ Active"  }, { target: "cold",    label: "→ Cold"    }],
-  cold:    [{ target: "active",  label: "→ Active"  }, { target: "archive", label: "→ Archive" }],
+  active:  [{ target: "archive", label: "tidy.to-archive" }, { target: "cold",    label: "tidy.to-cold"    }],
+  archive: [{ target: "active",  label: "tidy.to-active"  }, { target: "cold",    label: "tidy.to-cold"    }],
+  cold:    [{ target: "active",  label: "tidy.to-active"  }, { target: "archive", label: "tidy.to-archive" }],
 };
-const TIER_LABELS = { active: "Active", archive: "Archive", cold: "Cold Storage" };
+function tierLabel(tier) { return t(`tidy.tier-label-${tier === "cold" ? "cold" : tier === "archive" ? "archive" : "active"}`); }
 
 function resetTierButtons(tier) {
   _tierMovePending = null;
@@ -7416,9 +7364,9 @@ function resetTierButtons(tier) {
     tier = f.startsWith("deeparchive_") ? "cold" : f.startsWith("archive_") ? "archive" : "active";
   }
   const [c1, c2] = TIER_BTN_CONFIGS[tier] || TIER_BTN_CONFIGS.active;
-  editModalMoveBtn1.textContent = c1.label;
+  editModalMoveBtn1.textContent = t(c1.label);
   editModalMoveBtn1.dataset.target = c1.target;
-  editModalMoveBtn2.textContent = c2.label;
+  editModalMoveBtn2.textContent = t(c2.label);
   editModalMoveBtn2.dataset.target = c2.target;
   editModalMoveBtn1.disabled = false;
   editModalMoveBtn2.disabled = false;
@@ -7461,7 +7409,7 @@ editModalCloseLoopBtn.addEventListener("click", async () => {
       resetTierButtons();
     }
   } catch (err) {
-    showToast(`Couldn't close: ${errorText(err)}`);
+    showToast(t("tidy.close-failed", { error: errorText(err) }));
   } finally {
     editModalCloseLoopBtn.disabled = false;
     editModalCloseLoopBtn.textContent = t("everyday.close-loop");
@@ -7496,7 +7444,7 @@ editModalReopenBtn.addEventListener("click", async () => {
     }
     showToast(t("everyday.loop-reopened"));
   } catch (err) {
-    showToast(`Couldn't reopen: ${errorText(err)}`);
+    showToast(t("tidy.reopen-failed", { error: errorText(err) }));
   } finally {
     editModalReopenBtn.disabled = false;
     editModalReopenBtn.textContent = t("everyday.reopen");
@@ -7509,7 +7457,7 @@ function onTierMoveBtnClick(btn) {
   editModalMoveBtn2.classList.remove("active");
   btn.classList.add("active");
   _tierMovePending = target;
-  editModalConfirmLabel.textContent = `Move to ${TIER_LABELS[target]}?`;
+  editModalConfirmLabel.textContent = t("tidy.move-to-tier", { tier: tierLabel(target) });
   editModalConfirmStrip.classList.remove("hidden");
   // On a small screen the strip can appear below the fold of the modal — scroll
   // it into view so the user knows the tap registered and Move/Cancel are next.
@@ -7566,7 +7514,7 @@ async function handleTierMove(targetTier) {
       }
       if (!saveData.ok) {
         editModalTa.classList.add("compact-ta-error");
-        editModalError.textContent = saveData.error || "Save failed before move.";
+        editModalError.textContent = saveData.error || t("tidy.save-before-move-failed");
         editModalError.classList.add("visible");
         return;
       }
@@ -7577,7 +7525,7 @@ async function handleTierMove(targetTier) {
     }
 
     const currentTier = file.startsWith("deeparchive_") ? "cold" : file.startsWith("archive_") ? "archive" : "active";
-    let moveOk = false, moveError = "Move failed.";
+    let moveOk = false, moveError = t("tidy.move-failed-short");
     let moveData = null;
     let moveRes = null;
     // sectionHash for optimistic concurrency on the source side. Always available
@@ -7610,12 +7558,12 @@ async function handleTierMove(targetTier) {
       moveOk = moveData.ok;
       moveError = moveData.error || moveError;
     } else {
-      moveError = "Unsupported tier transition.";
+      moveError = t("tidy.unsupported-move");
     }
 
     if (moveOk) {
       closeEditModal();
-      appendMessage("system", `"${section}" moved to ${TIER_LABELS[targetTier]}.`);
+      appendMessage("system", t("tidy.moved-to-tier", { section, tier: tierLabel(targetTier) }));
     } else if (moveRes && moveData && await handleConflict(moveRes, moveData, {
       container: editModal.querySelector(".edit-modal-inner") || editModal,
       onReload: async () => {
@@ -7641,7 +7589,7 @@ async function handleTierMove(targetTier) {
       editModalError.classList.add("visible");
     }
   } catch (err) {
-    editModalError.textContent = errorText(err) || "Move failed.";
+    editModalError.textContent = errorText(err) || t("tidy.move-failed-short");
     editModalError.classList.add("visible");
   } finally {
     editModalSave.disabled = false;
