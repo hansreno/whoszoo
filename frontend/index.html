@@ -11,9 +11,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0a0f1e">
-  <link rel="stylesheet" href="style.css?v=1.9.16">
+  <link rel="stylesheet" href="style.css?v=1.9.17">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="locales.js?v=1.9.16"></script>
+  <script src="locales.js?v=1.9.17"></script>
 </head>
 <body>
 
@@ -50,7 +50,7 @@
       <div id="settings-panel" class="settings-form hidden">
         <div id="panel-main">
           <button id="panel-back-btn" class="back-chip" style="margin-bottom:16px;" data-i18n="settings.btn-back">← Back to app</button>
-          <button id="panel-change-passphrase" class="settings-action-row">Change passphrase <span class="settings-action-chevron">→</span></button>
+          <button id="panel-change-passphrase" class="settings-action-row"><span data-i18n="settings.btn-change-passphrase">Change passphrase</span> <span class="settings-action-chevron">→</span></button>
           <!-- Rotating the Access Key is deliberately NOT possible from in here:
                a Worker cannot write its own secrets, and giving it a Cloudflare
                API token to do so would put a standing account credential inside
@@ -64,7 +64,7 @@
                and on iOS (v1.9.6), where it shows the manual Share → Add to
                Home Screen steps because iOS has no install-prompt API. -->
           <button id="panel-install" class="settings-action-row" style="display:none;">Install to home screen <span class="settings-action-chevron">→</span></button>
-          <a href="help.html?from=settings&amp;v=1.9.16" class="settings-action-row"><span data-i18n="settings.btn-help">Help &amp; docs</span> <span class="settings-action-chevron">→</span></a>
+          <a href="help.html?from=settings&amp;v=1.9.17" class="settings-action-row"><span data-i18n="settings.btn-help">Help &amp; docs</span> <span class="settings-action-chevron">→</span></a>
           <!-- Shares the PRODUCT page, never this install. Every user runs their
                own copy at their own URL, so the only thing they can otherwise
                hand someone is their address bar — i.e. the login page to their
@@ -105,21 +105,21 @@
           <div class="settings-row-inline" style="margin-top:8px;">
             <label class="settings-label" style="margin:0;" data-i18n="settings.label-autolock">Auto-lock</label>
             <select id="panel-timeout" class="settings-select">
-              <option value="1">1 min</option>
-              <option value="5">5 min</option>
-              <option value="15">15 min</option>
-              <option value="30" selected>30 min</option>
-              <option value="60">1 hour</option>
+              <option value="1" data-i18n="everyday.opt-1min">1 min</option>
+              <option value="5" data-i18n="everyday.opt-5min">5 min</option>
+              <option value="15" data-i18n="everyday.opt-15min">15 min</option>
+              <option value="30" selected data-i18n="everyday.opt-30min">30 min</option>
+              <option value="60" data-i18n="everyday.opt-1hour">1 hour</option>
               <option value="0" data-i18n="settings.opt-never">Never</option>
             </select>
           </div>
           <div class="settings-row-inline" style="margin-top:8px;">
             <label class="settings-label" style="margin:0;" data-i18n="settings.label-cap">Daily spend cap</label>
             <select id="panel-cost-cap" class="settings-select">
-              <option value="1" selected>$1/day</option>
-              <option value="2">$2/day</option>
-              <option value="5">$5/day</option>
-              <option value="10">$10/day</option>
+              <option value="1" selected data-i18n="everyday.opt-cap-1">$1/day</option>
+              <option value="2" data-i18n="everyday.opt-cap-2">$2/day</option>
+              <option value="5" data-i18n="everyday.opt-cap-5">$5/day</option>
+              <option value="10" data-i18n="everyday.opt-cap-10">$10/day</option>
               <option value="0" data-i18n="settings.opt-never">Never</option>
             </select>
           </div>
@@ -130,14 +130,14 @@
               <option value="off" data-i18n="settings.opt-off">Off</option>
             </select>
           </div>
-          <button id="panel-advanced-toggle" class="settings-advanced-toggle">Advanced <span id="panel-advanced-caret" class="settings-advanced-caret">›</span></button>
+          <button id="panel-advanced-toggle" class="settings-advanced-toggle"><span data-i18n="everyday.settings-advanced">Advanced</span> <span id="panel-advanced-caret" class="settings-advanced-caret">›</span></button>
           <div id="panel-advanced" class="hidden">
             <label class="settings-label" style="margin-top:8px;" data-i18n="settings.label-worker-url-adv">Worker URL</label>
             <p class="settings-label-hint" style="margin-bottom:8px;" data-i18n="settings.hint-worker-url-adv">Only change this if you redeployed to a new address.</p>
             <input id="panel-url" class="settings-input" type="url" autocomplete="off">
             <button id="panel-save-url" class="btn-secondary" style="margin-top:4px;" data-i18n="settings.btn-test-save">Test &amp; Save</button>
           </div>
-          <button id="panel-apikeys-toggle" class="settings-advanced-toggle">API Keys <span id="panel-apikeys-caret" class="settings-advanced-caret">›</span></button>
+          <button id="panel-apikeys-toggle" class="settings-advanced-toggle"><span data-i18n="everyday.settings-api-keys">API Keys</span> <span id="panel-apikeys-caret" class="settings-advanced-caret">›</span></button>
           <div id="panel-apikeys" class="hidden">
             <p class="settings-label-hint" style="margin-bottom:10px;" data-i18n="settings.hint-apikeys">Write-only — values are stored on your worker. Leave blank to keep the current key.</p>
             <label class="settings-label">Anthropic <span class="apikey-purpose">· Claude AI — chat &amp; memory analysis</span></label>
@@ -179,7 +179,7 @@
           <div class="installer-link-sub" data-i18n="install.get-sub">whoszoo.app — setup wizard, install guide, and how it works</div>
         </a>
       </div>
-      <a id="settings-help-link" href="help.html?from=app&amp;v=1.9.16" class="settings-help-link" style="margin-top:16px" data-i18n="setup.link-how">How does this work? →</a>
+      <a id="settings-help-link" href="help.html?from=app&amp;v=1.9.17" class="settings-help-link" style="margin-top:16px" data-i18n="setup.link-how">How does this work? →</a>
     </div>
   </div>
 
@@ -355,8 +355,8 @@
       <div class="edit-modal-tier-row">
         <span id="edit-modal-tier-badge" class="edit-modal-tier-badge"></span>
         <div class="edit-modal-tier-btns">
-          <button id="edit-modal-close-loop-btn" class="edit-modal-tier-btn edit-modal-close-loop hidden">✓ Close Loop</button>
-          <button id="edit-modal-reopen-btn" class="edit-modal-tier-btn edit-modal-reopen hidden">↩ Reopen</button>
+          <button id="edit-modal-close-loop-btn" class="edit-modal-tier-btn edit-modal-close-loop hidden" data-i18n="everyday.close-loop">✓ Close Loop</button>
+          <button id="edit-modal-reopen-btn" class="edit-modal-tier-btn edit-modal-reopen hidden" data-i18n="everyday.reopen">↩ Reopen</button>
           <button id="edit-modal-move-btn1" class="edit-modal-tier-btn"></button>
           <button id="edit-modal-move-btn2" class="edit-modal-tier-btn"></button>
         </div>
@@ -372,7 +372,7 @@
         <div id="edit-modal-section-name" class="edit-modal-section-name"></div>
         <div id="edit-modal-photo-strip" class="edit-modal-photo-strip hidden"></div>
         <input type="file" id="edit-modal-photo-input" accept="image/*,application/pdf,text/plain" style="display:none">
-        <a href="https://www.markdownguide.org/cheat-sheet/" target="_blank" rel="noopener" class="edit-modal-md-link">Markdown reference →</a>
+        <a href="https://www.markdownguide.org/cheat-sheet/" target="_blank" rel="noopener" class="edit-modal-md-link" data-i18n="everyday.md-reference">Markdown reference →</a>
         <div id="edit-modal-checklist" class="edit-modal-checklist hidden"></div>
         <textarea id="edit-modal-ta" class="edit-modal-ta"></textarea>
         <div id="edit-modal-error" class="compact-validation-error"></div>
@@ -394,7 +394,7 @@
       </div>
       <div id="delete-modal-content" class="delete-modal-content"></div>
       <div class="delete-modal-warning" data-i18n="modal.delete-warning">This permanently removes the record from memory. Cannot be undone.</div>
-      <p class="backup-modal-desc">Type <strong>delete</strong> to confirm</p>
+      <p class="backup-modal-desc" data-i18n-html="everyday.delete-type-html">Type <strong>delete</strong> to confirm</p>
       <input id="delete-modal-input" class="delete-modal-input" type="text" data-i18n-placeholder="modal.delete-ph" placeholder='Type "delete" to confirm' autocomplete="off">
       <div class="delete-modal-footer">
         <button id="delete-modal-cancel" class="btn-secondary" data-i18n="modal.btn-delete-cancel">Cancel</button>
@@ -425,14 +425,14 @@
       <div class="backup-modal-header">
         <span class="backup-modal-title backup-modal-title--warn" data-i18n="modal.export-zip-title">Export Plain Text Files</span>
       </div>
-      <p class="backup-modal-desc">Downloads all 12 memory files as individual <strong>.md</strong> files inside a <strong>.zip</strong>. These are plain text — readable in any text editor.</p>
-      <div class="backup-modal-warning">⚠ This file is <strong>not encrypted</strong>. Anyone who gets access to it can read everything in your memory. Do not store it in an unsecured location.</div>
-      <p class="backup-modal-desc">Type <strong>unencrypted</strong> to confirm you understand.</p>
+      <p class="backup-modal-desc" data-i18n-html="everyday.zip-desc-html">Downloads all 12 memory files as individual <strong>.md</strong> files inside a <strong>.zip</strong>. These are plain text — readable in any text editor.</p>
+      <div class="backup-modal-warning" data-i18n-html="everyday.zip-warning-html">⚠ This file is <strong>not encrypted</strong>. Anyone who gets access to it can read everything in your memory. Do not store it in an unsecured location.</div>
+      <p class="backup-modal-desc" data-i18n-html="everyday.zip-type-html">Type <strong>unencrypted</strong> to confirm you understand.</p>
       <input id="export-zip-input" class="backup-modal-input" type="text" data-i18n-placeholder="modal.export-zip-ph" placeholder='Type "unencrypted" to confirm' autocomplete="off">
       <div id="export-zip-error" class="backup-modal-error hidden"></div>
       <label class="backup-modal-check-row">
         <input type="checkbox" id="export-zip-include-photos" checked>
-        <span>Include photos</span>
+        <span data-i18n="everyday.include-photos">Include photos</span>
       </label>
       <div class="backup-modal-footer">
         <button id="export-zip-cancel" class="btn-secondary" data-i18n="modal.btn-export-zip-cancel">Cancel</button>
@@ -447,12 +447,12 @@
       <div class="backup-modal-header">
         <span class="backup-modal-title backup-modal-title--warn" data-i18n="modal.reset-title">Reset Memory System</span>
       </div>
-      <div class="backup-modal-warning">⚠ This permanently erases all 12 memory files and replaces them with blank templates. <strong>This cannot be undone.</strong> Export a backup first if you want to preserve anything.</div>
-      <p class="backup-modal-desc" style="margin-top:12px;">Access Key <span class="settings-label-hint">(from installation)</span></p>
-      <input id="reset-access-key" type="password" class="backup-modal-input" placeholder="Paste your Access Key" autocomplete="off" spellcheck="false">
-      <p class="backup-modal-desc" style="margin-top:12px;">Type <strong>reset</strong> to confirm</p>
+      <div class="backup-modal-warning" data-i18n-html="everyday.reset-warning-html">⚠ This permanently erases all 12 memory files and replaces them with blank templates. <strong>This cannot be undone.</strong> Export a backup first if you want to preserve anything.</div>
+      <p class="backup-modal-desc" style="margin-top:12px;" data-i18n-html="everyday.reset-access-key-html">Access Key <span class="settings-label-hint">(from installation)</span></p>
+      <input id="reset-access-key" type="password" class="backup-modal-input" data-i18n-placeholder="everyday.reset-access-ph" placeholder="Paste your Access Key" autocomplete="off" spellcheck="false">
+      <p class="backup-modal-desc" style="margin-top:12px;" data-i18n-html="everyday.reset-type-html">Type <strong>reset</strong> to confirm</p>
       <input id="reset-confirm-word" class="backup-modal-input" type="text" data-i18n-placeholder="modal.reset-ph" placeholder='Type "reset" to confirm' autocomplete="off" spellcheck="false" style="margin-top:4px;">
-      <p class="backup-modal-desc" style="margin-top:12px;">New name for this system <span class="settings-label-hint">(optional — leave blank to keep current)</span></p>
+      <p class="backup-modal-desc" style="margin-top:12px;" data-i18n-html="everyday.reset-name-html">New name for this system <span class="settings-label-hint">(optional — leave blank to keep current)</span></p>
       <input id="reset-new-name" class="backup-modal-input" type="text" data-i18n-placeholder="modal.reset-name-ph" placeholder="First name" autocomplete="off" style="margin-top:4px;">
       <div id="reset-error" class="backup-modal-error hidden"></div>
       <div class="backup-modal-footer" style="margin-top:16px;">
@@ -473,15 +473,15 @@
       <div class="backup-modal-header">
         <span class="backup-modal-title" data-i18n="modal.export-title">Export Memory Backup</span>
       </div>
-      <p class="backup-modal-desc">All 12 memory files will be encrypted and downloaded as a <strong>.whoszoo</strong> file. Store your password safely — there is no recovery if you lose it.</p>
+      <p class="backup-modal-desc" data-i18n-html="everyday.export-desc-html">All 12 memory files will be encrypted and downloaded as a <strong>.whoszoo</strong> file. Store your password safely — there is no recovery if you lose it.</p>
       <input id="export-pw" type="password" class="backup-modal-input" data-i18n-placeholder="modal.export-ph-pw" placeholder="Password" autocomplete="new-password">
       <input id="export-pw2" type="password" class="backup-modal-input" data-i18n-placeholder="modal.export-ph-pw2" placeholder="Confirm password" autocomplete="new-password">
       <div id="export-modal-error" class="backup-modal-error hidden"></div>
       <label class="backup-modal-check-row">
         <input type="checkbox" id="export-include-photos" checked>
-        <span>Include photos</span>
+        <span data-i18n="everyday.include-photos">Include photos</span>
       </label>
-      <p class="backup-modal-desc" style="margin-top:4px;font-size:12px;color:var(--text-dim);">Uncheck for a smaller file — your photos stay safe in R2.</p>
+      <p class="backup-modal-desc" style="margin-top:4px;font-size:12px;color:var(--text-dim);" data-i18n="everyday.export-photos-hint">Uncheck for a smaller file — your photos stay safe in your app.</p>
       <div class="backup-modal-footer">
         <button id="export-modal-cancel" class="btn-secondary" data-i18n="modal.btn-export-cancel">Cancel</button>
         <button id="export-modal-confirm" class="btn-backup-confirm" data-i18n="modal.btn-export-confirm">Export</button>
@@ -511,9 +511,9 @@
           <span class="backup-modal-title" data-i18n="modal.import-title">Import Memory Backup</span>
         </div>
         <div id="import-summary" class="backup-modal-summary"></div>
-        <div class="backup-modal-warning">⚠ This will permanently overwrite your current memory files. There is no undo.</div>
-        <p class="backup-modal-desc">Type <strong>overwrite</strong> to confirm</p>
-        <input id="import-confirm-input" class="backup-modal-input" type="text" placeholder='Type "overwrite" to confirm' autocomplete="off">
+        <div class="backup-modal-warning" data-i18n="everyday.import-warning">⚠ This will permanently overwrite your current memory files. There is no undo.</div>
+        <p class="backup-modal-desc" data-i18n-html="everyday.import-type-html">Type <strong>overwrite</strong> to confirm</p>
+        <input id="import-confirm-input" class="backup-modal-input" type="text" data-i18n-placeholder="everyday.import-confirm-ph" placeholder='Type "overwrite" to confirm' autocomplete="off">
         <div id="import-modal-error2" class="backup-modal-error hidden"></div>
         <div class="backup-modal-footer">
           <button id="import-modal-back" class="btn-secondary" style="margin-right:auto;" data-i18n="modal.btn-import-back">← Back</button>
@@ -535,7 +535,7 @@
     <button id="photo-lightbox-next" class="photo-lightbox-nav photo-lightbox-next" aria-label="Next">&#x203a;</button>
   </div>
 
-  <script src="voice-logic.js?v=1.9.16"></script>
-  <script src="app.js?v=1.9.16"></script>
+  <script src="voice-logic.js?v=1.9.17"></script>
+  <script src="app.js?v=1.9.17"></script>
 </body>
 </html>

@@ -458,6 +458,116 @@ const LOCALES = {
     "since.hide":                "Hide",
     "since.tidy":                "Tidy up",
     "since.more":                "Learn more",
+    "everyday.journal-restore-one": "A journal session from {n} minute ago was interrupted. Restore it?",
+    "everyday.journal-restore-many": "A journal session from {n} minutes ago was interrupted. Restore it?",
+    "everyday.journal-restore-btn": "Restore session",
+    "everyday.journal-discard-btn": "Discard",
+    "everyday.journal-restored": "Journal session restored — open conversation mode to continue.",
+    "everyday.lock-write-cancelled": "A pending memory update was cancelled by the inactivity lock. Ask again after unlocking.",
+    "everyday.signout-confirm": "Sign out of WhosWhoZoo?",
+    "everyday.cp-updating": "Updating…",
+    "everyday.bio-offer": "Enable fingerprint unlock to sign in without typing your passphrase next time.",
+    "everyday.bio-enable": "Enable fingerprint",
+    "everyday.bio-skip": "Not now",
+    "everyday.loading-starting": "Starting up...",
+    "everyday.loading": "Loading...",
+    "everyday.loading-ready": "Ready.",
+    "everyday.loading-expired": "Session expired. Tap to sign in again.",
+    "everyday.loading-failed": "Could not load memories: {error}. Tap to retry.",
+    "everyday.history-recent": "Recent",
+    "everyday.conflict-reload": "Reload record",
+    "everyday.conflict-dismiss": "Dismiss",
+    "everyday.context-reset-btn": "Reset (/r)",
+    "everyday.context-warning": "{n} exchanges in · consider resetting to reduce token usage and costs.",
+    "everyday.divider-label": "✓ Context Reset",
+    "everyday.divider-text": "Claude only sees messages below this point.",
+    "everyday.welcome-title": "Who's in your zoo?",
+    "everyday.welcome-sub": "Tell me about the people in your life — then ask me anything about them.",
+    "everyday.welcome-starter-1": "I just met [Name] at [place], they work at [company]",
+    "everyday.welcome-starter-2": "Add a fragment: [something quick to remember]",
+    "everyday.welcome-starter-3": "What do I know about [Name]?",
+    "everyday.preview-new": "NEW RECORD → {file}",
+    "everyday.preview-reopen": "REOPEN LOOP → {file}",
+    "everyday.preview-update": "UPDATE → {file} › {section}",
+    "everyday.preview-photo": "ADD PHOTO → {name}",
+    "everyday.preview-count": "{i} of {n}",
+    "everyday.preview-photo-unavailable": "Photo preview not available.",
+    "everyday.view-record": "View record →",
+    "everyday.open-record-failed": "Could not open record.",
+    "everyday.unknown-write-action": "⚠ Unrecognized write action \"{action}\" — nothing was saved. Ask again.",
+    "everyday.open-loop": "Open existing loop →",
+    "everyday.load-failed": "Could not load content.",
+    "everyday.deleted": "Deleted: \"{section}\" from {file}.",
+    "everyday.delete-failed": "Delete failed: {error}",
+    "everyday.photo-r2-failed": "Photo reference removed, but the stored image couldn't be deleted ({error}). Run /audit deep to clean up.",
+    "everyday.photo-not-image": "Please select an image file.",
+    "everyday.photo-heic": "HEIC photos aren't supported — retake as JPEG or convert first.",
+    "everyday.photo-too-large": "Photo too large — maximum 10 MB.",
+    "everyday.photo-ref-failed": "Could not save photo reference: {error}",
+    "everyday.photo-attach-failed": "Photo attach failed: {error}",
+    "everyday.saving": "Saving...",
+    "everyday.reload-failed": "Reload failed.",
+    "everyday.reload-failed-detail": "Reload failed: {error}",
+    "everyday.saved": "\"{title}\" saved.",
+    "everyday.still-there": "Still there? Checking in...",
+    "everyday.transcribing": "Transcribing…",
+    "everyday.saving-journal": "Saving journal...",
+    "everyday.exporting": "Exporting…",
+    "everyday.export-done": "Backup exported: {file}\n⚠ Store your password safely — there is no recovery if you lose it.",
+    "everyday.verifying": "Verifying…",
+    "everyday.verify-failed": "Verification failed: {error}",
+    "everyday.decrypting": "Decrypting…",
+    "everyday.zip-building": "Building zip…",
+    "everyday.zip-done": "Exported: {file}\nContains 12 plain-text .md files — keep this file in a secure location.",
+    "everyday.zip-failed": "Export failed: {error}",
+    "everyday.importing": "Importing…",
+    "everyday.import-done": "Import complete — {n} files restored{photos}.\nReloading your memories…",
+    "everyday.resetting": "Resetting…",
+    "everyday.reset-done": "Memory system reset. Reloading…",
+    "everyday.hide-passphrase": "Hide passphrase",
+    "everyday.polish-failed": "Couldn't polish entry: {error}",
+    "everyday.journal-not-saved": "Journal entry wasn't saved — Claude didn't generate a write proposal. Try /journal to start a new entry, or type more detail into the chat and ask it to save.",
+    "everyday.hint-archive": "📦 Search archive?",
+    "everyday.hint-cold": "🔐 Search cold storage?",
+    "everyday.write-cut-off": "⚠ A memory update was proposed but the response was cut off before it could be parsed. Nothing was saved. Try asking again.",
+    "everyday.write-parse-skipped": "⚠ {n} of {total} proposed update(s) could not be parsed and were skipped.",
+    "everyday.settings-advanced": "Advanced",
+    "everyday.settings-api-keys": "API Keys",
+    "everyday.opt-1min": "1 min",
+    "everyday.opt-5min": "5 min",
+    "everyday.opt-15min": "15 min",
+    "everyday.opt-30min": "30 min",
+    "everyday.opt-1hour": "1 hour",
+    "everyday.opt-cap-1": "$1/day",
+    "everyday.opt-cap-2": "$2/day",
+    "everyday.opt-cap-5": "$5/day",
+    "everyday.opt-cap-10": "$10/day",
+    "everyday.md-reference": "Markdown reference →",
+    "everyday.close-loop": "✓ Close Loop",
+    "everyday.reopen": "↩ Reopen",
+    "everyday.closing": "Closing…",
+    "everyday.reopening": "Reopening…",
+    "everyday.delete-type-html": "Type <strong>delete</strong> to confirm",
+    "everyday.delete-title-ph": "Type \"{section}\" to confirm",
+    "everyday.delete-type-title-html": "Type <strong>{section}</strong> to confirm",
+    "everyday.zip-desc-html": "Downloads all 12 memory files as individual <strong>.md</strong> files inside a <strong>.zip</strong>. These are plain text — readable in any text editor.",
+    "everyday.zip-warning-html": "⚠ This file is <strong>not encrypted</strong>. Anyone who gets access to it can read everything in your memory. Do not store it in an unsecured location.",
+    "everyday.zip-type-html": "Type <strong>unencrypted</strong> to confirm you understand.",
+    "everyday.include-photos": "Include photos",
+    "everyday.reset-warning-html": "⚠ This permanently erases all 12 memory files and replaces them with blank templates. <strong>This cannot be undone.</strong> Export a backup first if you want to preserve anything.",
+    "everyday.reset-access-key-html": "Access Key <span class=\"settings-label-hint\">(from installation)</span>",
+    "everyday.reset-access-ph": "Paste your Access Key",
+    "everyday.reset-type-html": "Type <strong>reset</strong> to confirm",
+    "everyday.reset-name-html": "New name for this system <span class=\"settings-label-hint\">(optional — leave blank to keep current)</span>",
+    "everyday.export-desc-html": "All 12 memory files will be encrypted and downloaded as a <strong>.whoszoo</strong> file. Store your password safely — there is no recovery if you lose it.",
+    "everyday.export-photos-hint": "Uncheck for a smaller file — your photos stay safe in your app.",
+    "everyday.import-warning": "⚠ This will permanently overwrite your current memory files. There is no undo.",
+    "everyday.import-type-html": "Type <strong>overwrite</strong> to confirm",
+    "everyday.import-confirm-ph": "Type \"overwrite\" to confirm",
+    "everyday.delete-warn-archive": "⚠ Archived record — no restore path if deleted",
+    "everyday.delete-warn-cold": "⚠ Cold storage record — no restore path if deleted",
+    "everyday.loop-closed": "Loop closed ✓",
+    "everyday.loop-reopened": "Loop reopened",
 
     // ---- Photo UI ----
     "photo.strip.label":         "Photos ({n})",
@@ -910,6 +1020,116 @@ const LOCALES = {
     "since.hide":                "Ocultar", // needs-review
     "since.tidy":                "Ordenar", // needs-review
     "since.more":                "Más información", // needs-review
+    "everyday.journal-restore-one": "Una sesión de diario de hace {n} minuto se interrumpió. ¿Restaurarla?", // needs-review
+    "everyday.journal-restore-many": "Una sesión de diario de hace {n} minutos se interrumpió. ¿Restaurarla?", // needs-review
+    "everyday.journal-restore-btn": "Restaurar sesión", // needs-review
+    "everyday.journal-discard-btn": "Descartar", // needs-review
+    "everyday.journal-restored": "Sesión de diario restaurada — abre el modo conversación para continuar.", // needs-review
+    "everyday.lock-write-cancelled": "El bloqueo por inactividad canceló una actualización de memoria pendiente. Vuelve a pedirla después de desbloquear.", // needs-review
+    "everyday.signout-confirm": "¿Cerrar sesión en WhosWhoZoo?", // needs-review
+    "everyday.cp-updating": "Actualizando…", // needs-review
+    "everyday.bio-offer": "Activa el desbloqueo por huella digital para entrar la próxima vez sin escribir tu frase de contraseña.", // needs-review
+    "everyday.bio-enable": "Activar huella digital", // needs-review
+    "everyday.bio-skip": "Ahora no", // needs-review
+    "everyday.loading-starting": "Iniciando...", // needs-review
+    "everyday.loading": "Cargando...", // needs-review
+    "everyday.loading-ready": "Listo.", // needs-review
+    "everyday.loading-expired": "La sesión caducó. Toca para volver a entrar.", // needs-review
+    "everyday.loading-failed": "No se pudieron cargar los recuerdos: {error}. Toca para reintentar.", // needs-review
+    "everyday.history-recent": "Recientes", // needs-review
+    "everyday.conflict-reload": "Recargar registro", // needs-review
+    "everyday.conflict-dismiss": "Descartar", // needs-review
+    "everyday.context-reset-btn": "Restablecer (/r)", // needs-review
+    "everyday.context-warning": "{n} intercambios · considera restablecer el contexto para reducir el uso de tokens y el costo.", // needs-review
+    "everyday.divider-label": "✓ Contexto restablecido", // needs-review
+    "everyday.divider-text": "Claude solo ve los mensajes debajo de este punto.", // needs-review
+    "everyday.welcome-title": "¿Quién hay en tu zoo?", // needs-review
+    "everyday.welcome-sub": "Cuéntame sobre las personas de tu vida — luego pregúntame lo que quieras sobre ellas.", // needs-review
+    "everyday.welcome-starter-1": "Acabo de conocer a [Nombre] en [lugar], trabaja en [empresa]", // needs-review
+    "everyday.welcome-starter-2": "Agrega un fragmento: [algo breve que recordar]", // needs-review
+    "everyday.welcome-starter-3": "¿Qué sé de [Nombre]?", // needs-review
+    "everyday.preview-new": "NUEVO REGISTRO → {file}", // needs-review
+    "everyday.preview-reopen": "REABRIR TAREA → {file}", // needs-review
+    "everyday.preview-update": "ACTUALIZAR → {file} › {section}", // needs-review
+    "everyday.preview-photo": "AGREGAR FOTO → {name}", // needs-review
+    "everyday.preview-count": "{i} de {n}", // needs-review
+    "everyday.preview-photo-unavailable": "Vista previa de la foto no disponible.", // needs-review
+    "everyday.view-record": "Ver registro →", // needs-review
+    "everyday.open-record-failed": "No se pudo abrir el registro.", // needs-review
+    "everyday.unknown-write-action": "⚠ Acción de escritura no reconocida \"{action}\" — no se guardó nada. Vuelve a pedirlo.", // needs-review
+    "everyday.open-loop": "Abrir la tarea existente →", // needs-review
+    "everyday.load-failed": "No se pudo cargar el contenido.", // needs-review
+    "everyday.deleted": "Eliminado: \"{section}\" de {file}.", // needs-review
+    "everyday.delete-failed": "No se pudo eliminar: {error}", // needs-review
+    "everyday.photo-r2-failed": "Se quitó la referencia a la foto, pero no se pudo eliminar la imagen guardada ({error}). Ejecuta /audit deep para limpiarla.", // needs-review
+    "everyday.photo-not-image": "Selecciona un archivo de imagen.", // needs-review
+    "everyday.photo-heic": "Las fotos HEIC no son compatibles — vuelve a tomarla en JPEG o conviértela primero.", // needs-review
+    "everyday.photo-too-large": "Foto demasiado grande — máximo 10 MB.", // needs-review
+    "everyday.photo-ref-failed": "No se pudo guardar la referencia a la foto: {error}", // needs-review
+    "everyday.photo-attach-failed": "No se pudo adjuntar la foto: {error}", // needs-review
+    "everyday.saving": "Guardando...", // needs-review
+    "everyday.reload-failed": "No se pudo recargar.", // needs-review
+    "everyday.reload-failed-detail": "No se pudo recargar: {error}", // needs-review
+    "everyday.saved": "\"{title}\" guardado.", // needs-review
+    "everyday.still-there": "¿Sigues ahí? Comprobando...", // needs-review
+    "everyday.transcribing": "Transcribiendo…", // needs-review
+    "everyday.saving-journal": "Guardando el diario...", // needs-review
+    "everyday.exporting": "Exportando…", // needs-review
+    "everyday.export-done": "Copia de seguridad exportada: {file}\n⚠ Guarda tu contraseña en un lugar seguro — si la pierdes, no hay forma de recuperarla.", // needs-review
+    "everyday.verifying": "Verificando…", // needs-review
+    "everyday.verify-failed": "No se pudo verificar: {error}", // needs-review
+    "everyday.decrypting": "Descifrando…", // needs-review
+    "everyday.zip-building": "Creando el zip…", // needs-review
+    "everyday.zip-done": "Exportado: {file}\nContiene 12 archivos .md de texto sin cifrar — guarda este archivo en un lugar seguro.", // needs-review
+    "everyday.zip-failed": "No se pudo exportar: {error}", // needs-review
+    "everyday.importing": "Importando…", // needs-review
+    "everyday.import-done": "Importación completa — {n} archivos restaurados{photos}.\nRecargando tus recuerdos…", // needs-review
+    "everyday.resetting": "Restableciendo…", // needs-review
+    "everyday.reset-done": "Memoria restablecida. Recargando…", // needs-review
+    "everyday.hide-passphrase": "Ocultar frase de contraseña", // needs-review
+    "everyday.polish-failed": "No se pudo pulir la entrada: {error}", // needs-review
+    "everyday.journal-not-saved": "La entrada del diario no se guardó — Claude no generó una propuesta de guardado. Prueba /journal para empezar una nueva entrada, o escribe más detalles en el chat y pide que la guarde.", // needs-review
+    "everyday.hint-archive": "📦 ¿Buscar en el archivo?", // needs-review
+    "everyday.hint-cold": "🔐 ¿Buscar en el almacenamiento en frío?", // needs-review
+    "everyday.write-cut-off": "⚠ Se propuso una actualización de memoria, pero la respuesta se cortó antes de poder leerla. No se guardó nada. Vuelve a pedirlo.", // needs-review
+    "everyday.write-parse-skipped": "⚠ {n} de {total} actualizaciones propuestas no se pudieron leer y se omitieron.", // needs-review
+    "everyday.settings-advanced": "Avanzado", // needs-review
+    "everyday.settings-api-keys": "Claves de API", // needs-review
+    "everyday.opt-1min": "1 min", // needs-review
+    "everyday.opt-5min": "5 min", // needs-review
+    "everyday.opt-15min": "15 min", // needs-review
+    "everyday.opt-30min": "30 min", // needs-review
+    "everyday.opt-1hour": "1 hora", // needs-review
+    "everyday.opt-cap-1": "$1/día", // needs-review
+    "everyday.opt-cap-2": "$2/día", // needs-review
+    "everyday.opt-cap-5": "$5/día", // needs-review
+    "everyday.opt-cap-10": "$10/día", // needs-review
+    "everyday.md-reference": "Guía de Markdown →", // needs-review
+    "everyday.close-loop": "✓ Cerrar tarea", // needs-review
+    "everyday.reopen": "↩ Reabrir", // needs-review
+    "everyday.closing": "Cerrando…", // needs-review
+    "everyday.reopening": "Reabriendo…", // needs-review
+    "everyday.delete-type-html": "Escribe <strong>delete</strong> para confirmar", // needs-review
+    "everyday.delete-title-ph": "Escribe \"{section}\" para confirmar", // needs-review
+    "everyday.delete-type-title-html": "Escribe <strong>{section}</strong> para confirmar", // needs-review
+    "everyday.zip-desc-html": "Descarga los 12 archivos de memoria como archivos <strong>.md</strong> individuales dentro de un <strong>.zip</strong>. Son texto sin formato — se pueden leer con cualquier editor de texto.", // needs-review
+    "everyday.zip-warning-html": "⚠ Este archivo <strong>no está cifrado</strong>. Cualquiera que acceda a él puede leer todo lo que hay en tu memoria. No lo guardes en un lugar inseguro.", // needs-review
+    "everyday.zip-type-html": "Escribe <strong>unencrypted</strong> para confirmar que lo entiendes.", // needs-review
+    "everyday.include-photos": "Incluir fotos", // needs-review
+    "everyday.reset-warning-html": "⚠ Esto borra para siempre los 12 archivos de memoria y los sustituye por plantillas en blanco. <strong>No se puede deshacer.</strong> Exporta antes una copia de seguridad si quieres conservar algo.", // needs-review
+    "everyday.reset-access-key-html": "Clave de Acceso <span class=\"settings-label-hint\">(de la instalación)</span>", // needs-review
+    "everyday.reset-access-ph": "Pega tu Clave de Acceso", // needs-review
+    "everyday.reset-type-html": "Escribe <strong>reset</strong> para confirmar", // needs-review
+    "everyday.reset-name-html": "Nuevo nombre para este sistema <span class=\"settings-label-hint\">(opcional — déjalo en blanco para mantener el actual)</span>", // needs-review
+    "everyday.export-desc-html": "Los 12 archivos de memoria se cifrarán y se descargarán como un archivo <strong>.whoszoo</strong>. Guarda tu contraseña en un lugar seguro — si la pierdes, no hay forma de recuperarla.", // needs-review
+    "everyday.export-photos-hint": "Desmárcalo para un archivo más pequeño — tus fotos siguen a salvo en tu app.", // needs-review
+    "everyday.import-warning": "⚠ Esto sobrescribirá para siempre tus archivos de memoria actuales. No se puede deshacer.", // needs-review
+    "everyday.import-type-html": "Escribe <strong>overwrite</strong> para confirmar", // needs-review
+    "everyday.import-confirm-ph": "Escribe \"overwrite\" para confirmar", // needs-review
+    "everyday.delete-warn-archive": "⚠ Registro archivado — si lo eliminas, no se puede restaurar", // needs-review
+    "everyday.delete-warn-cold": "⚠ Registro en almacenamiento en frío — si lo eliminas, no se puede restaurar", // needs-review
+    "everyday.loop-closed": "Tarea cerrada ✓", // needs-review
+    "everyday.loop-reopened": "Tarea reabierta", // needs-review
 
     // ---- Photo UI ----
     "photo.strip.label":         "Fotos ({n})", // needs-review
@@ -1362,6 +1582,116 @@ const LOCALES = {
     "since.hide":                "Masquer", // needs-review
     "since.tidy":                "Faire du tri", // needs-review
     "since.more":                "En savoir plus", // needs-review
+    "everyday.journal-restore-one": "Une session de journal d'il y a {n} minute a été interrompue. La restaurer ?", // needs-review
+    "everyday.journal-restore-many": "Une session de journal d'il y a {n} minutes a été interrompue. La restaurer ?", // needs-review
+    "everyday.journal-restore-btn": "Restaurer la session", // needs-review
+    "everyday.journal-discard-btn": "Abandonner", // needs-review
+    "everyday.journal-restored": "Session de journal restaurée — ouvrez le mode conversation pour continuer.", // needs-review
+    "everyday.lock-write-cancelled": "Le verrouillage pour inactivité a annulé une mise à jour de mémoire en attente. Redemandez-la après le déverrouillage.", // needs-review
+    "everyday.signout-confirm": "Se déconnecter de WhosWhoZoo ?", // needs-review
+    "everyday.cp-updating": "Mise à jour…", // needs-review
+    "everyday.bio-offer": "Activez le déverrouillage par empreinte pour vous connecter la prochaine fois sans taper votre phrase secrète.", // needs-review
+    "everyday.bio-enable": "Activer l'empreinte", // needs-review
+    "everyday.bio-skip": "Pas maintenant", // needs-review
+    "everyday.loading-starting": "Démarrage...", // needs-review
+    "everyday.loading": "Chargement...", // needs-review
+    "everyday.loading-ready": "Prêt.", // needs-review
+    "everyday.loading-expired": "Session expirée. Touchez pour vous reconnecter.", // needs-review
+    "everyday.loading-failed": "Impossible de charger les souvenirs : {error}. Touchez pour réessayer.", // needs-review
+    "everyday.history-recent": "Récents", // needs-review
+    "everyday.conflict-reload": "Recharger l'enregistrement", // needs-review
+    "everyday.conflict-dismiss": "Ignorer", // needs-review
+    "everyday.context-reset-btn": "Réinitialiser (/r)", // needs-review
+    "everyday.context-warning": "{n} échanges · pensez à réinitialiser le contexte pour réduire les jetons utilisés et le coût.", // needs-review
+    "everyday.divider-label": "✓ Contexte réinitialisé", // needs-review
+    "everyday.divider-text": "Claude ne voit que les messages sous ce point.", // needs-review
+    "everyday.welcome-title": "Qui vit dans votre zoo ?", // needs-review
+    "everyday.welcome-sub": "Parlez-moi des personnes de votre vie — puis posez-moi n'importe quelle question à leur sujet.", // needs-review
+    "everyday.welcome-starter-1": "Je viens de rencontrer [Nom] à [lieu], cette personne travaille chez [entreprise]", // needs-review
+    "everyday.welcome-starter-2": "Ajoutez un fragment : [quelque chose de rapide à retenir]", // needs-review
+    "everyday.welcome-starter-3": "Qu'est-ce que je sais sur [Nom] ?", // needs-review
+    "everyday.preview-new": "NOUVEL ENREGISTREMENT → {file}", // needs-review
+    "everyday.preview-reopen": "ROUVRIR LA BOUCLE → {file}", // needs-review
+    "everyday.preview-update": "MISE À JOUR → {file} › {section}", // needs-review
+    "everyday.preview-photo": "AJOUTER UNE PHOTO → {name}", // needs-review
+    "everyday.preview-count": "{i} sur {n}", // needs-review
+    "everyday.preview-photo-unavailable": "Aperçu de la photo indisponible.", // needs-review
+    "everyday.view-record": "Voir l'enregistrement →", // needs-review
+    "everyday.open-record-failed": "Impossible d'ouvrir l'enregistrement.", // needs-review
+    "everyday.unknown-write-action": "⚠ Action d'écriture non reconnue « {action} » — rien n'a été enregistré. Redemandez.", // needs-review
+    "everyday.open-loop": "Ouvrir la boucle existante →", // needs-review
+    "everyday.load-failed": "Impossible de charger le contenu.", // needs-review
+    "everyday.deleted": "Supprimé : « {section} » de {file}.", // needs-review
+    "everyday.delete-failed": "Échec de la suppression : {error}", // needs-review
+    "everyday.photo-r2-failed": "La référence à la photo a été retirée, mais l'image enregistrée n'a pas pu être supprimée ({error}). Lancez /audit deep pour nettoyer.", // needs-review
+    "everyday.photo-not-image": "Veuillez choisir un fichier image.", // needs-review
+    "everyday.photo-heic": "Les photos HEIC ne sont pas prises en charge — reprenez-la en JPEG ou convertissez-la d'abord.", // needs-review
+    "everyday.photo-too-large": "Photo trop volumineuse — 10 Mo maximum.", // needs-review
+    "everyday.photo-ref-failed": "Impossible d'enregistrer la référence à la photo : {error}", // needs-review
+    "everyday.photo-attach-failed": "Échec de l'ajout de la photo : {error}", // needs-review
+    "everyday.saving": "Enregistrement...", // needs-review
+    "everyday.reload-failed": "Échec du rechargement.", // needs-review
+    "everyday.reload-failed-detail": "Échec du rechargement : {error}", // needs-review
+    "everyday.saved": "« {title} » enregistré.", // needs-review
+    "everyday.still-there": "Toujours là ? Je vérifie...", // needs-review
+    "everyday.transcribing": "Transcription…", // needs-review
+    "everyday.saving-journal": "Enregistrement du journal...", // needs-review
+    "everyday.exporting": "Exportation…", // needs-review
+    "everyday.export-done": "Sauvegarde exportée : {file}\n⚠ Conservez votre mot de passe en lieu sûr — s'il est perdu, il est impossible de le récupérer.", // needs-review
+    "everyday.verifying": "Vérification…", // needs-review
+    "everyday.verify-failed": "Échec de la vérification : {error}", // needs-review
+    "everyday.decrypting": "Déchiffrement…", // needs-review
+    "everyday.zip-building": "Création du zip…", // needs-review
+    "everyday.zip-done": "Exporté : {file}\nContient 12 fichiers .md en texte brut non chiffré — conservez ce fichier en lieu sûr.", // needs-review
+    "everyday.zip-failed": "Échec de l'exportation : {error}", // needs-review
+    "everyday.importing": "Importation…", // needs-review
+    "everyday.import-done": "Importation terminée — {n} fichiers restaurés{photos}.\nRechargement de vos souvenirs…", // needs-review
+    "everyday.resetting": "Réinitialisation…", // needs-review
+    "everyday.reset-done": "Mémoire réinitialisée. Rechargement…", // needs-review
+    "everyday.hide-passphrase": "Masquer la phrase secrète", // needs-review
+    "everyday.polish-failed": "Impossible de peaufiner l'entrée : {error}", // needs-review
+    "everyday.journal-not-saved": "L'entrée de journal n'a pas été enregistrée — Claude n'a pas proposé d'enregistrement. Essayez /journal pour commencer une nouvelle entrée, ou écrivez plus de détails dans le chat et demandez-lui de l'enregistrer.", // needs-review
+    "everyday.hint-archive": "📦 Chercher dans l'archive ?", // needs-review
+    "everyday.hint-cold": "🔐 Chercher dans le stockage à froid ?", // needs-review
+    "everyday.write-cut-off": "⚠ Une mise à jour de mémoire a été proposée, mais la réponse a été coupée avant de pouvoir être lue. Rien n'a été enregistré. Redemandez.", // needs-review
+    "everyday.write-parse-skipped": "⚠ {n} mise(s) à jour proposée(s) sur {total} n'ont pas pu être lues et ont été ignorées.", // needs-review
+    "everyday.settings-advanced": "Avancé", // needs-review
+    "everyday.settings-api-keys": "Clés API", // needs-review
+    "everyday.opt-1min": "1 min", // needs-review
+    "everyday.opt-5min": "5 min", // needs-review
+    "everyday.opt-15min": "15 min", // needs-review
+    "everyday.opt-30min": "30 min", // needs-review
+    "everyday.opt-1hour": "1 heure", // needs-review
+    "everyday.opt-cap-1": "1 $/jour", // needs-review
+    "everyday.opt-cap-2": "2 $/jour", // needs-review
+    "everyday.opt-cap-5": "5 $/jour", // needs-review
+    "everyday.opt-cap-10": "10 $/jour", // needs-review
+    "everyday.md-reference": "Aide-mémoire Markdown →", // needs-review
+    "everyday.close-loop": "✓ Fermer la boucle", // needs-review
+    "everyday.reopen": "↩ Rouvrir", // needs-review
+    "everyday.closing": "Fermeture…", // needs-review
+    "everyday.reopening": "Réouverture…", // needs-review
+    "everyday.delete-type-html": "Tapez <strong>delete</strong> pour confirmer", // needs-review
+    "everyday.delete-title-ph": "Tapez \"{section}\" pour confirmer", // needs-review
+    "everyday.delete-type-title-html": "Tapez <strong>{section}</strong> pour confirmer", // needs-review
+    "everyday.zip-desc-html": "Télécharge les 12 fichiers de mémoire sous forme de fichiers <strong>.md</strong> séparés dans un <strong>.zip</strong>. Ce sont des fichiers texte, lisibles dans n'importe quel éditeur.", // needs-review
+    "everyday.zip-warning-html": "⚠ Ce fichier <strong>n'est pas chiffré</strong>. Toute personne qui y accède peut lire l'intégralité de votre mémoire. Ne le conservez pas dans un endroit non sécurisé.", // needs-review
+    "everyday.zip-type-html": "Tapez <strong>unencrypted</strong> pour confirmer que vous avez compris.", // needs-review
+    "everyday.include-photos": "Inclure les photos", // needs-review
+    "everyday.reset-warning-html": "⚠ Cela efface définitivement les 12 fichiers de mémoire et les remplace par des modèles vierges. <strong>C'est irréversible.</strong> Exportez d'abord une sauvegarde si vous voulez conserver quelque chose.", // needs-review
+    "everyday.reset-access-key-html": "Clé d'Accès <span class=\"settings-label-hint\">(fournie à l'installation)</span>", // needs-review
+    "everyday.reset-access-ph": "Collez votre Clé d'Accès", // needs-review
+    "everyday.reset-type-html": "Tapez <strong>reset</strong> pour confirmer", // needs-review
+    "everyday.reset-name-html": "Nouveau nom pour ce système <span class=\"settings-label-hint\">(facultatif — laissez vide pour garder le nom actuel)</span>", // needs-review
+    "everyday.export-desc-html": "Les 12 fichiers de mémoire seront chiffrés et téléchargés dans un fichier <strong>.whoszoo</strong>. Conservez votre mot de passe en lieu sûr — s'il est perdu, il est impossible de le récupérer.", // needs-review
+    "everyday.export-photos-hint": "Décochez pour un fichier plus léger — vos photos restent en sécurité dans votre appli.", // needs-review
+    "everyday.import-warning": "⚠ Cela remplacera définitivement vos fichiers de mémoire actuels. Impossible d'annuler.", // needs-review
+    "everyday.import-type-html": "Tapez <strong>overwrite</strong> pour confirmer", // needs-review
+    "everyday.import-confirm-ph": "Tapez \"overwrite\" pour confirmer", // needs-review
+    "everyday.delete-warn-archive": "⚠ Enregistrement archivé — impossible de le restaurer s'il est supprimé", // needs-review
+    "everyday.delete-warn-cold": "⚠ Enregistrement du stockage à froid — impossible de le restaurer s'il est supprimé", // needs-review
+    "everyday.loop-closed": "Boucle fermée ✓", // needs-review
+    "everyday.loop-reopened": "Boucle rouverte", // needs-review
 
     // ---- Photo UI ----
     "photo.strip.label":         "Photos ({n})", // needs-review
@@ -1814,6 +2144,116 @@ const LOCALES = {
     "since.hide":                "छिपाएँ", // needs-review
     "since.tidy":                "व्यवस्थित करें", // needs-review
     "since.more":                "और जानें", // needs-review
+    "everyday.journal-restore-one": "{n} मिनट पहले का एक जर्नल सत्र बीच में रुक गया था। क्या उसे वापस लाएँ?", // needs-review
+    "everyday.journal-restore-many": "{n} मिनट पहले का एक जर्नल सत्र बीच में रुक गया था। क्या उसे वापस लाएँ?", // needs-review
+    "everyday.journal-restore-btn": "सत्र वापस लाएँ", // needs-review
+    "everyday.journal-discard-btn": "हटाएँ", // needs-review
+    "everyday.journal-restored": "जर्नल सत्र वापस आ गया — जारी रखने के लिए बातचीत मोड खोलें।", // needs-review
+    "everyday.lock-write-cancelled": "निष्क्रियता लॉक की वजह से एक बाकी मेमोरी अपडेट रद्द हो गया। अनलॉक करने के बाद फिर से पूछें।", // needs-review
+    "everyday.signout-confirm": "WhosWhoZoo से साइन आउट करें?", // needs-review
+    "everyday.cp-updating": "अपडेट हो रहा है…", // needs-review
+    "everyday.bio-offer": "फिंगरप्रिंट अनलॉक चालू करें, ताकि अगली बार फ्रेज़ टाइप किए बिना साइन इन कर सकें।", // needs-review
+    "everyday.bio-enable": "फिंगरप्रिंट चालू करें", // needs-review
+    "everyday.bio-skip": "अभी नहीं", // needs-review
+    "everyday.loading-starting": "शुरू हो रहा है...", // needs-review
+    "everyday.loading": "लोड हो रहा है...", // needs-review
+    "everyday.loading-ready": "तैयार।", // needs-review
+    "everyday.loading-expired": "सत्र समाप्त हो गया। फिर से साइन इन करने के लिए टैप करें।", // needs-review
+    "everyday.loading-failed": "मेमोरी लोड नहीं हो सकी: {error}। फिर से कोशिश करने के लिए टैप करें।", // needs-review
+    "everyday.history-recent": "हाल ही के", // needs-review
+    "everyday.conflict-reload": "रिकॉर्ड फिर से लोड करें", // needs-review
+    "everyday.conflict-dismiss": "बंद करें", // needs-review
+    "everyday.context-reset-btn": "रीसेट (/r)", // needs-review
+    "everyday.context-warning": "{n} बातचीत हो चुकी हैं · टोकन और खर्च कम करने के लिए संदर्भ रीसेट करने पर विचार करें।", // needs-review
+    "everyday.divider-label": "✓ संदर्भ रीसेट", // needs-review
+    "everyday.divider-text": "Claude सिर्फ़ इसके नीचे वाले संदेश देखता है।", // needs-review
+    "everyday.welcome-title": "आपके ज़ू में कौन-कौन है?", // needs-review
+    "everyday.welcome-sub": "मुझे अपनी ज़िंदगी के लोगों के बारे में बताइए — फिर उनके बारे में कुछ भी पूछिए।", // needs-review
+    "everyday.welcome-starter-1": "मैं अभी [नाम] से [जगह] पर मिला/मिली, वे [कंपनी] में काम करते हैं", // needs-review
+    "everyday.welcome-starter-2": "एक फ़्रैगमेंट जोड़ें: [याद रखने लायक कोई छोटी बात]", // needs-review
+    "everyday.welcome-starter-3": "मैं [नाम] के बारे में क्या जानता/जानती हूँ?", // needs-review
+    "everyday.preview-new": "नया रिकॉर्ड → {file}", // needs-review
+    "everyday.preview-reopen": "काम फिर से खोलें → {file}", // needs-review
+    "everyday.preview-update": "अपडेट → {file} › {section}", // needs-review
+    "everyday.preview-photo": "फ़ोटो जोड़ें → {name}", // needs-review
+    "everyday.preview-count": "{n} में से {i}", // needs-review
+    "everyday.preview-photo-unavailable": "फ़ोटो का प्रीव्यू उपलब्ध नहीं है।", // needs-review
+    "everyday.view-record": "रिकॉर्ड देखें →", // needs-review
+    "everyday.open-record-failed": "रिकॉर्ड नहीं खुल सका।", // needs-review
+    "everyday.unknown-write-action": "⚠ सेव करने का अनजान एक्शन \"{action}\" — कुछ भी सेव नहीं हुआ। फिर से पूछें।", // needs-review
+    "everyday.open-loop": "मौजूदा काम खोलें →", // needs-review
+    "everyday.load-failed": "सामग्री लोड नहीं हो सकी।", // needs-review
+    "everyday.deleted": "हटाया गया: {file} से \"{section}\"।", // needs-review
+    "everyday.delete-failed": "हटाना नहीं हो सका: {error}", // needs-review
+    "everyday.photo-r2-failed": "फ़ोटो का रेफ़रेंस हटा दिया गया, पर सेव की गई तस्वीर नहीं हट सकी ({error})। साफ़ करने के लिए /audit deep चलाएँ।", // needs-review
+    "everyday.photo-not-image": "कृपया एक इमेज फ़ाइल चुनें।", // needs-review
+    "everyday.photo-heic": "HEIC फ़ोटो सपोर्ट नहीं की जातीं — JPEG में दोबारा लें या पहले बदल लें।", // needs-review
+    "everyday.photo-too-large": "फ़ोटो बहुत बड़ी है — अधिकतम 10 MB।", // needs-review
+    "everyday.photo-ref-failed": "फ़ोटो का रेफ़रेंस सेव नहीं हो सका: {error}", // needs-review
+    "everyday.photo-attach-failed": "फ़ोटो नहीं जुड़ सकी: {error}", // needs-review
+    "everyday.saving": "सेव हो रहा है...", // needs-review
+    "everyday.reload-failed": "फिर से लोड नहीं हो सका।", // needs-review
+    "everyday.reload-failed-detail": "फिर से लोड नहीं हो सका: {error}", // needs-review
+    "everyday.saved": "\"{title}\" सेव हो गया।", // needs-review
+    "everyday.still-there": "अभी भी हैं? देख रहा हूँ...", // needs-review
+    "everyday.transcribing": "टेक्स्ट में बदल रहा है…", // needs-review
+    "everyday.saving-journal": "जर्नल सेव हो रहा है...", // needs-review
+    "everyday.exporting": "एक्सपोर्ट हो रहा है…", // needs-review
+    "everyday.export-done": "बैकअप एक्सपोर्ट हो गया: {file}\n⚠ अपना पासवर्ड सुरक्षित रखें — खो जाने पर उसे वापस पाने का कोई तरीका नहीं है।", // needs-review
+    "everyday.verifying": "जाँच हो रही है…", // needs-review
+    "everyday.verify-failed": "जाँच नहीं हो सकी: {error}", // needs-review
+    "everyday.decrypting": "डिक्रिप्ट हो रहा है…", // needs-review
+    "everyday.zip-building": "zip बन रहा है…", // needs-review
+    "everyday.zip-done": "एक्सपोर्ट हो गया: {file}\nइसमें बिना एन्क्रिप्शन वाली 12 सादे टेक्स्ट .md फ़ाइलें हैं — इस फ़ाइल को सुरक्षित जगह रखें।", // needs-review
+    "everyday.zip-failed": "एक्सपोर्ट नहीं हो सका: {error}", // needs-review
+    "everyday.importing": "इंपोर्ट हो रहा है…", // needs-review
+    "everyday.import-done": "इंपोर्ट पूरा — {n} फ़ाइलें वापस आईं{photos}।\nआपकी मेमोरी फिर से लोड हो रही है…", // needs-review
+    "everyday.resetting": "रीसेट हो रहा है…", // needs-review
+    "everyday.reset-done": "मेमोरी रीसेट हो गई। फिर से लोड हो रही है…", // needs-review
+    "everyday.hide-passphrase": "फ्रेज़ छिपाएँ", // needs-review
+    "everyday.polish-failed": "एंट्री पॉलिश नहीं हो सकी: {error}", // needs-review
+    "everyday.journal-not-saved": "जर्नल एंट्री सेव नहीं हुई — Claude ने सेव करने का प्रस्ताव नहीं बनाया। नई एंट्री शुरू करने के लिए /journal आज़माएँ, या चैट में और जानकारी लिखकर उसे सेव करने को कहें।", // needs-review
+    "everyday.hint-archive": "📦 आर्काइव में खोजें?", // needs-review
+    "everyday.hint-cold": "🔐 cold storage में खोजें?", // needs-review
+    "everyday.write-cut-off": "⚠ एक मेमोरी अपडेट का प्रस्ताव आया, पर जवाब पढ़े जाने से पहले ही कट गया। कुछ भी सेव नहीं हुआ। फिर से पूछें।", // needs-review
+    "everyday.write-parse-skipped": "⚠ {total} में से {n} प्रस्तावित अपडेट पढ़े नहीं जा सके और छोड़ दिए गए।", // needs-review
+    "everyday.settings-advanced": "एडवांस्ड", // needs-review
+    "everyday.settings-api-keys": "API Keys", // needs-review
+    "everyday.opt-1min": "1 मिनट", // needs-review
+    "everyday.opt-5min": "5 मिनट", // needs-review
+    "everyday.opt-15min": "15 मिनट", // needs-review
+    "everyday.opt-30min": "30 मिनट", // needs-review
+    "everyday.opt-1hour": "1 घंटा", // needs-review
+    "everyday.opt-cap-1": "$1/दिन", // needs-review
+    "everyday.opt-cap-2": "$2/दिन", // needs-review
+    "everyday.opt-cap-5": "$5/दिन", // needs-review
+    "everyday.opt-cap-10": "$10/दिन", // needs-review
+    "everyday.md-reference": "Markdown गाइड →", // needs-review
+    "everyday.close-loop": "✓ काम बंद करें", // needs-review
+    "everyday.reopen": "↩ फिर से खोलें", // needs-review
+    "everyday.closing": "बंद हो रहा है…", // needs-review
+    "everyday.reopening": "फिर से खुल रहा है…", // needs-review
+    "everyday.delete-type-html": "पुष्टि के लिए <strong>delete</strong> टाइप करें", // needs-review
+    "everyday.delete-title-ph": "पुष्टि के लिए \"{section}\" टाइप करें", // needs-review
+    "everyday.delete-type-title-html": "पुष्टि के लिए <strong>{section}</strong> टाइप करें", // needs-review
+    "everyday.zip-desc-html": "सभी 12 मेमोरी फ़ाइलें अलग-अलग <strong>.md</strong> फ़ाइलों के रूप में एक <strong>.zip</strong> में डाउनलोड होती हैं। ये सादा टेक्स्ट हैं — किसी भी टेक्स्ट एडिटर में पढ़ी जा सकती हैं।", // needs-review
+    "everyday.zip-warning-html": "⚠ यह फ़ाइल <strong>एन्क्रिप्टेड नहीं है</strong>। जिसके हाथ यह लगेगी, वह आपकी पूरी मेमोरी पढ़ सकता है। इसे असुरक्षित जगह पर न रखें।", // needs-review
+    "everyday.zip-type-html": "यह समझ लिया है, इसकी पुष्टि के लिए <strong>unencrypted</strong> टाइप करें।", // needs-review
+    "everyday.include-photos": "फ़ोटो शामिल करें", // needs-review
+    "everyday.reset-warning-html": "⚠ इससे सभी 12 मेमोरी फ़ाइलें हमेशा के लिए मिट जाएँगी और उनकी जगह खाली टेम्पलेट आ जाएँगे। <strong>इसे वापस नहीं किया जा सकता।</strong> कुछ भी बचाना हो तो पहले बैकअप एक्सपोर्ट करें।", // needs-review
+    "everyday.reset-access-key-html": "Access Key <span class=\"settings-label-hint\">(इंस्टॉलेशन के समय मिली)</span>", // needs-review
+    "everyday.reset-access-ph": "अपनी Access Key पेस्ट करें", // needs-review
+    "everyday.reset-type-html": "पुष्टि के लिए <strong>reset</strong> टाइप करें", // needs-review
+    "everyday.reset-name-html": "इस सिस्टम का नया नाम <span class=\"settings-label-hint\">(वैकल्पिक — मौजूदा नाम रखने के लिए खाली छोड़ें)</span>", // needs-review
+    "everyday.export-desc-html": "सभी 12 मेमोरी फ़ाइलें एन्क्रिप्ट होकर एक <strong>.whoszoo</strong> फ़ाइल के रूप में डाउनलोड होंगी। अपना पासवर्ड सुरक्षित रखें — खो जाने पर उसे वापस पाने का कोई तरीका नहीं है।", // needs-review
+    "everyday.export-photos-hint": "छोटी फ़ाइल के लिए इसे अनचेक करें — आपकी फ़ोटो आपके ऐप में सुरक्षित रहती हैं।", // needs-review
+    "everyday.import-warning": "⚠ इससे आपकी मौजूदा मेमोरी फ़ाइलें हमेशा के लिए बदल जाएँगी। इसे वापस नहीं किया जा सकता।", // needs-review
+    "everyday.import-type-html": "पुष्टि के लिए <strong>overwrite</strong> टाइप करें", // needs-review
+    "everyday.import-confirm-ph": "पुष्टि के लिए \"overwrite\" टाइप करें", // needs-review
+    "everyday.delete-warn-archive": "⚠ आर्काइव किया गया रिकॉर्ड — हटाने के बाद वापस नहीं लाया जा सकता", // needs-review
+    "everyday.delete-warn-cold": "⚠ cold storage रिकॉर्ड — हटाने के बाद वापस नहीं लाया जा सकता", // needs-review
+    "everyday.loop-closed": "काम बंद हो गया ✓", // needs-review
+    "everyday.loop-reopened": "काम फिर से खुल गया", // needs-review
 
     // ---- Photo UI ----
     "photo.strip.label":         "फ़ोटो ({n})", // needs-review
@@ -1833,7 +2273,7 @@ function t(key, vars) {
   let str = _locale[key] ?? LOCALES.en[key] ?? key;
   if (vars) {
     for (const [k, v] of Object.entries(vars)) {
-      str = str.replace(new RegExp(`\\{${k}\\}`, "g"), v);
+      str = str.replace(new RegExp(`\\{${k}\\}`, "g"), () => v); // a function, so "$&" in v stays literal
     }
   }
   return str;

@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.16
-const APP_VERSION = "1.9.16";
+// WhosZoo — Frontend App v1.9.17
+const APP_VERSION = "1.9.17";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -935,7 +935,7 @@ function offerJournalDraftRestore() {
       const ageMin = Math.round((Date.now() - draft.savedAt) / 60000);
       const draftChunks = draft.chunks || (draft.messages || []).filter(m => m && m.role === "user").map(m => m.content);
       if (draftChunks.length && ageMin < 60) {
-        const notice = appendMessage("system", `A journal session from ${ageMin} minute${ageMin !== 1 ? "s" : ""} ago was interrupted. Restore it?`);
+        const notice = appendMessage("system", t(ageMin === 1 ? "everyday.journal-restore-one" : "everyday.journal-restore-many", { n: ageMin }));
         const row = document.createElement("div");
         row.style.cssText = "display:flex;gap:10px;margin-top:10px;";
         // .btn-primary / .btn-secondary both have width:100% (built for the
@@ -946,12 +946,12 @@ function offerJournalDraftRestore() {
         const yes = document.createElement("button");
         yes.className = "btn-primary";
         yes.style.cssText = "flex:2;width:auto;font-size:15px;padding:12px 16px;";
-        yes.textContent = "Restore session";
+        yes.textContent = t("everyday.journal-restore-btn");
         const no = document.createElement("button");
         no.className = "btn-secondary";
         no.style.cssText = "flex:1;width:auto;font-size:15px;padding:12px 16px;white-space:nowrap;";
-        no.textContent = "Discard";
-        yes.addEventListener("click", () => { journalChunks = draftChunks.slice(); journalDictating = true; clearJournalDraft(); notice.remove(); appendMessage("system", "Journal session restored — open conversation mode to continue."); });
+        no.textContent = t("everyday.journal-discard-btn");
+        yes.addEventListener("click", () => { journalChunks = draftChunks.slice(); journalDictating = true; clearJournalDraft(); notice.remove(); appendMessage("system", t("everyday.journal-restored")); });
         no.addEventListener("click", () => { clearJournalDraft(); notice.remove(); });
         row.append(yes, no);
         notice.appendChild(row);
@@ -1000,7 +1000,7 @@ function lockApp() {
     pendingWrite = null;
     writeQueue = [];
     writeQueueTotal = 0;
-    appendMessage("system", "A pending memory update was cancelled by the inactivity lock. Ask again after unlocking.");
+    appendMessage("system", t("everyday.lock-write-cancelled"));
   }
   // Hide all overlays so memory content isn't visible over the lock screen
   closeEditModal();
@@ -1044,7 +1044,7 @@ setInterval(() => {
 history.pushState({ app: "whoszoo" }, "");
 window.addEventListener("popstate", () => {
   if (!session) return; // already logged out — normal back behavior
-  if (confirm("Sign out of WhosWhoZoo?")) {
+  if (confirm(t("everyday.signout-confirm"))) {
     lockApp();
     // After lockApp, leave the consumed state alone — a second back-press
     // should now exit the app cleanly since the user explicitly chose to leave.
@@ -1468,7 +1468,7 @@ panelChangePassphrase.addEventListener("click", () => {
 cpCancel.addEventListener("click", () => {
   cpForm.classList.add("hidden");
   panelMain.classList.remove("hidden");
-  document.getElementById("settings-subtitle").textContent = "Settings";
+  document.getElementById("settings-subtitle").textContent = t("settings.title");
 });
 
 cpSave.addEventListener("click", doChangePassphrase);
@@ -1484,7 +1484,7 @@ async function doChangePassphrase() {
   if (newPass !== confirm) { showToast(t("toast.new-passphrase-mismatch")); return; }
 
   cpSave.disabled = true;
-  cpSave.textContent = "Updating…";
+  cpSave.textContent = t("everyday.cp-updating");
   try {
     const res = await api("/changePassword", "POST", { currentPassword: current, newPassword: newPass });
     const data = await res.json();
@@ -1503,7 +1503,7 @@ async function doChangePassphrase() {
     }
     cpForm.classList.add("hidden");
     panelMain.classList.remove("hidden");
-    document.getElementById("settings-subtitle").textContent = "Settings";
+    document.getElementById("settings-subtitle").textContent = t("settings.title");
     showToast(hadBiometric
       ? "Passphrase updated. Fingerprint unlock was removed — re-enroll if you want it back."
       : "Passphrase updated.");
@@ -1511,7 +1511,7 @@ async function doChangePassphrase() {
     showToast(errorText(err));
   } finally {
     cpSave.disabled = false;
-    cpSave.textContent = "Update passphrase";
+    cpSave.textContent = t("cp.btn-update");
   }
 }
 
@@ -1653,7 +1653,7 @@ let _sessionStarting = false;
 // Offer fingerprint unlock after a passphrase login (one of the start-up
 // offers — see startSession).
 function offerBiometric() {
-  const offerMsg = appendMessage("system", "Enable fingerprint unlock to sign in without typing your passphrase next time.");
+  const offerMsg = appendMessage("system", t("everyday.bio-offer"));
   const row = document.createElement("div");
   row.style.cssText = "display:flex;gap:8px;margin-top:10px;";
   // Match the journal-restore banner sizing: padding 12px 16px / font 15px
@@ -1664,11 +1664,11 @@ function offerBiometric() {
   const enableBtn = document.createElement("button");
   enableBtn.className = "btn-primary";
   enableBtn.style.cssText = "flex:1;width:auto;padding:12px 16px;font-size:15px;";
-  enableBtn.textContent = "Enable fingerprint";
+  enableBtn.textContent = t("everyday.bio-enable");
   const skipBtn = document.createElement("button");
   skipBtn.className = "btn-secondary";
   skipBtn.style.cssText = "flex:1;width:auto;padding:12px 16px;font-size:15px;";
-  skipBtn.textContent = "Not now";
+  skipBtn.textContent = t("everyday.bio-skip");
   enableBtn.onclick = () => { offerMsg.remove(); setupBiometric(); };
   skipBtn.onclick = () => { offerMsg.remove(); localStorage.setItem(WEBAUTHN_SKIP_KEY, "1"); };
   row.append(enableBtn, skipBtn);
@@ -1726,10 +1726,10 @@ async function startSession(skipLoading = false) {
   }
   if (!skipLoading) {
     show(loadingScreen);
-    loadingText.textContent = "Starting up...";
+    loadingText.textContent = t("everyday.loading-starting");
   }
   const readyBadge = document.getElementById("ready-badge");
-  readyBadge.textContent = "Loading...";
+  readyBadge.textContent = t("everyday.loading");
   readyBadge.classList.remove("hidden");
   try {
     const res = await api("/healthz", "GET", null, true);
@@ -1744,7 +1744,7 @@ async function startSession(skipLoading = false) {
     }
     updateDeepRecordBadge(data.deepRecordCount || 0);
     if (!skipLoading) {
-      loadingText.textContent = "Ready.";
+      loadingText.textContent = t("everyday.loading-ready");
       await sleep(400);
       messages = [];
       messagesEl.innerHTML = "";
@@ -1784,12 +1784,12 @@ async function startSession(skipLoading = false) {
   } catch (err) {
     _installHeld = false; // no offer was chosen; don't hold install for good
     if (err.message === "__auth__") {
-      loadingText.textContent = "Session expired. Tap to sign in again.";
+      loadingText.textContent = t("everyday.loading-expired");
       loadingScreen.addEventListener("click", () => lockApp(), { once: true });
     } else {
       // Surface the actual error so we don't have to guess what failed.
       const msg = (err && err.message) ? err.message : String(err);
-      loadingText.textContent = `Could not load memories: ${msg}. Tap to retry.`;
+      loadingText.textContent = t("everyday.loading-failed", { error: msg });
       loadingScreen.addEventListener("click", startSession, { once: true });
     }
   } finally {
@@ -1810,7 +1810,7 @@ function showHistoryPicker() {
   historyPicker.className = "history-picker";
   const title = document.createElement("div");
   title.className = "history-picker-title";
-  title.textContent = "Recent";
+  title.textContent = t("everyday.history-recent");
   historyPicker.appendChild(title);
   cmdHistory.slice(0, 8).forEach((entry, i) => {
     const btn = document.createElement("button");
@@ -2296,7 +2296,7 @@ async function sendMessage(text, brief = false, silent = false) {
     resetNewName.value = "";
     resetError.classList.add("hidden");
     resetConfirmBtn.disabled = true;
-    resetConfirmBtn.textContent = "Reset Memory";
+    resetConfirmBtn.textContent = t("modal.btn-reset-confirm");
     resetModal.classList.remove("hidden");
     setTimeout(() => resetAccessKey.focus(), 50);
     return;
@@ -2528,9 +2528,9 @@ async function sendMessage(text, brief = false, silent = false) {
           item.appendChild(expand);
           try {
             const cr = await api(`/getMemoryFile?filename=${encodeURIComponent(r.file)}&section=${encodeURIComponent(r.section)}`, "GET");
-            expand.querySelector(".archive-expand-content").textContent = cr.ok ? await cr.text() : "Could not load content.";
+            expand.querySelector(".archive-expand-content").textContent = cr.ok ? await cr.text() : t("everyday.load-failed");
           } catch {
-            expand.querySelector(".archive-expand-content").textContent = "Could not load content.";
+            expand.querySelector(".archive-expand-content").textContent = t("everyday.load-failed");
           }
           expand.querySelector(".archive-yes-btn").addEventListener("click", async (e) => {
             e.stopPropagation();
@@ -2606,9 +2606,9 @@ async function sendMessage(text, brief = false, silent = false) {
           // Load content
           try {
             const cr = await api(`/getMemoryFile?filename=${encodeURIComponent(r.file)}&section=${encodeURIComponent(r.section)}`, "GET");
-            expand.querySelector(".archive-expand-content").textContent = cr.ok ? await cr.text() : "Could not load content.";
+            expand.querySelector(".archive-expand-content").textContent = cr.ok ? await cr.text() : t("everyday.load-failed");
           } catch {
-            expand.querySelector(".archive-expand-content").textContent = "Could not load content.";
+            expand.querySelector(".archive-expand-content").textContent = t("everyday.load-failed");
           }
           expand.querySelector(".archive-yes-btn").addEventListener("click", async (e) => {
             e.stopPropagation();
@@ -2679,9 +2679,9 @@ async function sendMessage(text, brief = false, silent = false) {
           item.appendChild(expand);
           try {
             const cr = await api(`/getMemoryFile?filename=${encodeURIComponent(r.file)}&section=${encodeURIComponent(r.section)}`, "GET");
-            expand.querySelector(".archive-expand-content").textContent = cr.ok ? await cr.text() : "Could not load content.";
+            expand.querySelector(".archive-expand-content").textContent = cr.ok ? await cr.text() : t("everyday.load-failed");
           } catch {
-            expand.querySelector(".archive-expand-content").textContent = "Could not load content.";
+            expand.querySelector(".archive-expand-content").textContent = t("everyday.load-failed");
           }
           expand.querySelector(".archive-yes-btn").addEventListener("click", async (e) => {
             e.stopPropagation();
@@ -3550,7 +3550,7 @@ async function sendMessage(text, brief = false, silent = false) {
       showPreview(proposal);
     } catch (err) {
       thinking.remove();
-      appendMessage("system", `Couldn't polish entry: ${errorText(err)}`);
+      appendMessage("system", t("everyday.polish-failed", { error: errorText(err) }));
     }
     return;
   }
@@ -3766,7 +3766,7 @@ async function sendMessage(text, brief = false, silent = false) {
     if (_journalFinishPending) {
       _journalFinishPending = false;
       if (writeProposals.length === 0) {
-        appendMessage("system", "Journal entry wasn't saved — Claude didn't generate a write proposal. Try /journal to start a new entry, or type more detail into the chat and ask it to save.");
+        appendMessage("system", t("everyday.journal-not-saved"));
       }
     }
 
@@ -3781,7 +3781,7 @@ async function sendMessage(text, brief = false, silent = false) {
       const hint = document.createElement("div");
       hint.className = "archive-hint";
       if (archiveMode === 0) {
-        hint.innerHTML = `<button class="archive-hint-btn">📦 Search archive?</button><button class="archive-hint-btn recall-hint-btn">🔐 Search cold storage?</button>`;
+        hint.innerHTML = `<button class="archive-hint-btn">${escapeHtml(t("everyday.hint-archive"))}</button><button class="archive-hint-btn recall-hint-btn">${escapeHtml(t("everyday.hint-cold"))}</button>`;
         hint.querySelector(".archive-hint-btn").addEventListener("click", () => {
           hint.remove();
           archiveMode = 1;
@@ -3799,7 +3799,7 @@ async function sendMessage(text, brief = false, silent = false) {
           sendMessage(`/recall ${q}`);
         });
       } else {
-        hint.innerHTML = `<button class="archive-hint-btn recall-hint-btn">🔐 Search cold storage?</button>`;
+        hint.innerHTML = `<button class="archive-hint-btn recall-hint-btn">${escapeHtml(t("everyday.hint-cold"))}</button>`;
         hint.querySelector(".recall-hint-btn").addEventListener("click", () => {
           hint.remove();
           const lastUserMsg = [...messages].reverse().find(m => m.role === "user");
@@ -3847,10 +3847,10 @@ async function sendMessage(text, brief = false, silent = false) {
       _lastSentImage = null;
       const parseErrorCount = writeProposals.length - validWrites.length;
       if (validWrites.length === 0) {
-        appendMessage("system", "⚠ A memory update was proposed but the response was cut off before it could be parsed. Nothing was saved. Try asking again.");
+        appendMessage("system", t("everyday.write-cut-off"));
       } else {
         if (parseErrorCount > 0) {
-          appendMessage("system", `⚠ ${parseErrorCount} of ${writeProposals.length} proposed update(s) could not be parsed and were skipped.`);
+          appendMessage("system", t("everyday.write-parse-skipped", { n: parseErrorCount, total: writeProposals.length }));
         }
         writeQueueTotal = validWrites.length;
         writeQueue = validWrites.slice(1);
@@ -3937,11 +3937,11 @@ async function handleConflict(response, data, opts) {
   const reloadBtn = document.createElement("button");
   reloadBtn.type = "button";
   reloadBtn.className = "conflict-banner-reload";
-  reloadBtn.textContent = "Reload record";
+  reloadBtn.textContent = t("everyday.conflict-reload");
   const dismissBtn = document.createElement("button");
   dismissBtn.type = "button";
   dismissBtn.className = "conflict-banner-dismiss";
-  dismissBtn.textContent = "Dismiss";
+  dismissBtn.textContent = t("everyday.conflict-dismiss");
   reloadBtn.addEventListener("click", async () => {
     reloadBtn.disabled = true;
     dismissBtn.disabled = true;
@@ -4343,7 +4343,7 @@ function appendContextWarning() {
   const exchanges = messages.length / 2;
   const el = document.createElement("div");
   el.className = "context-warning";
-  el.innerHTML = `<button class="context-reset-btn">Reset (/r)</button><span class="context-warning-text">${exchanges} exchanges in · consider resetting to reduce token usage and costs.</span>`;
+  el.innerHTML = `<button class="context-reset-btn">${escapeHtml(t("everyday.context-reset-btn"))}</button><span class="context-warning-text">${escapeHtml(t("everyday.context-warning", { n: exchanges }))}</span>`;
   el.querySelector(".context-reset-btn").addEventListener("click", () => { resetContext(); checkPendingTransfer(); });
   messagesEl.appendChild(el);
   messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -4363,7 +4363,7 @@ function resetContext(silent = false) {
 function appendContextDivider() {
   const divider = document.createElement("div");
   divider.className = "context-divider";
-  divider.innerHTML = `<span class="context-divider-label">✓ Context Reset</span><span class="context-divider-text">Claude only sees messages below this point.</span>`;
+  divider.innerHTML = `<span class="context-divider-label">${escapeHtml(t("everyday.divider-label"))}</span><span class="context-divider-text">${escapeHtml(t("everyday.divider-text"))}</span>`;
   messagesEl.appendChild(divider);
   messagesEl.scrollTop = messagesEl.scrollHeight;
 }
@@ -4628,18 +4628,18 @@ function showWelcomeCard() {
 
   const titleEl = document.createElement("div");
   titleEl.className = "welcome-card-title";
-  titleEl.textContent = "Who's in your zoo?";
+  titleEl.textContent = t("everyday.welcome-title");
   card.appendChild(titleEl);
 
   const subEl = document.createElement("div");
   subEl.className = "welcome-card-sub";
-  subEl.textContent = "Tell me about the people in your life — then ask me anything about them.";
+  subEl.textContent = t("everyday.welcome-sub");
   card.appendChild(subEl);
 
   [
-    ['💬', 'I just met [Name] at [place], they work at [company]'],
-    ['✏ ', 'Add a fragment: [something quick to remember]'],
-    ['💬', 'What do I know about [Name]?'],
+    ['💬', t("everyday.welcome-starter-1")],
+    ['✏ ', t("everyday.welcome-starter-2")],
+    ['💬', t("everyday.welcome-starter-3")],
   ].forEach(([emoji, text]) => {
     const btn = document.createElement("button");
     btn.className = "welcome-starter";
@@ -5077,13 +5077,13 @@ function showPreview(proposal) {
   const file = proposal.filename || "";
   const section = proposal.section || "";
   const currentIdx = writeQueueTotal - writeQueue.length;
-  const countStr = writeQueueTotal > 1 ? `  ·  ${currentIdx} of ${writeQueueTotal}` : "";
+  const countStr = writeQueueTotal > 1 ? `  ·  ${t("everyday.preview-count", { i: currentIdx, n: writeQueueTotal })}` : "";
   if (proposal.action === "insertSection") {
     const isReopen = proposal.ifExists === "reopen";
-    titleEl.textContent = isReopen ? `REOPEN LOOP → ${file}${countStr}` : `NEW RECORD → ${file}${countStr}`;
+    titleEl.textContent = t(isReopen ? "everyday.preview-reopen" : "everyday.preview-new", { file }) + countStr;
     titleEl.className = "preview-title preview-title-new";
   } else {
-    titleEl.textContent = `UPDATE → ${file} › ${section}${countStr}`;
+    titleEl.textContent = t("everyday.preview-update", { file, section }) + countStr;
     titleEl.className = "preview-title preview-title-update";
   }
 
@@ -5132,7 +5132,7 @@ function showPreview(proposal) {
     const first = previewContent.querySelector("textarea");
     if (first) first.focus();
   } else if (proposal.action === "addPhoto") {
-    titleEl.textContent = `ADD PHOTO → ${proposal.sectionName || proposal.personName || ""}${countStr}`;
+    titleEl.textContent = t("everyday.preview-photo", { name: proposal.sectionName || proposal.personName || "" }) + countStr;
     titleEl.className = "preview-title preview-title-new";
     if (proposal._imageData) {
       const img = document.createElement("img");
@@ -5142,7 +5142,7 @@ function showPreview(proposal) {
     } else {
       const note = document.createElement("p");
       note.style.cssText = "color:var(--text-dim); text-align:center; padding:16px;";
-      note.textContent = "Photo preview not available.";
+      note.textContent = t("everyday.preview-photo-unavailable");
       previewContent.appendChild(note);
     }
   }
@@ -5320,7 +5320,7 @@ previewConfirm.addEventListener("click", async () => {
         } else {
           const confirmEl = appendMessage("system", t("chat.photo-added", { name: targetSection }) + " ");
           const confirmLink = document.createElement("a");
-          confirmLink.textContent = "View record →";
+          confirmLink.textContent = t("everyday.view-record");
           confirmLink.href = "#";
           confirmLink.style.cssText = "color:var(--accent);text-decoration:underline;cursor:pointer;";
           confirmLink.addEventListener("click", async e => {
@@ -5328,8 +5328,8 @@ previewConfirm.addEventListener("click", async () => {
             try {
               const r = await api(`/getMemoryFile?filename=${encodeURIComponent(targetFile)}&section=${encodeURIComponent(targetSection)}`, "GET");
               if (r.ok) showEditModal(targetSection, targetFile, await r.text());
-              else showToast("Could not open record.");
-            } catch { showToast("Could not open record."); }
+              else showToast(t("everyday.open-record-failed"));
+            } catch { showToast(t("everyday.open-record-failed")); }
           });
           confirmEl.appendChild(confirmLink);
           addRecordPhoto(targetFile, targetSection, confirmedFilename);
@@ -5357,7 +5357,7 @@ previewConfirm.addEventListener("click", async () => {
       return;
     }
     if (pendingWrite.action !== "insertSection" && pendingWrite.action !== "patchMemoryFile") {
-      appendMessage("system", `⚠ Unrecognized write action "${pendingWrite.action || "(none)"}" — nothing was saved. Ask again.`);
+      appendMessage("system", t("everyday.unknown-write-action", { action: pendingWrite.action || "(none)" }));
       pendingWrite = null;
       return;
     }
@@ -5427,7 +5427,7 @@ previewConfirm.addEventListener("click", async () => {
       const btn = document.createElement("button");
       btn.className = "source-btn";
       btn.style.marginTop = "8px";
-      btn.textContent = "Open existing loop →";
+      btn.textContent = t("everyday.open-loop");
       btn.addEventListener("click", async () => {
         try {
           const r = await api(`/getMemoryFile?filename=${encodeURIComponent(file)}&section=${encodeURIComponent(sectionTitle)}`, "GET");
@@ -5909,12 +5909,12 @@ function _renderAuditCard(f) {
         } else {
           delBtn.textContent = "Delete from R2";
           delBtn.disabled = false;
-          showToast("Delete failed: " + (d.error || "unknown"));
+          showToast(t("everyday.delete-failed", { error: d.error || "unknown" }));
         }
       } catch (err) {
         delBtn.textContent = "Delete from R2";
         delBtn.disabled = false;
-        showToast("Delete failed: " + err.message);
+        showToast(t("everyday.delete-failed", { error: errorText(err) }));
       }
     });
     row.appendChild(delBtn);
@@ -6604,15 +6604,18 @@ async function showDeleteModal(filename, section, sourceBtn = null, requireTitle
   // resolves. Identity comparison avoids cross-contamination of openHash.
   const myPending = deleteModalPending;
   deleteModalTarget.textContent = `${filename} › ${section}`;
-  deleteModalContent.textContent = "Loading...";
+  deleteModalContent.textContent = t("everyday.loading");
   deleteModalInput.value = "";
-  deleteModalInput.placeholder = requireTitle ? `Type "${section}" to confirm` : 'Type "delete" to confirm';
+  deleteModalInput.placeholder = requireTitle ? t("everyday.delete-title-ph", { section }) : t("modal.delete-ph");
+  // Say which word to type: the record's name when that is what's checked.
+  const typeHint = deleteModal.querySelector('[data-i18n-html="everyday.delete-type-html"]');
+  if (typeHint) typeHint.innerHTML = requireTitle ? t("everyday.delete-type-title-html", { section: escapeHtml(section) }) : t("everyday.delete-type-html");
   deleteModalConfirm.disabled = true;
   // Show archive warning when deleting from an archive file
   const archiveWarning = deleteModal.querySelector(".delete-archive-warning");
   if (filename.startsWith("archive_") || filename.startsWith("deeparchive_")) {
     const isDeep = filename.startsWith("deeparchive_");
-    const warnText = isDeep ? "⚠ Cold storage record — no restore path if deleted" : "⚠ Archived record — no restore path if deleted";
+    const warnText = t(isDeep ? "everyday.delete-warn-cold" : "everyday.delete-warn-archive");
     if (!archiveWarning) {
       const warn = document.createElement("div");
       warn.className = "delete-modal-warning delete-archive-warning";
@@ -6639,10 +6642,10 @@ async function showDeleteModal(filename, section, sourceBtn = null, requireTitle
       // second delete modal before our async fetch resolves.
       if (deleteModalPending === myPending) deleteModalPending.openHash = hash;
     } else {
-      deleteModalContent.textContent = "Could not load content.";
+      deleteModalContent.textContent = t("everyday.load-failed");
     }
   } catch {
-    deleteModalContent.textContent = "Could not load content.";
+    deleteModalContent.textContent = t("everyday.load-failed");
   }
 }
 
@@ -6703,7 +6706,7 @@ deleteModalConfirm.addEventListener("click", async () => {
     deleteModalInput.value = "";
     deleteModalInput.disabled = false;
     if (data.ok) {
-      appendMessage("system", `Deleted: "${section}" from ${filename}.`);
+      appendMessage("system", t("everyday.deleted", { section, file: filename }));
       if (btn) {
         btn.classList.add("delete-result-done");
         btn.disabled = true;
@@ -6711,10 +6714,10 @@ deleteModalConfirm.addEventListener("click", async () => {
       // Cold storage delete shifts the deep-record count — refresh the 🔐 badge.
       if (filename.startsWith("deeparchive_")) refreshDeepBadge();
     } else {
-      appendMessage("system", `Delete failed: ${data.error}`);
+      appendMessage("system", t("everyday.delete-failed", { error: data.error }));
     }
   } catch (err) {
-    appendMessage("system", `Delete failed: ${errorText(err)}`);
+    appendMessage("system", t("everyday.delete-failed", { error: errorText(err) }));
     // Mirror the success-path cleanup so a thrown api error doesn't leave
     // the modal stuck visible with confirm + input frozen. Without this,
     // the user is locked into the modal with no way to retry except
@@ -7039,7 +7042,7 @@ function makePhotoThumb(filename, photoLine, file, section) {
       const dr = await api("/deletePhoto", "POST", { filename });
       const dd = await dr.json();
       if (!dd.ok && dd.error !== "not_found") {
-        showToast(`Photo reference removed but R2 delete failed (${dd.error}). Run /audit deep to clean up.`);
+        showToast(t("everyday.photo-r2-failed", { error: dd.error }));
       }
       // Remove the photo line from the textarea using the exact matched text (handles both – and -)
       const linePattern = photoLine.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -7146,18 +7149,18 @@ document.getElementById("edit-modal-photo-input").addEventListener("change", asy
 
   // Reject non-images (accept includes pdf/text to force the Camera action sheet on Android)
   if (!file.type.startsWith("image/")) {
-    showToast("Please select an image file.");
+    showToast(t("everyday.photo-not-image"));
     return;
   }
   // HEIC passes the image/ check but isn't a supported format
   if (file.type === "image/heic" || file.type === "image/heif") {
-    showToast("HEIC photos aren't supported — retake as JPEG or convert first.");
+    showToast(t("everyday.photo-heic"));
     return;
   }
 
   // Client-side size guard (worker caps at ~15 MB binary, catch it early)
   if (file.size > 10 * 1024 * 1024) {
-    showToast("Photo too large — maximum 10 MB.");
+    showToast(t("everyday.photo-too-large"));
     return;
   }
 
@@ -7225,7 +7228,7 @@ document.getElementById("edit-modal-photo-input").addEventListener("change", asy
     });
     const patchData = await patchRes.json();
     if (!patchData.ok) {
-      showToast("Could not save photo reference: " + (patchData.error || "unknown error"));
+      showToast(t("everyday.photo-ref-failed", { error: patchData.error || "unknown error" }));
       // R2 upload succeeded but KV write failed — remove the orphaned object
       await api("/deletePhoto", "POST", { filename: confirmedFilename }).catch(() => {});
       spinner.remove();
@@ -7255,7 +7258,7 @@ document.getElementById("edit-modal-photo-input").addEventListener("change", asy
     renderPhotoStrip(targetFile, newVal, targetSection);
 
   } catch (err) {
-    showToast("Photo attach failed: " + err.message);
+    showToast(t("everyday.photo-attach-failed", { error: errorText(err) }));
     spinner.remove();
   } finally {
     delete strip.dataset.photoStripBusy;
@@ -7346,7 +7349,7 @@ editModalSave.addEventListener("click", async () => {
     return;
   }
   editModalSave.disabled = true;
-  editModalSave.textContent = "Saving...";
+  editModalSave.textContent = t("everyday.saving");
   try {
     const sectionHash = editModalTa.dataset.openHash || "";
     const occIdx = currentEditTarget?.occurrenceIndex;
@@ -7360,7 +7363,7 @@ editModalSave.addEventListener("click", async () => {
       onReload: async () => {
         try {
           const r = await api(`/getMemoryFile?filename=${encodeURIComponent(filename)}&section=${encodeURIComponent(sectionTitle)}`, "GET");
-          if (!r.ok) { editModalError.textContent = "Reload failed."; editModalError.classList.add("visible"); return; }
+          if (!r.ok) { editModalError.textContent = t("everyday.reload-failed"); editModalError.classList.add("visible"); return; }
           const fresh = await r.text();
           editModalTa.value = fresh;
           editModalTa.dataset.originalContent = fresh;
@@ -7368,18 +7371,18 @@ editModalSave.addEventListener("click", async () => {
           editModalTa.classList.remove("compact-ta-error");
           editModalError.classList.remove("visible");
         } catch (e) {
-          editModalError.textContent = `Reload failed: ${errorText(e)}`;
+          editModalError.textContent = t("everyday.reload-failed-detail", { error: errorText(e) });
           editModalError.classList.add("visible");
         }
       },
     })) {
       editModalSave.disabled = false;
-      editModalSave.textContent = "Save";
+      editModalSave.textContent = t("modal.btn-edit-save");
       return;
     }
     if (data.ok) {
       closeEditModal();
-      appendMessage("system", `"${sectionTitle}" saved.`);
+      appendMessage("system", t("everyday.saved", { title: sectionTitle }));
     } else {
       editModalTa.classList.add("compact-ta-error");
       editModalError.textContent = data.error || "Save failed.";
@@ -7390,7 +7393,7 @@ editModalSave.addEventListener("click", async () => {
     editModalError.classList.add("visible");
   } finally {
     editModalSave.disabled = false;
-    editModalSave.textContent = "Save";
+    editModalSave.textContent = t("modal.btn-edit-save");
   }
 });
 
@@ -7433,7 +7436,7 @@ editModalCloseLoopBtn.addEventListener("click", async () => {
   const section = editModalTa.dataset.section || "";
   if (!file || !section) return;
   editModalCloseLoopBtn.disabled = true;
-  editModalCloseLoopBtn.textContent = "Closing…";
+  editModalCloseLoopBtn.textContent = t("everyday.closing");
   try {
     const today = new Date().toLocaleDateString("en-CA");
     const res = await api("/patchMemoryFile", "POST", {
@@ -7446,7 +7449,7 @@ editModalCloseLoopBtn.addEventListener("click", async () => {
     });
     const data = await res.json();
     if (!data.ok) throw new Error(data.error || "Close failed");
-    showToast("Loop closed ✓");
+    showToast(t("everyday.loop-closed"));
     editModalCloseLoopBtn.classList.add("hidden");
     // Refresh textarea + openHash + originalContent so subsequent Save/Archive don't 409
     const updated = await api(`/getMemoryFile?filename=${encodeURIComponent(file)}&section=${encodeURIComponent(section)}`, "GET");
@@ -7461,7 +7464,7 @@ editModalCloseLoopBtn.addEventListener("click", async () => {
     showToast(`Couldn't close: ${errorText(err)}`);
   } finally {
     editModalCloseLoopBtn.disabled = false;
-    editModalCloseLoopBtn.textContent = "✓ Close Loop";
+    editModalCloseLoopBtn.textContent = t("everyday.close-loop");
   }
 });
 
@@ -7470,7 +7473,7 @@ editModalReopenBtn.addEventListener("click", async () => {
   const section = editModalTa.dataset.section || "";
   if (!file || !section) return;
   editModalReopenBtn.disabled = true;
-  editModalReopenBtn.textContent = "Reopening…";
+  editModalReopenBtn.textContent = t("everyday.reopening");
   try {
     const res = await api("/patchMemoryFile", "POST", {
       filename: file,
@@ -7491,12 +7494,12 @@ editModalReopenBtn.addEventListener("click", async () => {
       buildChecklistPanel(updated, section, file);
       resetTierButtons();
     }
-    showToast("Loop reopened");
+    showToast(t("everyday.loop-reopened"));
   } catch (err) {
     showToast(`Couldn't reopen: ${errorText(err)}`);
   } finally {
     editModalReopenBtn.disabled = false;
-    editModalReopenBtn.textContent = "↩ Reopen";
+    editModalReopenBtn.textContent = t("everyday.reopen");
   }
 });
 
@@ -7542,7 +7545,7 @@ async function handleTierMove(targetTier) {
         onReload: async () => {
           try {
             const r = await api(`/getMemoryFile?filename=${encodeURIComponent(file)}&section=${encodeURIComponent(section)}`, "GET");
-            if (!r.ok) { editModalError.textContent = "Reload failed."; editModalError.classList.add("visible"); return; }
+            if (!r.ok) { editModalError.textContent = t("everyday.reload-failed"); editModalError.classList.add("visible"); return; }
             const fresh = await r.text();
             editModalTa.value = fresh;
             editModalTa.dataset.originalContent = fresh;
@@ -7550,7 +7553,7 @@ async function handleTierMove(targetTier) {
             editModalTa.classList.remove("compact-ta-error");
             editModalError.classList.remove("visible");
           } catch (e) {
-            editModalError.textContent = `Reload failed: ${errorText(e)}`;
+            editModalError.textContent = t("everyday.reload-failed-detail", { error: errorText(e) });
             editModalError.classList.add("visible");
           }
         },
@@ -7618,7 +7621,7 @@ async function handleTierMove(targetTier) {
       onReload: async () => {
         try {
           const r = await api(`/getMemoryFile?filename=${encodeURIComponent(file)}&section=${encodeURIComponent(section)}`, "GET");
-          if (!r.ok) { editModalError.textContent = "Reload failed."; editModalError.classList.add("visible"); return; }
+          if (!r.ok) { editModalError.textContent = t("everyday.reload-failed"); editModalError.classList.add("visible"); return; }
           const fresh = await r.text();
           editModalTa.value = fresh;
           editModalTa.dataset.originalContent = fresh;
@@ -7626,7 +7629,7 @@ async function handleTierMove(targetTier) {
           editModalTa.classList.remove("compact-ta-error");
           editModalError.classList.remove("visible");
         } catch (e) {
-          editModalError.textContent = `Reload failed: ${errorText(e)}`;
+          editModalError.textContent = t("everyday.reload-failed-detail", { error: errorText(e) });
           editModalError.classList.add("visible");
         }
       },
@@ -8337,7 +8340,7 @@ function updateJournalChunkCount() {
 }
 
 function fireStillThere() {
-  convLabel.textContent = "Still there? Checking in...";
+  convLabel.textContent = t("everyday.still-there");
   sendMessage("still there?", true);
 }
 
@@ -8674,7 +8677,7 @@ function convPttListen() {
   if (isRestart) {
     setPttText(pttHoldText ? pttPreview(pttHoldText) : "");
   } else {
-    convLabel.textContent = "Recording...";
+    convLabel.textContent = t("conv.label.recording");
   }
 
   // On mobile, discard finals arriving in the first 300ms of each session.
@@ -9096,7 +9099,7 @@ async function handleWhisperResult(blob) {
     // Whisper has a 1-3s /transcribe round-trip before we know what was heard.
     // Show a placeholder so the transcript area isn't a void during that gap;
     // the actual transcription replaces it the moment Whisper returns.
-    convTranscriptEl.textContent = "Transcribing…";
+    convTranscriptEl.textContent = t("everyday.transcribing");
   }
   try {
     const text = await transcribeAudio(blob);
@@ -9152,7 +9155,7 @@ function finishJournal() {
   stopConvRecognition();
   convPttStop();
   setConvState("thinking");
-  convLabel.textContent = "Saving journal...";
+  convLabel.textContent = t("everyday.saving-journal");
   convDiscardBtn.disabled = true;
   const chunkTexts = journalChunks.join("\n\n");
   clearJournalDraft();
@@ -9643,7 +9646,7 @@ exportModalConfirm.addEventListener("click", async () => {
   if (pw !== pw2)   { showExportError("Passwords don't match."); return; }
 
   exportModalConfirm.disabled = true;
-  exportModalConfirm.textContent = "Exporting…";
+  exportModalConfirm.textContent = t("everyday.exporting");
   try {
     const results = await Promise.all(BACKUP_FILES.map(async f => {
       const res     = await api(`/getMemoryFile?filename=${encodeURIComponent(f)}`, "GET");
@@ -9688,12 +9691,12 @@ exportModalConfirm.addEventListener("click", async () => {
     a.href = url; a.download = `memory-backup-${today}.whoszoo`; a.click();
     URL.revokeObjectURL(url);
     exportModal.classList.add("hidden");
-    appendMessage("system", `Backup exported: memory-backup-${today}.whoszoo\n⚠ Store your password safely — there is no recovery if you lose it.`);
+    appendMessage("system", t("everyday.export-done", { file: `memory-backup-${today}.whoszoo` }));
   } catch (err) {
     showExportError(`Export failed: ${errorText(err)}`);
   } finally {
     exportModalConfirm.disabled = false;
-    exportModalConfirm.textContent = "Export";
+    exportModalConfirm.textContent = t("modal.btn-export-confirm");
   }
 });
 
@@ -9775,7 +9778,7 @@ accessKeyGateConfirm.addEventListener("click", async () => {
   if (!key) return;
   accessKeyGateError.classList.add("hidden");
   accessKeyGateConfirm.disabled = true;
-  accessKeyGateConfirm.textContent = "Verifying…";
+  accessKeyGateConfirm.textContent = t("everyday.verifying");
   try {
     const res  = await api("/verifyPassphrase", "POST", { password: key, action: reauthAction });
     const data = await res.json().catch(() => ({}));
@@ -9788,11 +9791,11 @@ accessKeyGateConfirm.addEventListener("click", async () => {
     closeReauthGate();
     if (cb) cb();
   } catch (err) {
-    accessKeyGateError.textContent = `Verification failed: ${errorText(err)}`;
+    accessKeyGateError.textContent = t("everyday.verify-failed", { error: errorText(err) });
     accessKeyGateError.classList.remove("hidden");
   } finally {
     accessKeyGateConfirm.disabled = false;
-    accessKeyGateConfirm.textContent = "Continue";
+    accessKeyGateConfirm.textContent = t("modal.btn-access-confirm");
   }
 });
 
@@ -9861,7 +9864,7 @@ importModalDecrypt.addEventListener("click", async () => {
   if (!pw) { showImportError("Password is required."); return; }
 
   importModalDecrypt.disabled = true;
-  importModalDecrypt.textContent = "Decrypting…";
+  importModalDecrypt.textContent = t("everyday.decrypting");
   try {
     const file = importFileInput.files[0];
     const buf  = await file.arrayBuffer();
@@ -9894,7 +9897,7 @@ importModalDecrypt.addEventListener("click", async () => {
     showImportError(`Import failed: ${errorText(err)}`);
   } finally {
     importModalDecrypt.disabled = false;
-    importModalDecrypt.textContent = "Decrypt";
+    importModalDecrypt.textContent = t("modal.btn-import-decrypt");
   }
 });
 
@@ -9917,7 +9920,7 @@ exportZipCancel.addEventListener("click", () => {
 exportZipConfirm.addEventListener("click", async () => {
   exportZipError.classList.add("hidden");
   exportZipConfirm.disabled = true;
-  exportZipConfirm.textContent = "Building zip…";
+  exportZipConfirm.textContent = t("everyday.zip-building");
   try {
     const results = await Promise.all(BACKUP_FILES.map(async f => {
       const res     = await api(`/getMemoryFile?filename=${encodeURIComponent(f)}`, "GET");
@@ -9955,16 +9958,16 @@ exportZipConfirm.addEventListener("click", async () => {
     URL.revokeObjectURL(url);
     exportZipModal.classList.add("hidden");
     exportZipInput.value = "";
-    appendMessage("system", `Exported: memory-export-${today}.zip\nContains 8 plain-text .md files — keep this file in a secure location.`);
+    appendMessage("system", t("everyday.zip-done", { file: `memory-export-${today}.zip` }));
     if (zipPhotoTotal > 0) {
       appendMessage("system", t("chat.photo-zip-summary", { done: zipPhotoSuccess, total: zipPhotoTotal }));
     }
   } catch (err) {
-    exportZipError.textContent = `Export failed: ${errorText(err)}`;
+    exportZipError.textContent = t("everyday.zip-failed", { error: errorText(err) });
     exportZipError.classList.remove("hidden");
   } finally {
     exportZipConfirm.disabled = false;
-    exportZipConfirm.textContent = "Download Zip";
+    exportZipConfirm.textContent = t("modal.btn-export-zip-confirm");
   }
 });
 
@@ -9972,7 +9975,7 @@ importModalConfirmBtn.addEventListener("click", async () => {
   if (!importPendingPayload) return;
   importModalError2.classList.add("hidden");
   importModalConfirmBtn.disabled = true;
-  importModalConfirmBtn.textContent = "Importing…";
+  importModalConfirmBtn.textContent = t("everyday.importing");
   try {
     const entries = Object.entries(importPendingPayload.files).filter(([f]) => BACKUP_FILES.includes(f));
     for (const [filename, content] of entries) {
@@ -10010,12 +10013,12 @@ importModalConfirmBtn.addEventListener("click", async () => {
           ? ` · ${t("chat.photo-restore-none")}`
           : ` · ${t("chat.photo-restore-partial", { done: photosDone, total: photoEntries.length })}`
       : "";
-    appendMessage("system", `Import complete — ${entries.length} files restored${photoNote}.\nReloading your memories…`);
+    appendMessage("system", t("everyday.import-done", { n: entries.length, photos: photoNote }));
     setTimeout(() => startSession(true), 1500);
   } catch (err) {
     showImportError2(`Import failed: ${errorText(err)}`);
     importModalConfirmBtn.disabled = false;
-    importModalConfirmBtn.textContent = "Overwrite Memory";
+    importModalConfirmBtn.textContent = t("modal.btn-import-confirm");
   }
 });
 
@@ -10172,7 +10175,7 @@ function clearAttachment() {
   pendingAttachments = [];
   attachmentPreview.innerHTML = "";
   attachmentPreview.classList.add("hidden");
-  inputEl.placeholder = "Ask your memory...";
+  inputEl.placeholder = t("chat.input-placeholder");
   attachBtn.classList.remove("has-file");
   fileInput.value = "";
 }
@@ -10567,7 +10570,7 @@ resetConfirmBtn.addEventListener("click", async () => {
   const key = resetAccessKey.value.trim();
   const newName = resetNewName.value.trim();
   resetConfirmBtn.disabled = true;
-  resetConfirmBtn.textContent = "Resetting…";
+  resetConfirmBtn.textContent = t("everyday.resetting");
   resetError.classList.add("hidden");
   try {
     const res = await fetch(config.url + "/resetMemory", {
@@ -10584,13 +10587,13 @@ resetConfirmBtn.addEventListener("click", async () => {
     resetModal.classList.add("hidden");
     localStorage.removeItem("whoszoo_welcomed");
     localStorage.removeItem("whoszoo_intro_seen");
-    appendMessage("system", "Memory system reset. Reloading…");
+    appendMessage("system", t("everyday.reset-done"));
     setTimeout(() => location.reload(), 1500);
   } catch (err) {
     resetError.textContent = errorText(err);
     resetError.classList.remove("hidden");
     resetConfirmBtn.disabled = false;
-    resetConfirmBtn.textContent = "Reset Memory";
+    resetConfirmBtn.textContent = t("modal.btn-reset-confirm");
   }
 });
 
@@ -10608,14 +10611,14 @@ function attachPasswordEye(input) {
   btn.type = "button";
   btn.tabIndex = -1;
   btn.className = "password-eye";
-  btn.setAttribute("aria-label", "Show passphrase");
+  btn.setAttribute("aria-label", t("tooltip.show-passphrase"));
   btn.title = t("tooltip.show-passphrase");
   btn.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
   btn.addEventListener("click", () => {
     const showing = input.type === "text";
     input.type = showing ? "password" : "text";
     btn.classList.toggle("showing", !showing);
-    const label = showing ? "Show passphrase" : "Hide passphrase";
+    const label = t(showing ? "tooltip.show-passphrase" : "everyday.hide-passphrase");
     btn.title = label;
     btn.setAttribute("aria-label", label);
   });
