@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.15
-const APP_VERSION = "1.9.15";
+// WhosZoo — Frontend App v1.9.16
+const APP_VERSION = "1.9.16";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -514,6 +514,88 @@ function _repeatNudge(h) {
   return                       `🚨 Memory at ${stat}. Turning Archive ON will exceed Claude's context window — your message will fail. Run /deep-review now.`;
 }
 
+// ---- "Since last time" card (v1.9.16) ----
+// Everything worth knowing when the app opens (last login, an export since
+// then, open loops, a waiting transfer, memory filling up) goes into ONE card
+// at the top of the chat instead of a pile of separate messages. Each check
+// fills its own row when it answers; rows keep this order whichever answers
+// first. Not a .message, so /transfer never copies it to another device.
+const SINCE_ROW_ORDER = ["alert", "login", "loops", "transfer", "memory"];
+// True from startSession until the first thing the user sends or resets: a
+// transfer found then belongs in the card, one found later at the bottom.
+let _sinceStartup = false;
+
+function sinceCard(create = true) {
+  let card = document.getElementById("since-card");
+  if (card || !create) return card;
+  card = document.createElement("div");
+  card.id = "since-card";
+  card.className = "since-card";
+  const head = document.createElement("div");
+  head.className = "since-head";
+  const title = document.createElement("span");
+  title.className = "since-title";
+  title.textContent = t("since.title");
+  const close = document.createElement("button");
+  close.className = "since-dismiss";
+  close.textContent = "✕";
+  close.title = t("tooltip.dismiss");
+  close.setAttribute("aria-label", t("tooltip.dismiss"));
+  close.addEventListener("click", () => card.remove());
+  head.append(title, close);
+  card.appendChild(head);
+  messagesEl.insertBefore(card, messagesEl.firstChild);
+  return card;
+}
+
+function setSinceRow(key, row) {
+  const card = sinceCard();
+  row.classList.add("since-row");
+  row.dataset.row = key;
+  const old = card.querySelector(`.since-row[data-row="${key}"]`);
+  if (old && old !== row) old.remove();
+  const rank = SINCE_ROW_ORDER.indexOf(key);
+  const next = [...card.querySelectorAll(".since-row")].find(r => r !== row && SINCE_ROW_ORDER.indexOf(r.dataset.row) > rank);
+  card.insertBefore(row, next || null);
+}
+
+// A row is one line of text plus optional buttons on the right.
+function sinceRow(text, buttons = []) {
+  const row = document.createElement("div");
+  const line = document.createElement("div");
+  line.className = "since-line";
+  const textEl = document.createElement("span");
+  textEl.className = "since-text";
+  textEl.textContent = text;
+  line.append(textEl, ...buttons);
+  row.appendChild(line);
+  return row;
+}
+
+function sinceButton(label, cls, onClick) {
+  const b = document.createElement("button");
+  b.className = `since-btn ${cls}`;
+  b.textContent = label;
+  b.addEventListener("click", onClick);
+  return b;
+}
+
+// A View / Learn more toggle that unfolds `fold` under the row.
+function sinceFoldButton(label, cls, fold) {
+  const b = sinceButton(label, cls, () => {
+    const opening = fold.classList.contains("hidden");
+    fold.classList.toggle("hidden", !opening);
+    b.textContent = opening ? t("since.hide") : label;
+  });
+  return b;
+}
+
+// The card goes once its last row does (e.g. "Not now" on a transfer).
+function pruneSinceCard() {
+  const card = sinceCard(false);
+  if (card && !card.querySelector(".since-row")) card.remove();
+}
+
 async function checkDailyBrief() {
   try {
     const today = new Date().toLocaleDateString("en-CA");
@@ -584,20 +666,15 @@ async function checkDailyBrief() {
     const allEntries = [...overdue, ...dueToday, ...dueWeek, ...hasItems, ...recent];
     if (!allEntries.length) return;
 
-    // Build tappable brief element
-    const wrapper = document.createElement("div");
-    wrapper.className = "message system";
-
-    const header = document.createElement("div");
+    // One row in the Since last time card; View unfolds the tappable list.
     const parts = [];
     if (overdue.length)  parts.push(t("brief.part-overdue",    { n: overdue.length }));
     if (dueToday.length) parts.push(t("brief.part-due-today",  { n: dueToday.length }));
     if (dueWeek.length)  parts.push(t("brief.part-due-week",   { n: dueWeek.length }));
     if (hasItems.length) parts.push(t("brief.part-open-tasks", { n: hasItems.length }));
     if (recent.length)   parts.push(t("brief.part-new",        { n: recent.length }));
-    header.textContent = t("brief.header", { summary: parts.join(", ") });
-    header.style.cssText = "margin-bottom:8px;font-size:13px;";
-    wrapper.appendChild(header);
+    const fold = document.createElement("div");
+    fold.className = "since-fold since-loop-list hidden";
 
     const list = document.createElement("div");
     list.className = "delete-results-list";
@@ -635,15 +712,16 @@ async function checkDailyBrief() {
     hasItems.forEach(lp => addRow(lp, t("brief.badge-open-tasks")));
     recent.forEach(lp   => addRow(lp, t("brief.badge-new")));
 
-    wrapper.appendChild(list);
+    fold.appendChild(list);
 
     const hint = document.createElement("div");
-    hint.style.cssText = "font-size:12px;color:var(--text-dim);margin-top:6px;";
+    hint.className = "since-hint";
     hint.textContent = t("brief.hint");
-    wrapper.appendChild(hint);
+    fold.appendChild(hint);
 
-    messagesEl.appendChild(wrapper);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
+    const row = sinceRow(t("brief.header", { summary: parts.join(", ") }), [sinceFoldButton(t("since.view"), "since-view-btn", fold)]);
+    row.appendChild(fold);
+    setSinceRow("loops", row);
   } catch {}
 }
 
@@ -659,13 +737,28 @@ async function checkMemoryHealth() {
       if (h.combinedPct < 50) localStorage.removeItem("whoszoo_lifecycle_intro_seen");
       return;
     }
-    const seen = localStorage.getItem("whoszoo_lifecycle_intro_seen");
-    if (!seen) {
-      appendMessage("system", _firstTimeIntro(h));
+    // Tidy up runs the review the nudge recommends first (a deliberate tap on
+    // a ¢ Haiku command, same as typing it). One tap, one review: the button
+    // is disabled after it so an impatient second tap is not charged twice.
+    const cmd = h.track === "B" ? "/deep-review" : "/archive-review";
+    const tidy = sinceButton(t("since.tidy"), "since-tidy-btn", () => {
+      if (tidy.disabled) return;
+      tidy.disabled = true;
+      sendMessage(cmd);
+    });
+    const buttons = [tidy];
+    let more = null;
+    if (!localStorage.getItem("whoszoo_lifecycle_intro_seen")) {
+      // First time: the three-tier explanation is still offered, folded away.
+      more = document.createElement("div");
+      more.className = "since-fold since-more hidden";
+      more.textContent = _firstTimeIntro(h).replace(/\*\*/g, "");
+      buttons.unshift(sinceFoldButton(t("since.more"), "since-more-btn", more));
       localStorage.setItem("whoszoo_lifecycle_intro_seen", "1");
-    } else {
-      appendMessage("system", _repeatNudge(h));
     }
+    const row = sinceRow(_repeatNudge(h), buttons);
+    if (more) row.appendChild(more);
+    setSinceRow("memory", row);
   } catch { /* silent — background check */ }
 }
 
@@ -824,7 +917,7 @@ async function triggerBiometricUnlock(credId) {
     // so the user can tap it again. Hiding it strands the user on passphrase
     // entry even though they've already enrolled biometrics. Hans hit this on
     // mobile after the inactivity timeout fired.
-    showToast(err.message || "Biometric failed — try again or enter your passphrase.");
+    showToast(errorText(err) || "Biometric failed — try again or enter your passphrase.");
     setTimeout(() => loginPassphraseEl.focus(), 100);
   } finally {
     _loginInProgress = false;
@@ -862,9 +955,11 @@ function offerJournalDraftRestore() {
         no.addEventListener("click", () => { clearJournalDraft(); notice.remove(); });
         row.append(yes, no);
         notice.appendChild(row);
+        return true;
       }
     } catch { sessionStorage.removeItem(JOURNAL_DRAFT_KEY); }
   }
+  return false;
 }
 
 function lockApp() {
@@ -1322,7 +1417,7 @@ async function setupBiometric() {
     showToast(t("toast.fingerprint-enabled"));
     showSettingsPanel();
   } catch (err) {
-    if (err.name !== "NotAllowedError") showToast(err.message || "Setup failed.");
+    if (err.name !== "NotAllowedError") showToast(errorText(err) || "Setup failed.");
     showSettingsPanel();
   }
 }
@@ -1413,7 +1508,7 @@ async function doChangePassphrase() {
       ? "Passphrase updated. Fingerprint unlock was removed — re-enroll if you want it back."
       : "Passphrase updated.");
   } catch (err) {
-    showToast(err.message);
+    showToast(errorText(err));
   } finally {
     cpSave.disabled = false;
     cpSave.textContent = "Update passphrase";
@@ -1555,9 +1650,75 @@ async function scanRecordPhotos() {
 }
 
 let _sessionStarting = false;
+// Offer fingerprint unlock after a passphrase login (one of the start-up
+// offers — see startSession).
+function offerBiometric() {
+  const offerMsg = appendMessage("system", "Enable fingerprint unlock to sign in without typing your passphrase next time.");
+  const row = document.createElement("div");
+  row.style.cssText = "display:flex;gap:8px;margin-top:10px;";
+  // Match the journal-restore banner sizing: padding 12px 16px / font 15px
+  // brings both inline chat banners up to a ~44px tap target, consistent
+  // with every other primary/secondary button across the app. flex:1 +
+  // width:auto overrides .btn-primary/.btn-secondary's width:100% so they
+  // share the row proportionally instead of one stomping the other.
+  const enableBtn = document.createElement("button");
+  enableBtn.className = "btn-primary";
+  enableBtn.style.cssText = "flex:1;width:auto;padding:12px 16px;font-size:15px;";
+  enableBtn.textContent = "Enable fingerprint";
+  const skipBtn = document.createElement("button");
+  skipBtn.className = "btn-secondary";
+  skipBtn.style.cssText = "flex:1;width:auto;padding:12px 16px;font-size:15px;";
+  skipBtn.textContent = "Not now";
+  enableBtn.onclick = () => { offerMsg.remove(); setupBiometric(); };
+  skipBtn.onclick = () => { offerMsg.remove(); localStorage.setItem(WEBAUTHN_SKIP_KEY, "1"); };
+  row.append(enableBtn, skipBtn);
+  offerMsg.append(row);
+}
+
+// Previous login (and any export since) for passive security awareness:
+// rows in the Since last time card.
+async function showLastLogin() {
+  try {
+    const llRes = await api("/loginLog", "GET");
+    const llData = await llRes.json();
+    const all = llData.ok ? llData.logins : [];
+    // Only session-establishing methods count as "a login". An export or
+    // import happens inside a session that already exists, so showing one
+    // as your last login would hide the very event worth noticing.
+    const SESSION_METHODS = ["passphrase", "biometric", "setup", "recovery"];
+    const realLogins = all.filter(l => SESSION_METHODS.includes(l.method));
+    if (realLogins.length >= 2) {
+      const prev = realLogins[1];
+      const loc = [prev.city, prev.region, prev.country].filter(Boolean).join(", ");
+      const parts = [t("chat.last-login", { time: _relativeTimeFrom(new Date(prev.at).getTime()) })];
+      if (loc) parts.push(loc);
+      if (prev.ua) parts.push(prev.ua);
+      setSinceRow("login", sinceRow("🔐 " + parts.join(" · ")));
+    }
+    // Surface any bulk-copy action that happened since the previous login.
+    // This is the point of logging exports at all: an export run by someone
+    // else at an unattended desk occurs *during* your own session, so it
+    // would never show up as a login — you would only find it by going to
+    // look. Entries newer than your previous login are the suspicious ones.
+    if (realLogins.length >= 2) {
+      const sinceAt = new Date(realLogins[1].at).getTime();
+      const bulk = all.filter(l =>
+        ["export", "export-plain", "import"].includes(l.method) &&
+        new Date(l.at).getTime() > sinceAt);
+      if (bulk.length) {
+        const names = bulk.map(b => t(`security.method.${b.method}`)).join(", ");
+        const alert = sinceRow(t("chat.bulk-since-login", { count: bulk.length, actions: names }));
+        alert.classList.add("since-row-alert");
+        setSinceRow("alert", alert);
+      }
+    }
+  } catch {}
+}
+
 async function startSession(skipLoading = false) {
   if (_sessionStarting) return;
   _sessionStarting = true;
+  _installHeld = true;
   if (!hasSpeechRecognition() && !useWhisper()) {
     convBtn.style.opacity = "0.35";
     convBtn.style.cursor = "not-allowed";
@@ -1597,79 +1758,31 @@ async function startSession(skipLoading = false) {
   _historyTokens = 0;
     }
     document.getElementById("ready-badge").classList.add("hidden");
-    // Offer biometric setup after first passphrase login
-    if (sessionStorage.getItem("whoszoo_offer_biometric")) {
-      sessionStorage.removeItem("whoszoo_offer_biometric");
-      const offerMsg = appendMessage("system", "Enable fingerprint unlock to sign in without typing your passphrase next time.");
-      const row = document.createElement("div");
-      row.style.cssText = "display:flex;gap:8px;margin-top:10px;";
-      // Match the journal-restore banner sizing: padding 12px 16px / font 15px
-      // brings both inline chat banners up to a ~44px tap target, consistent
-      // with every other primary/secondary button across the app. flex:1 +
-      // width:auto overrides .btn-primary/.btn-secondary's width:100% so they
-      // share the row proportionally instead of one stomping the other.
-      const enableBtn = document.createElement("button");
-      enableBtn.className = "btn-primary";
-      enableBtn.style.cssText = "flex:1;width:auto;padding:12px 16px;font-size:15px;";
-      enableBtn.textContent = "Enable fingerprint";
-      const skipBtn = document.createElement("button");
-      skipBtn.className = "btn-secondary";
-      skipBtn.style.cssText = "flex:1;width:auto;padding:12px 16px;font-size:15px;";
-      skipBtn.textContent = "Not now";
-      enableBtn.onclick = () => { offerMsg.remove(); setupBiometric(); };
-      skipBtn.onclick = () => { offerMsg.remove(); localStorage.setItem(WEBAUTHN_SKIP_KEY, "1"); };
-      row.append(enableBtn, skipBtn);
-      offerMsg.append(row);
-    }
-
-    offerJournalDraftRestore();
-    shouldShowWelcomeCard().then(show => { if (show) showWelcomeCard(); });
-    // Only offered once the user is actually in — beforeinstallprompt often
-    // fires while the login screen is still up, and prompting someone who
-    // hasn't signed in yet is noise.
-    showInstallBanner();
+    // At most ONE offer per visit (v1.9.16), in this order: restore an
+    // interrupted journal > the new-user welcome card > fingerprint unlock >
+    // install. The others wait for a later visit.
+    _sinceStartup = true;
+    const journalOffered = offerJournalDraftRestore();
+    const wantBiometric = !!sessionStorage.getItem("whoszoo_offer_biometric");
+    sessionStorage.removeItem("whoszoo_offer_biometric");
+    shouldShowWelcomeCard().then(welcome => {
+      welcome = welcome && !journalOffered; // still there next visit
+      if (welcome) showWelcomeCard();
+      const offer = journalOffered ? "journal" : welcome ? "welcome" : wantBiometric ? "biometric" : "install";
+      if (offer === "biometric") offerBiometric();
+      // Install is only offered once the user is actually in —
+      // beforeinstallprompt often fires while the login screen is still up.
+      _installHeld = offer !== "install";
+      if (!_installHeld) showInstallBanner();
+    });
     inputEl.focus();
     checkMemoryHealth();
     checkDailyBrief();
     checkPendingTransfer();
     scanRecordPhotos(); // fire-and-forget; chips appear after photos load
-    // Show previous login for passive security awareness
-    (async () => {
-      try {
-        const llRes = await api("/loginLog", "GET");
-        const llData = await llRes.json();
-        const all = llData.ok ? llData.logins : [];
-        // Only session-establishing methods count as "a login". An export or
-        // import happens inside a session that already exists, so showing one
-        // as your last login would hide the very event worth noticing.
-        const SESSION_METHODS = ["passphrase", "biometric", "setup", "recovery"];
-        const realLogins = all.filter(l => SESSION_METHODS.includes(l.method));
-        if (realLogins.length >= 2) {
-          const prev = realLogins[1];
-          const loc = [prev.city, prev.region, prev.country].filter(Boolean).join(", ");
-          const parts = [t("chat.last-login", { time: _relativeTimeFrom(new Date(prev.at).getTime()) })];
-          if (loc) parts.push(loc);
-          if (prev.ua) parts.push(prev.ua);
-          appendMessage("system", parts.join(" · "));
-        }
-        // Surface any bulk-copy action that happened since the previous login.
-        // This is the point of logging exports at all: an export run by someone
-        // else at an unattended desk occurs *during* your own session, so it
-        // would never show up as a login — you would only find it by going to
-        // look. Entries newer than your previous login are the suspicious ones.
-        if (realLogins.length >= 2) {
-          const sinceAt = new Date(realLogins[1].at).getTime();
-          const bulk = all.filter(l =>
-            ["export", "export-plain", "import"].includes(l.method) &&
-            new Date(l.at).getTime() > sinceAt);
-          if (bulk.length) {
-            const names = bulk.map(b => t(`security.method.${b.method}`)).join(", ");
-            appendMessage("system", t("chat.bulk-since-login", { count: bulk.length, actions: names }));
-          }
-        }
-      } catch {}
-    })();
+    showLastLogin();
   } catch (err) {
+    _installHeld = false; // no offer was chosen; don't hold install for good
     if (err.message === "__auth__") {
       loadingText.textContent = "Session expired. Tap to sign in again.";
       loadingScreen.addEventListener("click", () => lockApp(), { once: true });
@@ -1893,6 +2006,7 @@ async function consumeChatStream(res, thinkingEl) {
 async function sendMessage(text, brief = false, silent = false) {
   let userText = typeof text === "string" ? text : inputEl.value.trim();
   if (!userText && !pendingAttachments.length) return;
+  _sinceStartup = false;
   if (userText && (cmdHistory.length === 0 || cmdHistory[0] !== userText)) cmdHistory.unshift(userText);
   if (cmdHistory.length > 50) cmdHistory.length = 50;
   cmdHistoryIdx = -1;
@@ -2060,7 +2174,7 @@ async function sendMessage(text, brief = false, silent = false) {
       lines.push("Stack: Cloudflare Workers · KV · Workers AI (voice) · Claude API · ElevenLabs (optional)");
       appendMessage("system", lines.join("\n"));
     } catch (err) {
-      appendMessage("system", `Diagnostics failed: ${err.message}`);
+      appendMessage("system", `Diagnostics failed: ${errorText(err)}`);
     }
     return;
   }
@@ -2116,7 +2230,7 @@ async function sendMessage(text, brief = false, silent = false) {
       }
       appendMessage("system", lines.join("\n"));
     } catch (err) {
-      appendMessage("system", `Could not load login history: ${err.message}`);
+      appendMessage("system", `Could not load login history: ${errorText(err)}`);
     }
     return;
   }
@@ -2280,7 +2394,7 @@ async function sendMessage(text, brief = false, silent = false) {
       lines.push("", "Claude API costs only. Voice runs on Cloudflare's free daily AI allowance; ElevenLabs voices, if used, are billed by ElevenLabs.");
       appendMessage("system", lines.join("\n"));
     } catch (err) {
-      appendMessage("system", `Could not load costs: ${err.message}`);
+      appendMessage("system", `Could not load costs: ${errorText(err)}`);
     }
     return;
   }
@@ -2435,7 +2549,7 @@ async function sendMessage(text, brief = false, silent = false) {
                 appendMessage("system", `Restore failed: ${d.error || "unknown error"}`);
               }
             } catch (err) {
-              appendMessage("system", `Restore failed: ${err.message}`);
+              appendMessage("system", `Restore failed: ${errorText(err)}`);
             }
           });
           expand.querySelector(".archive-no-btn").addEventListener("click", (e) => {
@@ -2448,7 +2562,7 @@ async function sendMessage(text, brief = false, silent = false) {
       });
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Search failed: ${err.message}`);
+      appendMessage("system", `Search failed: ${errorText(err)}`);
     }
     return;
   }
@@ -2510,7 +2624,7 @@ async function sendMessage(text, brief = false, silent = false) {
                 appendMessage("system", `Archive failed: ${result?.error || "unknown error"}`);
               }
             } catch (err) {
-              appendMessage("system", `Archive failed: ${err.message}`);
+              appendMessage("system", `Archive failed: ${errorText(err)}`);
             }
           });
           expand.querySelector(".archive-no-btn").addEventListener("click", (e) => {
@@ -2523,7 +2637,7 @@ async function sendMessage(text, brief = false, silent = false) {
       });
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Search failed: ${err.message}`);
+      appendMessage("system", `Search failed: ${errorText(err)}`);
     }
     return;
   }
@@ -2586,7 +2700,7 @@ async function sendMessage(text, brief = false, silent = false) {
                 appendMessage("system", `Move failed: ${result?.error || "unknown error"}`);
               }
             } catch (err) {
-              appendMessage("system", `Move failed: ${err.message}`);
+              appendMessage("system", `Move failed: ${errorText(err)}`);
             }
           });
           expand.querySelector(".archive-no-btn").addEventListener("click", (e) => {
@@ -2599,7 +2713,7 @@ async function sendMessage(text, brief = false, silent = false) {
       });
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Search failed: ${err.message}`);
+      appendMessage("system", `Search failed: ${errorText(err)}`);
     }
     return;
   }
@@ -2682,7 +2796,7 @@ async function sendMessage(text, brief = false, silent = false) {
               const content = await cr.text();
               showEditModal(sectionTitle, filename, content, null);
             } catch (err) {
-              appendMessage("system", `Load failed: ${err.message}`);
+              appendMessage("system", `Load failed: ${errorText(err)}`);
             }
           } else {
             // Cold storage — show restore buttons inline
@@ -2713,7 +2827,7 @@ async function sendMessage(text, brief = false, silent = false) {
                   } else {
                     appendMessage("system", `Restore failed: ${d.error}`);
                   }
-                } catch (err) { appendMessage("system", `Restore failed: ${err.message}`); }
+                } catch (err) { appendMessage("system", `Restore failed: ${errorText(err)}`); }
               });
             });
             expand.querySelector(".archive-no-btn").addEventListener("click", e => { e.stopPropagation(); expand.remove(); });
@@ -2766,7 +2880,7 @@ async function sendMessage(text, brief = false, silent = false) {
 
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Browse failed: ${err.message}`);
+      appendMessage("system", `Browse failed: ${errorText(err)}`);
     }
     return;
   }
@@ -2838,7 +2952,7 @@ async function sendMessage(text, brief = false, silent = false) {
       });
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Search failed: ${err.message}`);
+      appendMessage("system", `Search failed: ${errorText(err)}`);
     }
     return;
   }
@@ -2882,7 +2996,7 @@ async function sendMessage(text, brief = false, silent = false) {
       });
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Search failed: ${err.message}`);
+      appendMessage("system", `Search failed: ${errorText(err)}`);
     }
     return;
   }
@@ -2922,7 +3036,7 @@ async function sendMessage(text, brief = false, silent = false) {
       });
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Search failed: ${err.message}`);
+      appendMessage("system", `Search failed: ${errorText(err)}`);
     }
     return;
   }
@@ -2954,7 +3068,7 @@ async function sendMessage(text, brief = false, silent = false) {
       });
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Search failed: ${err.message}`);
+      appendMessage("system", `Search failed: ${errorText(err)}`);
     }
     return;
   }
@@ -3022,7 +3136,7 @@ async function sendMessage(text, brief = false, silent = false) {
           const destLabel = dest === "archive" ? "archive" : "active memory";
           appendMessage("system", `"${r.section}" restored to ${destLabel}.`);
           refreshDeepBadge();
-        } catch (err) { appendMessage("system", `Restore failed: ${err.message}`); }
+        } catch (err) { appendMessage("system", `Restore failed: ${errorText(err)}`); }
       });
       // Save edits back to the deep-archive file. Uses /replaceSection so
       // header changes are validated for collision (same path Edit Record uses).
@@ -3047,7 +3161,7 @@ async function sendMessage(text, brief = false, silent = false) {
                 ta.value = fresh;
                 ta.dataset.openHash = await _sha256Hex(fresh);
               } catch (e) {
-                appendMessage("system", `Reload failed: ${e.message}`);
+                appendMessage("system", `Reload failed: ${errorText(e)}`);
               }
             },
           })) {
@@ -3067,7 +3181,7 @@ async function sendMessage(text, brief = false, silent = false) {
           saveBtn.textContent = "Saved";
           setTimeout(() => { if (saveBtn.isConnected) saveBtn.textContent = prevLabel; }, 1200);
         } catch (err) {
-          appendMessage("system", `Save failed: ${err.message}`);
+          appendMessage("system", `Save failed: ${errorText(err)}`);
           saveBtn.disabled = false;
           saveBtn.textContent = prevLabel;
         }
@@ -3238,7 +3352,7 @@ async function sendMessage(text, brief = false, silent = false) {
         hint.textContent = "Tip: type /recall [name] to search cold storage by content";
         msgEl.appendChild(hint);
       } catch (err) {
-        appendMessage("system", `Cold storage browse failed: ${err.message}`);
+        appendMessage("system", `Cold storage browse failed: ${errorText(err)}`);
       }
       return;
     }
@@ -3258,7 +3372,7 @@ async function sendMessage(text, brief = false, silent = false) {
       data.results.forEach(r => buildRecallItem(r, listEl));
       msgEl.appendChild(listEl);
     } catch (err) {
-      appendMessage("system", `Cold storage search failed: ${err.message}`);
+      appendMessage("system", `Cold storage search failed: ${errorText(err)}`);
     }
     return;
   }
@@ -3346,7 +3460,7 @@ async function sendMessage(text, brief = false, silent = false) {
           if (failed.length) msg += `\n⚠ ${failed.length} failed: ${failed.map(f => f.sectionTitle).join(", ")}`;
           appendMessage("system", msg);
         } catch (err) {
-          appendMessage("system", `Flush failed: ${err.message}`);
+          appendMessage("system", `Flush failed: ${errorText(err)}`);
         }
       };
       // Build a readable label for each entry: timestamp + first non-metadata content line
@@ -3388,7 +3502,7 @@ async function sendMessage(text, brief = false, silent = false) {
       btnRow.appendChild(cancelBtn);
       msgEl.appendChild(btnRow);
     } catch (err) {
-      appendMessage("system", `Flush failed: ${err.message}`);
+      appendMessage("system", `Flush failed: ${errorText(err)}`);
     }
     return;
   }
@@ -3436,7 +3550,7 @@ async function sendMessage(text, brief = false, silent = false) {
       showPreview(proposal);
     } catch (err) {
       thinking.remove();
-      appendMessage("system", `Couldn't polish entry: ${err.message}`);
+      appendMessage("system", `Couldn't polish entry: ${errorText(err)}`);
     }
     return;
   }
@@ -3491,16 +3605,21 @@ async function sendMessage(text, brief = false, silent = false) {
     inputEl.style.height = "auto";
   }
 
+  let userBubble = null;
   if (!userText.trim().startsWith("/") || brief || silent) {
-    appendMessage("user", userText);
+    userBubble = appendMessage("user", userText);
   }
+  // Kept for Try again: a retry replaces this turn's bubbles and resends its files.
+  const sentAttachments = pendingAttachments.slice();
+  const historyAttachCount = attachmentsInHistory.length;
+  let thumbsBubble = null;
 
   // Build message content — plain string or multi-modal array
   let messageContent = userText;
   // _lastSentImage is NOT pre-cleared here. It's replaced below if a new image is in this turn,
   // or kept as-is if this is a disambiguation reply with no image. Cleared at line 3467 after use.
   if (pendingAttachments.length) {
-    appendAttachmentThumbs(pendingAttachments);
+    thumbsBubble = appendAttachmentThumbs(pendingAttachments);
     // If any attachment is non-text, build a blocks array
     const hasMedia = pendingAttachments.some(a => a.type !== "text");
     if (hasMedia) {
@@ -3555,6 +3674,8 @@ async function sendMessage(text, brief = false, silent = false) {
     let _streamedReplyEl = null;
     for (let attempt = 0; attempt < 3; attempt++) {
       const res = await api("/chat", "POST", { messages, brief, clientDate: new Date().toLocaleDateString("en-CA"), model: modelPref, archive: archiveMode >= 1 }, true, convChatAbort?.signal);
+      // The auth gate answers 401 in plain text, which res.json() can't parse.
+      if (res.status === 401) throw codedError("session_ended", "401 Unauthorized");
       if (res.headers.get("content-type")?.includes("text/event-stream")) {
         const sr = await consumeChatStream(res, thinking);
         if (sr.aborted) {
@@ -3585,11 +3706,8 @@ async function sendMessage(text, brief = false, silent = false) {
     convChatAbort = null;
     if (!_streamedReplyEl) thinking.remove();
     if (!data.ok) {
-      if (data.error === "rate_limit") throw new Error("Rate limit hit — wait a moment and try again.");
-      if (data.error === "memory_overflow") throw new Error(data.detail || "Combined memory exceeds Claude's context window — turn 📦 Archive OFF or run /deep-review to move older items to cold storage.");
-      if (data.error === "daily_cap_exceeded") throw new Error(data.detail || `Daily Claude spend reached your cap. Raise or disable the cap in Settings → Daily spend cap.`);
-      if (data.error === "cap_check_failed") throw new Error(data.detail || "Couldn't verify your daily spend cap. Retry — if this persists, check your worker logs.");
-      throw new Error(data.error || "Chat failed");
+      if (["rate_limit", "memory_overflow", "daily_cap_exceeded"].includes(data.error)) throw codedError(data.error, data.detail || data.error);
+      throw new Error(data.detail || data.error || "Chat failed");
     }
 
     // Update cache status badge and live context indicator
@@ -3763,22 +3881,24 @@ async function sendMessage(text, brief = false, silent = false) {
       messages.pop();
     }
     if (err.name === "AbortError") return; // user hard-stopped; state already set by hardStopConv/exitConvMode
-    if (!convMode) {
-      const errMsg = appendMessage("assistant", "Sorry, something went wrong.");
-      if (err.message) {
-        let displayErr = err.message;
-        try { const p = JSON.parse(err.message.replace(/^Claude API error:\s*/, "")); if (p?.error?.message) displayErr = p.error.message; } catch {}
-        appendMessage("system", `Error: ${displayErr}`);
-      }
-      const retryLink = document.createElement("a");
-      retryLink.href = "#";
-      retryLink.textContent = "Try again →";
-      retryLink.style.cssText = "display:block;margin-top:6px;color:#a78bfa;font-size:0.85em;";
-      retryLink.addEventListener("click", e => { e.preventDefault(); retryLink.closest(".message").remove(); sendMessage(userText, brief); });
-      errMsg.appendChild(retryLink);
+    // One plain message, kept in the chat in voice mode too so it's still
+    // there after leaving the voice screen.
+    showErrorMessage(err, () => {
+      // Resend this exact turn: its own bubbles go (sendMessage adds them
+      // again), its files come back, and its history entries aren't doubled.
+      if (userBubble) userBubble.remove();
+      if (thumbsBubble) thumbsBubble.remove();
+      attachmentsInHistory.length = Math.min(attachmentsInHistory.length, historyAttachCount);
+      if (sentAttachments.length) pendingAttachments = sentAttachments.slice();
+      sendMessage(userText, brief);
+    });
+    if (convMode) {
+      // The voice screen covers the chat: a tone and a toast say it out loud.
+      setConvState("idle");
+      playErrorTone();
+      showToast(t(classifyError(err)));
     }
-    if (convMode) setConvState("idle");
-    showToast(err.message);
+    if (err.code === "session_ended") lockApp();
   } finally {
     sendBtn.classList.remove("hidden");
     stopBtn.classList.add("hidden");
@@ -4166,8 +4286,12 @@ function showTransferCard(meta) {
     _transferDismissedAt = meta.sentAt;
     try { sessionStorage.setItem(TRANSFER_DISMISSED_KEY, String(meta.sentAt)); } catch {}
     card.remove();
+    pruneSinceCard();
   });
   card.append(line, open, later);
+  // At start-up, before any conversation, it is a row of the Since last time
+  // card; later in a conversation it goes at the bottom where it is seen.
+  if (_sinceStartup && messages.length === 0) { setSinceRow("transfer", card); return; }
   // Don't pull the chat down if Hans is reading further up.
   const atBottom = messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight < 80;
   messagesEl.appendChild(card);
@@ -4226,6 +4350,7 @@ function appendContextWarning() {
 }
 
 function resetContext(silent = false) {
+  _sinceStartup = false;
   messages = [];
   _contextTokens = 0;
   _historyTokens = 0;
@@ -4548,6 +4673,9 @@ function showWelcomeCard() {
 const INSTALL_DISMISSED_KEY = "whoszoo_install_dismissed";
 let _installPromptEvent = null;
 let _installBannerEl = null;
+// Held from the start of startSession until it decides which single offer
+// this visit gets.
+let _installHeld = false;
 
 function appIsInstalled() {
   // display-mode covers Chromium on desktop and Android; navigator.standalone
@@ -4565,7 +4693,7 @@ function dismissInstallBanner(remember) {
 }
 
 function showInstallBanner() {
-  if (_installBannerEl) return;
+  if (_installBannerEl || _installHeld) return;
   // No stashed event means Chromium either hasn't fired yet or considers the
   // app ineligible (or this isn't Chromium at all). Nothing to offer — except
   // on iOS, where the manual steps are the only way to install.
@@ -4778,6 +4906,99 @@ async function shouldShowWelcomeCard() {
 }
 
 // ---- Messages UI ----
+
+// ---- Plain-language errors (v1.9.16) ----
+// A failed request becomes ONE message in the user's language, with Try again.
+// The technical text stays one tap away behind Details, so a support
+// screenshot still shows what happened.
+function codedError(code, message, extra) {
+  const e = new Error(message || code);
+  e.code = code;
+  if (extra) Object.assign(e, extra);
+  return e;
+}
+
+// The browser's own words for "the request never reached the server":
+// Chrome, Firefox, Safari, React Native-style, and a broken /chat stream.
+const NETWORK_FAILURE = /Failed to fetch|NetworkError|network error|Load failed|Network request failed|Stream interrupted/i;
+
+function classifyError(err) {
+  const code = err && err.code;
+  const msg = String((err && err.message) || "");
+  if (code === "session_ended") return "error.session-ended";
+  if (code === "daily_cap_exceeded") return "error.cap";
+  if (code === "memory_overflow") return "error.memory-full";
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return "error.offline";
+  if (code === "rate_limit" || /overloaded|rate.?limit/i.test(msg)) return "error.busy";
+  if (NETWORK_FAILURE.test(msg)) return "error.network";
+  return "error.generic";
+}
+
+// The plain sentence alone, for places that already say what failed
+// ("Archive failed: …").
+function errorText(err) {
+  // Short forms: these follow "Archive failed:", so no "your message" wording.
+  // An unrecognised cause keeps its own text (often a useful server reason).
+  const key = classifyError(err);
+  if (key === "error.generic" || key === "error.memory-full") return String((err && err.message) || t("error.short.generic"));
+  return t(key.replace("error.", "error.short."));
+}
+
+function showErrorMessage(err, retry) {
+  const key = classifyError(err);
+  const el = appendMessage("system", t(key));
+  el.classList.add("message-error");
+  const row = document.createElement("div");
+  row.className = "error-actions";
+  const addBtn = (cls, label, onClick) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = `error-action-btn ${cls}`;
+    b.textContent = label;
+    b.addEventListener("click", onClick);
+    row.appendChild(b);
+    return b;
+  };
+  // No Try again where a retry is refused the same way: change something first.
+  const retryable = !["error.session-ended", "error.cap", "error.memory-full"].includes(key);
+  if (retry && retryable) addBtn("error-retry-btn", t("error.btn-retry"), () => { el.remove(); retry(); });
+  if (key === "error.cap") addBtn("error-settings-btn", t("error.btn-settings"), () => { if (session) showSettingsPanel(); });
+  const detail = String((err && err.message) || "").replace(/^Claude API error:\s*/, "");
+  let details = null;
+  if (detail && detail !== t(key)) {
+    details = document.createElement("div");
+    details.className = "error-details hidden";
+    details.textContent = detail;
+    addBtn("error-details-btn", t("error.btn-details"), () => details.classList.toggle("hidden"));
+  }
+  if (row.children.length) el.appendChild(row);
+  if (details) el.appendChild(details);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+  return el;
+}
+
+// Two falling notes on the session AudioContext (already unlocked by the tap
+// that started voice mode, so it plays on iOS too): "that didn't go through".
+function playErrorTone() {
+  try {
+    const ctx = thinkingAudioCtx;
+    if (!ctx || ctx.state !== "running") return;
+    const now = ctx.currentTime;
+    [[440, 0], [330, 0.18]].forEach(([freq, at]) => {
+      const osc = ctx.createOscillator();
+      const env = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + at);
+      env.gain.setValueAtTime(0, now + at);
+      env.gain.linearRampToValueAtTime(0.14, now + at + 0.03);
+      env.gain.exponentialRampToValueAtTime(0.001, now + at + 0.3);
+      osc.connect(env);
+      env.connect(ctx.destination);
+      osc.start(now + at);
+      osc.stop(now + at + 0.32);
+    });
+  } catch {}
+}
 
 function appendMessage(role, text) {
   const el = document.createElement("div");
@@ -5220,10 +5441,10 @@ previewConfirm.addEventListener("click", async () => {
       const isNotFound = err.message && err.message.toLowerCase().includes("section not found");
       const notFoundName = isNotFound ? err.message.replace(/section not found:?\s*/i, "").trim() : null;
       const msg = isNotFound
-        ? `Couldn't save: ${err.message}\n\nAsk me to create a new record for ${notFoundName || "this person"} first, then I can add to it.`
-        : `Couldn't save: ${err.message}`;
+        ? `Couldn't save: ${errorText(err)}\n\nAsk me to create a new record for ${notFoundName || "this person"} first, then I can add to it.`
+        : `Couldn't save: ${errorText(err)}`;
       appendMessage("assistant", msg);
-      showToast(err.message);
+      showToast(errorText(err));
     }
   }
   pendingWrite = null;
@@ -5327,7 +5548,7 @@ async function runAuditQuick(scope) {
     if (!data.ok) throw new Error(data.error || "Audit failed");
     renderAuditFindings(data, "quick");
   } catch (err) {
-    appendMessage("assistant", `Audit failed: ${err.message}`);
+    appendMessage("assistant", `Audit failed: ${errorText(err)}`);
   }
 }
 
@@ -5338,7 +5559,7 @@ async function runAuditDeepWithConfirmation(scope) {
     estimate = await res.json();
     if (!estimate.ok) throw new Error(estimate.error || "Cost estimate failed");
   } catch (err) {
-    appendMessage("assistant", `Could not estimate cost: ${err.message}`);
+    appendMessage("assistant", `Could not estimate cost: ${errorText(err)}`);
     return;
   }
 
@@ -5378,7 +5599,7 @@ async function runAuditDeepWithConfirmation(scope) {
       if (!data.ok) throw new Error(data.error || "Deep scan failed");
       renderAuditFindings(data, "deep");
     } catch (err) {
-      appendMessage("assistant", `Deep scan failed: ${err.message}`);
+      appendMessage("assistant", `Deep scan failed: ${errorText(err)}`);
     }
   });
   btnRow.appendChild(cancelBtn);
@@ -5393,7 +5614,7 @@ async function runAuditIgnored() {
     data = await res.json();
     if (!data.ok) throw new Error(data.error || "Could not load ignored list");
   } catch (err) {
-    appendMessage("assistant", `Failed to load ignored list: ${err.message}`);
+    appendMessage("assistant", `Failed to load ignored list: ${errorText(err)}`);
     return;
   }
   const total = data.ignored.length;
@@ -5437,7 +5658,7 @@ async function runAuditIgnored() {
           await api("/auditUnignore", "POST", { signature: entry.signature });
           row.classList.add("audit-ignored-removed");
           btn.disabled = true; btn.textContent = "Removed";
-        } catch (e) { appendMessage("assistant", `Could not un-ignore: ${e.message}`); }
+        } catch (e) { appendMessage("assistant", `Could not un-ignore: ${errorText(e)}`); }
       });
       row.appendChild(btn);
       container.appendChild(row);
@@ -5455,7 +5676,7 @@ async function runAuditIgnored() {
       const res = await api("/auditPrune", "POST", {});
       const d = await res.json();
       appendMessage("system", `Pruned ${d.pruned} ghost entries · ${d.kept} remaining.`);
-    } catch (e) { appendMessage("assistant", `Prune failed: ${e.message}`); }
+    } catch (e) { appendMessage("assistant", `Prune failed: ${errorText(e)}`); }
   });
   footer.appendChild(pruneBtn);
   container.appendChild(footer);
@@ -5484,7 +5705,7 @@ async function runReviewIgnoredList({ title, listEndpoint, undismissEndpoint, pr
     if (!data.ok) throw new Error(data.error || "Could not load ignored list");
     dismissed = data.dismissed || {};
   } catch (err) {
-    appendMessage("assistant", `Failed to load ${title.toLowerCase()}: ${err.message}`);
+    appendMessage("assistant", `Failed to load ${title.toLowerCase()}: ${errorText(err)}`);
     return;
   }
   const entries = Object.entries(dismissed).filter(([, v]) => Array.isArray(v) && v.length > 0);
@@ -5523,7 +5744,7 @@ async function runReviewIgnoredList({ title, listEndpoint, undismissEndpoint, pr
           await api(undismissEndpoint, "POST", { file, section });
           row.classList.add("audit-ignored-removed");
           btn.disabled = true; btn.textContent = "Removed";
-        } catch (e) { appendMessage("assistant", `Could not un-ignore: ${e.message}`); }
+        } catch (e) { appendMessage("assistant", `Could not un-ignore: ${errorText(e)}`); }
       });
       row.appendChild(btn);
       container.appendChild(row);
@@ -5541,7 +5762,7 @@ async function runReviewIgnoredList({ title, listEndpoint, undismissEndpoint, pr
       const res = await api(pruneEndpoint, "POST", {});
       const d = await res.json();
       appendMessage("system", `Pruned ${d.pruned || 0} ghost entries.`);
-    } catch (e) { appendMessage("assistant", `Prune failed: ${e.message}`); }
+    } catch (e) { appendMessage("assistant", `Prune failed: ${errorText(e)}`); }
   });
   footer.appendChild(pruneBtn);
   container.appendChild(footer);
@@ -5719,7 +5940,7 @@ function _renderAuditCard(f) {
       ignoreBtn.disabled = true;
       ignoreBtn.textContent = "Ignored";
     } catch (e) {
-      appendMessage("assistant", `Could not save ignore: ${e.message}`);
+      appendMessage("assistant", `Could not save ignore: ${errorText(e)}`);
     }
   });
   row.appendChild(ignoreBtn);
@@ -5767,7 +5988,7 @@ async function runArchiveReview(targetFile, deep = false, context = null) {
     }
     showArchiveModal(data.candidates);
   } catch (err) {
-    appendMessage("assistant", `Archive review failed: ${err.message}`);
+    appendMessage("assistant", `Archive review failed: ${errorText(err)}`);
   }
 }
 
@@ -5892,7 +6113,7 @@ archiveConfirm.addEventListener("click", async () => {
     if (failed.length) msg += `\n⚠ Failed: ${failed.join(", ")}`;
     appendMessage("system", msg);
   } catch (err) {
-    appendMessage("assistant", `Archive failed: ${err.message}`);
+    appendMessage("assistant", `Archive failed: ${errorText(err)}`);
   }
 });
 
@@ -5911,7 +6132,7 @@ async function runDeepReview(fileArg = null, context = null) {
     }
     showDeepModal(data.candidates);
   } catch (err) {
-    appendMessage("assistant", `Deep review failed: ${err.message}`);
+    appendMessage("assistant", `Deep review failed: ${errorText(err)}`);
   }
 }
 
@@ -6039,7 +6260,7 @@ deepConfirm.addEventListener("click", async () => {
     appendMessage("system", msg.trim());
     if (succeeded.length) refreshDeepBadge();
   } catch (err) {
-    appendMessage("assistant", `Deep archive move failed: ${err.message}`);
+    appendMessage("assistant", `Deep archive move failed: ${errorText(err)}`);
   }
 });
 
@@ -6080,7 +6301,7 @@ async function runCompactReview(targetFile) {
     }
     showCompactModal(data.candidates);
   } catch (err) {
-    appendMessage("assistant", `Compact review failed: ${err.message}`);
+    appendMessage("assistant", `Compact review failed: ${errorText(err)}`);
   }
 }
 
@@ -6268,7 +6489,7 @@ function showCompactModal(candidates) {
             beforePre.textContent += "\n\n(No compaction needed at this level)";
           }
         } catch (err) {
-          beforePre.textContent = `Error: ${err.message}`;
+          beforePre.textContent = `Error: ${errorText(err)}`;
           ta.value = "";
         }
         previewBtn.textContent = "▲ Collapse";
@@ -6364,7 +6585,7 @@ compactConfirm.addEventListener("click", async () => {
         failed.push(`${item.sectionTitle} (${data.error})`);
       }
     } catch (err) {
-      failed.push(`${item.sectionTitle} (${err.message})`);
+      failed.push(`${item.sectionTitle} (${errorText(err)})`);
     }
   }
 
@@ -6493,7 +6714,7 @@ deleteModalConfirm.addEventListener("click", async () => {
       appendMessage("system", `Delete failed: ${data.error}`);
     }
   } catch (err) {
-    appendMessage("system", `Delete failed: ${err.message}`);
+    appendMessage("system", `Delete failed: ${errorText(err)}`);
     // Mirror the success-path cleanup so a thrown api error doesn't leave
     // the modal stuck visible with confirm + input frozen. Without this,
     // the user is locked into the modal with no way to retry except
@@ -7147,7 +7368,7 @@ editModalSave.addEventListener("click", async () => {
           editModalTa.classList.remove("compact-ta-error");
           editModalError.classList.remove("visible");
         } catch (e) {
-          editModalError.textContent = `Reload failed: ${e.message}`;
+          editModalError.textContent = `Reload failed: ${errorText(e)}`;
           editModalError.classList.add("visible");
         }
       },
@@ -7165,7 +7386,7 @@ editModalSave.addEventListener("click", async () => {
       editModalError.classList.add("visible");
     }
   } catch (err) {
-    editModalError.textContent = err.message;
+    editModalError.textContent = errorText(err);
     editModalError.classList.add("visible");
   } finally {
     editModalSave.disabled = false;
@@ -7237,7 +7458,7 @@ editModalCloseLoopBtn.addEventListener("click", async () => {
       resetTierButtons();
     }
   } catch (err) {
-    showToast(`Couldn't close: ${err.message}`);
+    showToast(`Couldn't close: ${errorText(err)}`);
   } finally {
     editModalCloseLoopBtn.disabled = false;
     editModalCloseLoopBtn.textContent = "✓ Close Loop";
@@ -7272,7 +7493,7 @@ editModalReopenBtn.addEventListener("click", async () => {
     }
     showToast("Loop reopened");
   } catch (err) {
-    showToast(`Couldn't reopen: ${err.message}`);
+    showToast(`Couldn't reopen: ${errorText(err)}`);
   } finally {
     editModalReopenBtn.disabled = false;
     editModalReopenBtn.textContent = "↩ Reopen";
@@ -7329,7 +7550,7 @@ async function handleTierMove(targetTier) {
             editModalTa.classList.remove("compact-ta-error");
             editModalError.classList.remove("visible");
           } catch (e) {
-            editModalError.textContent = `Reload failed: ${e.message}`;
+            editModalError.textContent = `Reload failed: ${errorText(e)}`;
             editModalError.classList.add("visible");
           }
         },
@@ -7405,7 +7626,7 @@ async function handleTierMove(targetTier) {
           editModalTa.classList.remove("compact-ta-error");
           editModalError.classList.remove("visible");
         } catch (e) {
-          editModalError.textContent = `Reload failed: ${e.message}`;
+          editModalError.textContent = `Reload failed: ${errorText(e)}`;
           editModalError.classList.add("visible");
         }
       },
@@ -7417,7 +7638,7 @@ async function handleTierMove(targetTier) {
       editModalError.classList.add("visible");
     }
   } catch (err) {
-    editModalError.textContent = err.message || "Move failed.";
+    editModalError.textContent = errorText(err) || "Move failed.";
     editModalError.classList.add("visible");
   } finally {
     editModalSave.disabled = false;
@@ -9469,7 +9690,7 @@ exportModalConfirm.addEventListener("click", async () => {
     exportModal.classList.add("hidden");
     appendMessage("system", `Backup exported: memory-backup-${today}.whoszoo\n⚠ Store your password safely — there is no recovery if you lose it.`);
   } catch (err) {
-    showExportError(`Export failed: ${err.message}`);
+    showExportError(`Export failed: ${errorText(err)}`);
   } finally {
     exportModalConfirm.disabled = false;
     exportModalConfirm.textContent = "Export";
@@ -9567,7 +9788,7 @@ accessKeyGateConfirm.addEventListener("click", async () => {
     closeReauthGate();
     if (cb) cb();
   } catch (err) {
-    accessKeyGateError.textContent = `Verification failed: ${err.message}`;
+    accessKeyGateError.textContent = `Verification failed: ${errorText(err)}`;
     accessKeyGateError.classList.remove("hidden");
   } finally {
     accessKeyGateConfirm.disabled = false;
@@ -9622,7 +9843,7 @@ importFileInput.addEventListener("change", async () => {
       importPhase1.classList.remove("hidden");
       importPhase2.classList.add("hidden");
       importModal.classList.remove("hidden");
-      showImportError(`Could not read zip: ${err.message}`);
+      showImportError(`Could not read zip: ${errorText(err)}`);
     }
   } else {
     // Encrypted backup path — existing Phase 1 (password) flow
@@ -9670,7 +9891,7 @@ importModalDecrypt.addEventListener("click", async () => {
     setTimeout(() => importConfirmInput.focus(), 50);
     importPendingPayload = payload;
   } catch (err) {
-    showImportError(`Import failed: ${err.message}`);
+    showImportError(`Import failed: ${errorText(err)}`);
   } finally {
     importModalDecrypt.disabled = false;
     importModalDecrypt.textContent = "Decrypt";
@@ -9739,7 +9960,7 @@ exportZipConfirm.addEventListener("click", async () => {
       appendMessage("system", t("chat.photo-zip-summary", { done: zipPhotoSuccess, total: zipPhotoTotal }));
     }
   } catch (err) {
-    exportZipError.textContent = `Export failed: ${err.message}`;
+    exportZipError.textContent = `Export failed: ${errorText(err)}`;
     exportZipError.classList.remove("hidden");
   } finally {
     exportZipConfirm.disabled = false;
@@ -9792,7 +10013,7 @@ importModalConfirmBtn.addEventListener("click", async () => {
     appendMessage("system", `Import complete — ${entries.length} files restored${photoNote}.\nReloading your memories…`);
     setTimeout(() => startSession(true), 1500);
   } catch (err) {
-    showImportError2(`Import failed: ${err.message}`);
+    showImportError2(`Import failed: ${errorText(err)}`);
     importModalConfirmBtn.disabled = false;
     importModalConfirmBtn.textContent = "Overwrite Memory";
   }
@@ -9856,7 +10077,7 @@ async function handleFileInput(file) {
     rebuildAttachmentPreviews();
     inputEl.focus();
   } catch (err) {
-    showToast(err.message);
+    showToast(errorText(err));
   }
 }
 
@@ -9974,6 +10195,7 @@ function appendAttachmentThumbs(atts) {
   }
   messagesEl.appendChild(el);
   messagesEl.scrollTop = messagesEl.scrollHeight;
+  return el;
 }
 
 // ■ Stop button — aborts in-flight streaming response
@@ -10365,7 +10587,7 @@ resetConfirmBtn.addEventListener("click", async () => {
     appendMessage("system", "Memory system reset. Reloading…");
     setTimeout(() => location.reload(), 1500);
   } catch (err) {
-    resetError.textContent = err.message;
+    resetError.textContent = errorText(err);
     resetError.classList.remove("hidden");
     resetConfirmBtn.disabled = false;
     resetConfirmBtn.textContent = "Reset Memory";

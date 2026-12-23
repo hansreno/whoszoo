@@ -250,6 +250,22 @@ const LOCALES = {
     "toast.incorrect-passphrase":     "Incorrect passphrase.",
     "toast.connection-failed":        "Could not reach server — check your connection.",
     "toast.worker-fetch-failed":      "Could not reach worker — check the URL.",
+    "error.offline": "You're offline — your message wasn't sent.",
+    "error.network": "Couldn't reach your memory. Check your connection and try again.",
+    "error.busy": "Claude is busy right now. Try again in a moment.",
+    "error.cap": "You've reached today's spend limit. You can raise it in Settings.",
+    "error.memory-full": "Your memory is too big to send in one go. Turn 📦 Archive off, or move older records to cold storage with /deep-review.",
+    "error.session-ended": "Your session ended — unlock to continue.",
+    "error.generic": "Something went wrong — your message wasn't sent.",
+    "error.btn-retry": "Try again",
+    "error.btn-settings": "Open Settings",
+    "error.btn-details": "Details",
+    "error.short.offline": "you're offline",
+    "error.short.network": "couldn't reach your memory — check your connection",
+    "error.short.busy": "Claude is busy — try again in a moment",
+    "error.short.cap": "today's spend limit is reached (Settings → Daily spend cap)",
+    "error.short.session-ended": "your session ended — unlock and try again",
+    "error.short.generic": "something went wrong",
     "toast.worker-url-saved":         "Worker URL saved.",
     "toast.url-empty":                "URL cannot be empty.",
     "toast.url-unreachable":          "Can't reach that URL. Check the address and try again.",
@@ -437,6 +453,11 @@ const LOCALES = {
     "brief.toast-load-failed":   "Couldn't load loop",
     "brief.toast-open-failed":   "Couldn't open loop",
     "brief.hint":                "Tap to open · or say \"close my [loop name] loop\"",
+    "since.title":               "Since last time",
+    "since.view":                "View",
+    "since.hide":                "Hide",
+    "since.tidy":                "Tidy up",
+    "since.more":                "Learn more",
 
     // ---- Photo UI ----
     "photo.strip.label":         "Photos ({n})",
@@ -681,6 +702,22 @@ const LOCALES = {
     "toast.incorrect-passphrase":     "Frase de contraseña incorrecta.",
     "toast.connection-failed":        "No se pudo conectar al servidor — revisa tu conexión.",
     "toast.worker-fetch-failed":      "No se pudo alcanzar el worker — revisa la URL.",
+    "error.offline": "No tienes conexión — tu mensaje no se envió.", // needs-review
+    "error.network": "No se pudo conectar con tu memoria. Revisa tu conexión e inténtalo de nuevo.", // needs-review
+    "error.busy": "Claude está ocupado ahora mismo. Inténtalo de nuevo en un momento.", // needs-review
+    "error.cap": "Has alcanzado el límite de gasto de hoy. Puedes subirlo en Configuración.", // needs-review
+    "error.memory-full": "Tu memoria es demasiado grande para enviarla de una vez. Desactiva 📦 Archivo o mueve registros antiguos al almacenamiento en frío con /deep-review.", // needs-review
+    "error.session-ended": "Tu sesión terminó — desbloquea para continuar.", // needs-review
+    "error.generic": "Algo salió mal — tu mensaje no se envió.", // needs-review
+    "error.btn-retry": "Reintentar", // needs-review
+    "error.btn-settings": "Abrir Configuración", // needs-review
+    "error.btn-details": "Detalles", // needs-review
+    "error.short.offline": "no tienes conexión", // needs-review
+    "error.short.network": "no se pudo conectar con tu memoria — revisa tu conexión", // needs-review
+    "error.short.busy": "Claude está ocupado — inténtalo en un momento", // needs-review
+    "error.short.cap": "se alcanzó el límite de gasto de hoy (Configuración → Límite de gasto diario)", // needs-review
+    "error.short.session-ended": "tu sesión terminó — desbloquea e inténtalo de nuevo", // needs-review
+    "error.short.generic": "algo salió mal", // needs-review
     "toast.worker-url-saved":         "URL del Worker guardada.",
     "toast.url-empty":                "La URL no puede estar vacía.",
     "toast.url-unreachable":          "No se puede alcanzar esa URL. Revisa la dirección e intenta de nuevo.", // needs-review
@@ -868,6 +905,11 @@ const LOCALES = {
     "brief.toast-load-failed":   "No se pudo cargar la tarea", // needs-review
     "brief.toast-open-failed":   "No se pudo abrir la tarea", // needs-review
     "brief.hint":                "Toca para abrir · o di \"cierra mi tarea [nombre]\"", // needs-review
+    "since.title":               "Desde la última vez", // needs-review
+    "since.view":                "Ver", // needs-review
+    "since.hide":                "Ocultar", // needs-review
+    "since.tidy":                "Ordenar", // needs-review
+    "since.more":                "Más información", // needs-review
 
     // ---- Photo UI ----
     "photo.strip.label":         "Fotos ({n})", // needs-review
@@ -1112,6 +1154,22 @@ const LOCALES = {
     "toast.incorrect-passphrase":     "Phrase secrète incorrecte.",
     "toast.connection-failed":        "Impossible de joindre le serveur — vérifiez votre connexion.",
     "toast.worker-fetch-failed":      "Impossible de joindre le worker — vérifiez l'URL.",
+    "error.offline": "Vous êtes hors ligne — votre message n'a pas été envoyé.", // needs-review
+    "error.network": "Impossible de joindre votre mémoire. Vérifiez votre connexion et réessayez.", // needs-review
+    "error.busy": "Claude est occupé pour le moment. Réessayez dans un instant.", // needs-review
+    "error.cap": "Vous avez atteint la limite de dépenses du jour. Vous pouvez l'augmenter dans les Paramètres.", // needs-review
+    "error.memory-full": "Votre mémoire est trop volumineuse pour être envoyée d'un coup. Désactivez 📦 Archive ou déplacez les anciens enregistrements vers le stockage à froid avec /deep-review.", // needs-review
+    "error.session-ended": "Votre session a pris fin — déverrouillez pour continuer.", // needs-review
+    "error.generic": "Un problème est survenu — votre message n'a pas été envoyé.", // needs-review
+    "error.btn-retry": "Réessayer", // needs-review
+    "error.btn-settings": "Ouvrir les Paramètres", // needs-review
+    "error.btn-details": "Détails", // needs-review
+    "error.short.offline": "vous êtes hors ligne", // needs-review
+    "error.short.network": "impossible de joindre votre mémoire — vérifiez votre connexion", // needs-review
+    "error.short.busy": "Claude est occupé — réessayez dans un instant", // needs-review
+    "error.short.cap": "la limite de dépenses du jour est atteinte (Paramètres → Plafond de dépenses quotidien)", // needs-review
+    "error.short.session-ended": "votre session a pris fin — déverrouillez et réessayez", // needs-review
+    "error.short.generic": "un problème est survenu", // needs-review
     "toast.worker-url-saved":         "URL du Worker enregistrée.",
     "toast.url-empty":                "L'URL ne peut pas être vide.",
     "toast.url-unreachable":          "Impossible de joindre cette URL. Vérifiez l'adresse et réessayez.", // needs-review
@@ -1299,6 +1357,11 @@ const LOCALES = {
     "brief.toast-load-failed":   "Impossible de charger la boucle", // needs-review
     "brief.toast-open-failed":   "Impossible d'ouvrir la boucle", // needs-review
     "brief.hint":                "Appuyer pour ouvrir · ou dire \"ferme ma tâche [nom]\"", // needs-review
+    "since.title":               "Depuis la dernière fois", // needs-review
+    "since.view":                "Voir", // needs-review
+    "since.hide":                "Masquer", // needs-review
+    "since.tidy":                "Faire du tri", // needs-review
+    "since.more":                "En savoir plus", // needs-review
 
     // ---- Photo UI ----
     "photo.strip.label":         "Photos ({n})", // needs-review
@@ -1543,6 +1606,22 @@ const LOCALES = {
     "toast.incorrect-passphrase":     "गलत फ्रेज़।", // needs-review
     "toast.connection-failed":        "सर्वर से कनेक्ट नहीं हो पाया — अपना कनेक्शन जाँचें।", // needs-review
     "toast.worker-fetch-failed":      "Worker तक नहीं पहुँच पाया — URL जाँचें।", // needs-review
+    "error.offline": "आप ऑफ़लाइन हैं — आपका संदेश नहीं भेजा गया।", // needs-review
+    "error.network": "आपकी मेमोरी तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।", // needs-review
+    "error.busy": "Claude अभी व्यस्त है। थोड़ी देर में फिर से कोशिश करें।", // needs-review
+    "error.cap": "आज की खर्च सीमा पूरी हो गई है। आप इसे सेटिंग्स में बढ़ा सकते हैं।", // needs-review
+    "error.memory-full": "आपकी मेमोरी एक बार में भेजने के लिए बहुत बड़ी है। 📦 आर्काइव बंद करें, या /deep-review से पुराने रिकॉर्ड cold storage में भेजें।", // needs-review
+    "error.session-ended": "आपका सत्र समाप्त हो गया — जारी रखने के लिए अनलॉक करें।", // needs-review
+    "error.generic": "कुछ गलत हो गया — आपका संदेश नहीं भेजा गया।", // needs-review
+    "error.btn-retry": "फिर से कोशिश करें", // needs-review
+    "error.btn-settings": "सेटिंग्स खोलें", // needs-review
+    "error.btn-details": "विवरण", // needs-review
+    "error.short.offline": "आप ऑफ़लाइन हैं", // needs-review
+    "error.short.network": "आपकी मेमोरी तक नहीं पहुँच सके — अपना कनेक्शन जाँचें", // needs-review
+    "error.short.busy": "Claude व्यस्त है — थोड़ी देर में फिर से कोशिश करें", // needs-review
+    "error.short.cap": "आज की खर्च सीमा पूरी हो गई है (सेटिंग्स → दैनिक खर्च सीमा)", // needs-review
+    "error.short.session-ended": "आपका सत्र समाप्त हो गया — अनलॉक करके फिर से कोशिश करें", // needs-review
+    "error.short.generic": "कुछ गलत हो गया", // needs-review
     "toast.worker-url-saved":         "Worker URL सेव हो गया।", // needs-review
     "toast.url-empty":                "URL खाली नहीं हो सकता।", // needs-review
     "toast.url-unreachable":          "उस URL तक नहीं पहुँच पाया। पता जाँचें और फिर कोशिश करें।", // needs-review
@@ -1730,6 +1809,11 @@ const LOCALES = {
     "brief.toast-load-failed":   "काम लोड नहीं हो पाया", // needs-review
     "brief.toast-open-failed":   "काम नहीं खुल पाया", // needs-review
     "brief.hint":                "खोलने के लिए टैप करें · या कहें \"मेरी [नाम] टास्क बंद करो\"", // needs-review
+    "since.title":               "पिछली बार से", // needs-review
+    "since.view":                "देखें", // needs-review
+    "since.hide":                "छिपाएँ", // needs-review
+    "since.tidy":                "व्यवस्थित करें", // needs-review
+    "since.more":                "और जानें", // needs-review
 
     // ---- Photo UI ----
     "photo.strip.label":         "फ़ोटो ({n})", // needs-review

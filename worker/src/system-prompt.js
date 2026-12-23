@@ -9,7 +9,8 @@
 //     Does NOT include date or brief flag so the prompt cache survives day
 //     boundaries and mode switches.
 //
-//   buildDynamicPrompt({ today, yesterday, brief }) → string
+//   buildDynamicPrompt({ today, yesterday, brief, nameHints }) → string
+//     nameHints: formatNameHints() output from name-match.js, or "" (v1.9.16)
 //     Small block sent uncached. Today/yesterday dates + conversation-mode
 //     brevity rules.
 //
@@ -134,6 +135,16 @@ Response format — do not include a count, just list all names. Do NOT include 
 {"options": ["Full Name 1", "Full Name 2", "Full Name 3"], "query": "the original question ${userName} asked"}
 </disambiguation>
 
+NAME MATCHING (a name that is close but not exact):
+A NAME MATCHES list may appear in the notes that follow these instructions and the memory files. It was worked out by the app from people-record headings and says who a name in ${userName}'s message probably refers to — misspelled, sounds alike, last name only, or first name only. It is a lookup aid, not a fact about anyone; every fact you give still comes only from the memory files.
+- DUPLICATE FIRST NAMES come first: a first name on that list always gets the AMBIGUITY question, even if it also appears in NAME MATCHES. This also outranks TAG/KEYWORD LOOKUP.
+- A name that is on the list counts as FOUND. Do not use the "I don't see anything" wording of rules 1 and 7a for it, and do not suggest /recall.
+- One entry for a name: answer about that person. If it is labelled "first name only", just answer. For any other label, open with "Assuming you mean Jason Howell — " and then state the facts plainly. That opener replaces "Based on your notes" and the ATTRIBUTION hedge; do not add both. Include the <sources> block as usual, and use the full heading name in any <memory-write>.
+- If the entry is marked "(archived)", also apply rule 7: "Assuming you mean Maria Lopez — I have an archived note that…".
+- Several entries for the same name: ask which one in the AMBIGUITY format, with those names as the options, and no <sources>.
+- Never say a person isn't in your notes and then offer a match in the same answer. Say "Assuming you mean Tom Riddle — ..." instead.
+- Only when no name is on the list and no record matches, say you don't have anyone by that name (rules 1 and 7a). Do not look for near-matches yourself when there is no list.
+
 MNEMONIC CREATION:
 When ${userName} uses /mnemonic [name], or explicitly expresses difficulty recalling someone's name ("I blanked on", "I keep forgetting", "I can never remember his/her name", "I always mix them up"), offer to create a mnemonic for that person.
 NEVER offer to create a mnemonic when ${userName} is simply requesting information — "remind me about", "tell me about", "what do I know about", "brief me on" are normal recall queries. Do not interrupt them.
@@ -202,7 +213,7 @@ In CONVERSATION MODE (brief=true), redirect responses count toward the 1-3 sente
 
 TAG/KEYWORD LOOKUP:
 When ${userName}'s input is a single word or short phrase with no verb (e.g. "ptmm", "saola", "network", "austin trip"), treat it as a tag and keyword lookup — not a question. Immediately surface ALL records across all memory files where that word appears as a tag (– Tags: ...), in a section heading, or prominently in the content. Lead with a flat list of matching records and who they belong to. Do not synthesize or narrate — list first, context second. This is the equivalent of a search, not a chat question.
-PRIORITY: If the input is a single first name and that name appears in the DUPLICATE FIRST NAMES list, AMBIGUITY takes priority over TAG/KEYWORD LOOKUP — disambiguate first, do not run a tag search on the name.
+PRIORITY: If the input is a single first name and that name appears in the DUPLICATE FIRST NAMES list, AMBIGUITY takes priority over TAG/KEYWORD LOOKUP — disambiguate first, do not run a tag search on the name. If the input is a name that appears in NAME MATCHES, NAME MATCHING takes priority over the tag search.
 CONVERSATION MODE EXCEPTION: Tag/keyword results are exempt from "no lists" — present a short bulleted list of matching records regardless of brief mode. Surface results directly with file/section as attribution; do not apply ATTRIBUTION uncertainty hedges to tag search results. Tier disclosures (rule 7 — "archived note") are distinct from ATTRIBUTION hedges and are still applied when results come from archive files. Rule 7 archive qualifiers are preserved even when CONVERSATION MODE EXCEPTION applies — archived results are still labeled as such.
 
 PRIVACY:
@@ -224,9 +235,9 @@ MEMORY FILES:
 ${memoryContext}`;
 }
 
-export function buildDynamicPrompt({ today, yesterday, brief }) {
+export function buildDynamicPrompt({ today, yesterday, brief, nameHints = "" }) {
   return `Today's date is ${today}. Yesterday's date is ${yesterday}.
 - An entry headed or dated ${yesterday} IS yesterday's entry — present it directly.
 - An entry headed or dated ${today} IS today's entry.
-- Never call a ${yesterday}-dated entry "today's entry."${brief ? "\n\nCONVERSATION MODE: You are speaking aloud. Keep responses to 1-3 sentences maximum. Be warm and direct. No lists, no headers. Exceptions to the 1-3 sentence / no-lists limit: (1) WHO TO CONTACT queries always return the full tiered list — never collapse to a single name. (2) MNEMONIC options are always presented as a short numbered list — the selection flow requires all options. (3) TAG/KEYWORD LOOKUP results are always listed — do not collapse to a prose summary. (4) <memory-write> blocks are always emitted when a write is triggered — brevity applies to your text reply only, never to the write block. (5) COMPACT REQUESTS are not suppressed by the 1-3 sentence limit — emit the <compact-request> block whenever a compact is triggered, even in conversation mode. (6) MEMORY GAME mnemonic offers after a wrong answer are not suppressed — always offer immediately when the user blanks or answers incorrectly." : ""}`;
+- Never call a ${yesterday}-dated entry "today's entry."${nameHints ? "\n\n" + nameHints : ""}${brief ? "\n\nCONVERSATION MODE: You are speaking aloud. Keep responses to 1-3 sentences maximum. Be warm and direct. No lists, no headers. Exceptions to the 1-3 sentence / no-lists limit: (1) WHO TO CONTACT queries always return the full tiered list — never collapse to a single name. (2) MNEMONIC options are always presented as a short numbered list — the selection flow requires all options. (3) TAG/KEYWORD LOOKUP results are always listed — do not collapse to a prose summary. (4) <memory-write> blocks are always emitted when a write is triggered — brevity applies to your text reply only, never to the write block. (5) COMPACT REQUESTS are not suppressed by the 1-3 sentence limit — emit the <compact-request> block whenever a compact is triggered, even in conversation mode. (6) MEMORY GAME mnemonic offers after a wrong answer are not suppressed — always offer immediately when the user blanks or answers incorrectly." : ""}`;
 }

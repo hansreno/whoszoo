@@ -617,6 +617,101 @@ html, body {
   opacity: 0.7;
 }
 
+/* ---- Plain-language error (v1.9.16): one message, readable, with actions ---- */
+.message.system.message-error {
+  opacity: 1;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.08);
+}
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.error-action-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--surface2);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+.error-action-btn.error-retry-btn { background: var(--accent-dim); border-color: var(--accent); color: #fff; }
+.error-action-btn.error-details-btn { background: transparent; color: var(--text-dim); }
+.error-details {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---- "Since last time" card (v1.9.16): start-up notices in one place ---- */
+.since-card {
+  align-self: stretch;
+  border: 1px solid var(--surface2);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 8px 12px 10px;
+  font-size: 13px;
+  color: var(--text);
+}
+.since-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.since-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+.since-dismiss {
+  min-width: 40px;
+  min-height: 40px;
+  margin: -8px -10px -8px 0;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 14px;
+  cursor: pointer;
+}
+.since-row { padding: 6px 0; }
+.since-row + .since-row { border-top: 1px solid var(--surface2); }
+.since-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.since-text { flex: 1 1 12em; min-width: 0; word-break: break-word; }
+.since-row-alert .since-text { color: #f87171; font-weight: 600; }
+.since-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--surface2);
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.since-fold { margin-top: 8px; }
+.since-more { white-space: pre-line; color: var(--text-dim); }
+.since-hint { font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+/* The transfer card keeps its own look but loses its outer padding inside. */
+.since-card .archive-hint { padding: 6px 0; flex-wrap: wrap; align-items: center; }
+
 /* ---- Drop Overlay ---- */
 .drop-overlay {
   position: absolute;

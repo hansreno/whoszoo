@@ -6,12 +6,13 @@ import {
   detectPhotoIssues,
 } from "./audit-detectors.js";
 import { buildStaticPrompt, buildDynamicPrompt } from "./system-prompt.js";
+import { findNameCandidates, peopleHeadings, formatNameHints } from "./name-match.js";
 
 // WhosWhoZoo Worker
 // Reads/writes memory files from Cloudflare KV.
 // Calls Claude API server-side for chat.
 
-const WORKER_VERSION = "1.9.15";
+const WORKER_VERSION = "1.9.16";
 
 const MEMORY_FILES = ["people.md", "reflections.md", "fragments.md", "loops.md"];
 const ARCHIVE_FILES = ["archive_people.md", "archive_reflections.md", "archive_fragments.md", "archive_loops.md"];
@@ -2760,10 +2761,12 @@ Return a JSON array ordered by relevance (most directly used first), max 6 items
 
         // Optionally load archive files
         const includeArchive = body.archive === true;
+        let archivePeopleText = "";
         if (includeArchive) {
           const archiveFiles = await Promise.all(
             ARCHIVE_FILES.map(async f => ({ name: f, content: await env.MEMORY.get(f) }))
           );
+          archivePeopleText = (archiveFiles.find(f => f.name === "archive_people.md") || {}).content || "";
           const archiveContext = archiveFiles
             .filter(f => f.content && f.content.trim().length > 10)
             .map(f => `<memory_file name="${f.name}" tier="archive">\n${f.content}\n</memory_file>`)
@@ -2829,7 +2832,20 @@ Return a JSON array ordered by relevance (most directly used first), max 6 items
         const userName = (await env.MEMORY.get("config_user_name")) || env.USER_NAME || "User";
         const staticPrompt = buildStaticPrompt({ userName, ambiguousNames, memoryContext });
 
-        const dynamicPrompt = buildDynamicPrompt({ today, yesterday, brief });
+        // Name pre-flight (v1.9.16): people the latest message probably means
+        // when it doesn't name them exactly. Dynamic block only — a per-message
+        // value in the cached block would bust the cache every turn. Best-effort:
+        // a matcher failure must never fail the turn.
+        let nameHints = "";
+        try {
+          const lastUser = [...body.messages].reverse().find(m => m && m.role === "user");
+          const people = [
+            ...peopleHeadings(peopleFile ? peopleFile.content : "", "active"),
+            ...peopleHeadings(archivePeopleText, "archive"),
+          ];
+          nameHints = formatNameHints(findNameCandidates(lastUser ? lastUser.content : "", people));
+        } catch { nameHints = ""; }
+        const dynamicPrompt = buildDynamicPrompt({ today, yesterday, brief, nameHints });
 
         const MODEL_MAP = {
           haiku: "claude-haiku-4-5-20251001",

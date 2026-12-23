@@ -23,14 +23,30 @@
 // Use it to sanity-check the fixture set without spending money.
 
 import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
-import { buildStaticPrompt, buildDynamicPrompt } from "../../src/system-prompt.js";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { dirname, join, resolve } from "node:path";
+import * as currentPrompt from "../../src/system-prompt.js";
+import { findNameCandidates, peopleHeadings, formatNameHints } from "../../src/name-match.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const FIXTURES_PATH = join(__dirname, "fixtures.json");
 
 const DRY_RUN = process.argv.includes("--dry-run");
+// --only <text>      run only fixtures whose id contains <text>
+// --repeat <n>       run each selected fixture n times (to tell a flaky
+//                    answer from a real regression)
+// --prompt-file <p>  build the prompt from another system-prompt.js, e.g. an
+//                    older version saved with `git show <rev>:worker/src/system-prompt.js`
+function argValue(name) {
+  const i = process.argv.indexOf(name);
+  return i >= 0 ? process.argv[i + 1] : undefined;
+}
+const ONLY = argValue("--only");
+const REPEAT = Math.max(1, parseInt(argValue("--repeat") || "1", 10) || 1);
+const PROMPT_FILE = argValue("--prompt-file");
+const { buildStaticPrompt, buildDynamicPrompt } = PROMPT_FILE
+  ? await import(pathToFileURL(resolve(PROMPT_FILE)).href)
+  : currentPrompt;
 const API_KEY = process.env.ANTHROPIC_API_KEY;
 
 if (!DRY_RUN && !API_KEY) {
@@ -112,11 +128,20 @@ const EVAL_SYSTEM_PROMPT_STATIC = buildStaticPrompt({
   ambiguousNames: [],
   memoryContext: EVAL_MEMORY_CONTEXT,
 });
-const EVAL_SYSTEM_PROMPT_DYNAMIC = buildDynamicPrompt({
-  today: "2026-05-15",
-  yesterday: "2026-05-14",
-  brief: false,
-});
+// The dynamic block is built per fixture, exactly as /chat builds it: the same
+// name pre-flight runs on the question against the eval people headings.
+const EVAL_PEOPLE = peopleHeadings(
+  (EVAL_MEMORY_CONTEXT.match(/<memory_file name="people\.md">([\s\S]*?)<\/memory_file>/) || [])[1] || "",
+  "active",
+);
+function evalDynamicPrompt(userMessage) {
+  return buildDynamicPrompt({
+    today: "2026-05-15",
+    yesterday: "2026-05-14",
+    brief: false,
+    nameHints: formatNameHints(findNameCandidates(userMessage, EVAL_PEOPLE)),
+  });
+}
 
 async function callClaude(userMessage) {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
@@ -134,7 +159,7 @@ async function callClaude(userMessage) {
       // need cache_control since fixtures are one-shot.
       system: [
         { type: "text", text: EVAL_SYSTEM_PROMPT_STATIC },
-        { type: "text", text: EVAL_SYSTEM_PROMPT_DYNAMIC },
+        { type: "text", text: evalDynamicPrompt(userMessage) },
       ],
       messages: [{ role: "user", content: userMessage }],
     }),
@@ -151,7 +176,7 @@ async function callClaude(userMessage) {
   };
 }
 
-// Each fixture is { id, input, expect: { contains?, matches?, notContains?, hasMemoryWrite?, sourcesInclude?, sourcesExclude? } }
+// Each fixture is { id, input, expect: { contains?, matches?, notMatches?, notContains?, hasMemoryWrite?, sourcesInclude?, sourcesExclude? } }
 // hasMemoryWrite checks for the production <memory-write>...</memory-write>
 // block emitted by the real worker system prompt.
 // All assertions on a fixture must pass for the fixture to be marked OK.
@@ -166,6 +191,12 @@ function checkFixture(fixture, response) {
   if (exp.notContains) {
     for (const s of exp.notContains) {
       if (response.text.includes(s)) failures.push(`forbidden text present: "${s}"`);
+    }
+  }
+  if (exp.notMatches) {
+    for (const pattern of exp.notMatches) {
+      const re = new RegExp(pattern, "i");
+      if (re.test(response.text)) failures.push(`forbidden pattern matched: /${pattern}/i`);
     }
   }
   if (exp.matches) {
@@ -232,8 +263,16 @@ const HAIKU_INPUT_PER_MTOK = 1.0;
 const HAIKU_OUTPUT_PER_MTOK = 5.0;
 
 async function main() {
-  const fixtures = JSON.parse(await readFile(FIXTURES_PATH, "utf-8"));
-  console.log(`Loaded ${fixtures.length} fixture(s) from ${FIXTURES_PATH}`);
+  const allFixtures = JSON.parse(await readFile(FIXTURES_PATH, "utf-8"));
+  const selected = ONLY ? allFixtures.filter((f) => f.id.includes(ONLY)) : allFixtures;
+  if (selected.length === 0) {
+    console.error(`No fixture id contains "${ONLY}".`);
+    process.exit(1);
+  }
+  const fixtures = selected.flatMap((f) => Array.from({ length: REPEAT }, () => f));
+  console.log(`Loaded ${allFixtures.length} fixture(s) from ${FIXTURES_PATH}`);
+  if (ONLY || REPEAT > 1) console.log(`Running ${selected.length} fixture(s) x ${REPEAT}`);
+  if (PROMPT_FILE) console.log(`Prompt: ${PROMPT_FILE}`);
   console.log(`Model: ${MODEL}`);
   console.log(`Mode: ${DRY_RUN ? "DRY RUN (no API calls)" : "LIVE (will spend tokens)"}`);
   console.log("");

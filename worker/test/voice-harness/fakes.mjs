@@ -28,6 +28,7 @@ export function installFakes(window, opts) {
     transcript: "Remind me about Lily",
     reply: "Lily turns seven next Saturday.",
     routes: {},                  // path -> "ok" | "429" | "503" | "error" | "hang"
+    responses: {},               // path (or path + query) -> { status, body, type }: an exact server reply (overrides routes)
     ...(opts.fakes || {}),
   };
   const counts = {};
@@ -293,7 +294,8 @@ export function installFakes(window, opts) {
     return r;
   };
   window.fetch = (input, init = {}) => {
-    const path = new URL(typeof input === "string" ? input : input.url, "https://example.test").pathname;
+    const url = new URL(typeof input === "string" ? input : input.url, "https://example.test");
+    const path = url.pathname;
     counts[path] = (counts[path] || 0) + 1;
     const mode = cfg.routes[path] || "ok";
     rec("fetch", { path, mode });
@@ -307,6 +309,8 @@ export function installFakes(window, opts) {
         signal.addEventListener("abort", () => { rec("fetch.aborted", { path }); rej(abortErr()); });
       }
       const later = (fn) => clock.setTimeout(fn, cfg.latencyMs[path] ?? 200);
+      const custom = cfg.responses[path + url.search] || cfg.responses[path];
+      if (custom) return later(() => res(respond(custom.status, custom.body, custom.type)));
       if (mode === "hang") return;
       if (mode === "error") return later(() => rej(new TypeError("Failed to fetch")));
       if (mode === "429") return later(() => res(respond(429, { ok: false, error: "voice_allowance_exhausted" })));

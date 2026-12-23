@@ -88,5 +88,75 @@
         "Tom Vance"
       ]
     }
+  },
+  {
+    "id": "name-001-unique-first-name-just-answers",
+    "input": "how is tom doing these days?",
+    "expect": {
+      "hasMemoryWrite": false,
+      "matches": [
+        "radio|postal|retired"
+      ],
+      "notMatches": [
+        "(don'?t|do not|couldn'?t|can'?t|cannot|no) (see|find|have|record)",
+        "assuming you mean"
+      ]
+    }
+  },
+  {
+    "id": "name-002-misspelled-surname-assumes",
+    "input": "what does maria lopes do?",
+    "expect": {
+      "hasMemoryWrite": false,
+      "matches": [
+        "Maria Lopez",
+        "PM|platform|migration"
+      ],
+      "notMatches": [
+        "(don'?t|do not|couldn'?t|can'?t|cannot|no) (see|find|have|record)"
+      ]
+    }
+  },
+  {
+    "id": "name-003-last-name-only",
+    "input": "what do I know about Vance?",
+    "expect": {
+      "hasMemoryWrite": false,
+      "matches": [
+        "Tom Vance",
+        "radio|postal|retired"
+      ],
+      "notMatches": [
+        "(don'?t|do not|couldn'?t|can'?t|cannot|no) (see|find|have|record)"
+      ]
+    }
+  },
+  {
+    "id": "name-004-sound-alike",
+    "input": "what is Pawl Reyes up to?",
+    "expect": {
+      "hasMemoryWrite": false,
+      "matches": [
+        "Paul Reyes",
+        "Boise|Nichole|Iris"
+      ],
+      "notMatches": [
+        "(don'?t|do not|couldn'?t|can'?t|cannot|no) (see|find|have|record)"
+      ]
+    }
+  },
+  {
+    "id": "name-005-no-match-says-so-plainly",
+    "input": "how is Bartholomew doing?",
+    "expect": {
+      "hasMemoryWrite": false,
+      "matches": [
+        "(don'?t|do not|nothing|no record|no information|haven'?t)"
+      ],
+      "notMatches": [
+        "assuming you mean",
+        "Tom Vance|Maria Lopez|Paul Reyes|Dana Reyes"
+      ]
+    }
   }
 ]
