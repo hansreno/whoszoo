@@ -68,6 +68,20 @@ test("the last-login row names when, where and on what", async () => {
   } finally { app.close(); }
 });
 
+test("the last-login row's History button shows the full login history", async () => {
+  const app = await boot();
+  try {
+    const btn = rows(app).find((r) => r.dataset.row === "login").querySelector(".since-history-btn");
+    assert.equal(btn.textContent, app.w.eval('t("since.history")'));
+    btn.click();
+    await app.advance(500);
+    const msgs = startMessages(app).map((m) => m.textContent);
+    const log = msgs.find((m) => m.startsWith(app.w.eval('t("security.title")')));
+    assert.ok(log, `login history shown, got: ${msgs.join(" | ")}`);
+    assert.equal((log.match(/Austin, TX, US/g) || []).length, 2, "both logins listed");
+  } finally { app.close(); }
+});
+
 test("an export since the last login goes first, marked as a warning", async () => {
   const app = await boot({ logins: [login("passphrase", 0), login("export", 2), login("biometric", 20)] });
   try {

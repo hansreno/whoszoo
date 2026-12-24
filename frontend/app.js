@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.19
-const APP_VERSION = "1.9.19";
+// WhosZoo — Frontend App v1.9.20
+const APP_VERSION = "1.9.20";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -1643,7 +1643,9 @@ async function showLastLogin() {
       const parts = [t("chat.last-login", { time: _relativeTimeFrom(new Date(prev.at).getTime()) })];
       if (loc) parts.push(loc);
       if (prev.ua) parts.push(prev.ua);
-      setSinceRow("login", sinceRow("🔐 " + parts.join(" · ")));
+      // History runs /security, the same as typing it (free, no Claude call).
+      const history = sinceButton(t("since.history"), "since-history-btn", () => sendMessage("/security"));
+      setSinceRow("login", sinceRow("🔐 " + parts.join(" · "), [history]));
     }
     // Surface any bulk-copy action that happened since the previous login.
     // This is the point of logging exports at all: an export run by someone
@@ -2159,13 +2161,14 @@ async function sendMessage(text, brief = false, silent = false) {
       const res = await api("/loginLog", "GET");
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "failed");
-      const lines = ["Login history:"];
+      const lines = [t("security.title")];
       if (!data.logins.length) {
-        lines.push("  No login history recorded yet.");
+        lines.push("  " + t("security.none"));
       } else {
         for (const e of data.logins) {
           const dt = new Date(e.at);
-          const dateStr = dt.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+          const _lang = localStorage.getItem(LANG_KEY) || "en";
+          const dateStr = dt.toLocaleString(_lang === "en" ? "en-US" : _lang, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
           const loc = [e.city, e.region, e.country].filter(Boolean).join(", ");
           // t() falls back to the key itself when a key is missing, so compare
           // against the key to detect that and show the raw method instead of
@@ -2173,14 +2176,14 @@ async function sendMessage(text, brief = false, silent = false) {
           const _mKey = `security.method.${e.method}`;
           const _mLabel = t(_mKey);
           const methodLabel = _mLabel === _mKey ? e.method : _mLabel;
-          lines.push(`  ${dateStr}  ·  ${loc || "unknown location"}  ·  ${e.ua}  ·  ${methodLabel}`);
+          lines.push(`  ${dateStr}  ·  ${loc || t("security.unknown-location")}  ·  ${e.ua}  ·  ${methodLabel}`);
         }
         lines.push("");
-        lines.push(`${data.logins.length} session${data.logins.length !== 1 ? "s" : ""} (up to 20 stored). Location from Cloudflare geolocation.`);
+        lines.push(t(data.logins.length === 1 ? "security.count-one" : "security.count-many", { n: data.logins.length }));
       }
       appendMessage("system", lines.join("\n"));
     } catch (err) {
-      appendMessage("system", `Could not load login history: ${errorText(err)}`);
+      appendMessage("system", t("security.load-failed", { error: errorText(err) }));
     }
     return;
   }
@@ -2257,21 +2260,16 @@ async function sendMessage(text, brief = false, silent = false) {
     inputEl.value = "";
     inputEl.style.height = "auto";
     const helpMsg = appendMessage("system", [
-      "Type / to see all commands with descriptions.",
+      t("help.summary-intro"),
       "",
-      "Most useful:",
-      "  /edit [query]       — browse & edit records (free)",
-      "  /references [topic] — search across all memory",
-      "  /archive [query]    — move a record to the filing cabinet",
-      "  /recall [query]     — browse or search cold storage",
-      "  /costs              — see your API spend",
-      "  /cls                — clear chat",
+      t("help.most-useful"),
+      ...["edit", "references", "archive", "recall", "costs", "cls"].map(k => "  " + t(`help.line-${k}`)),
       "",
-      "Claude only answers from your memory files — no internet access.",
+      t("help.no-internet"),
     ].join("\n"));
     const helpLink = document.createElement("a");
     helpLink.href = helpUrl("app");
-    helpLink.textContent = "Full command reference & cost guide →";
+    helpLink.textContent = t("help.full-link");
     helpLink.style.cssText = "display:block;margin-top:8px;color:#a78bfa;font-size:0.85em;";
     helpMsg.appendChild(helpLink);
     return;

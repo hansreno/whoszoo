@@ -46,6 +46,9 @@ const NO_LONGER_HARDCODED = [
   "Memory update ready", "for verbosity...",
   "No contacts found in", "Estimated token addition", "Consider importing a smaller batch", "contact${",
   "Importing ${", "already existed (skipped)", "Import done —",
+  "Login history:", "No login history recorded yet.", "unknown location", "(up to 20 stored)",
+  "Could not load login history", "Type / to see all commands", "Most useful:", "browse & edit records (free)",
+  "no internet access", "Full command reference",
 ];
 
 test("tidying screens are no longer hard-coded English in app.js", () => {
@@ -55,7 +58,7 @@ test("tidying screens are no longer hard-coded English in app.js", () => {
 
 test("every tidying key is translated in es, fr and hi, with the same placeholders", () => {
   const L = loadLocales();
-  const keys = Object.keys(L.en).filter((k) => k.startsWith("tidy.") || k.startsWith("contacts."));
+  const keys = Object.keys(L.en).filter((k) => ["tidy.", "contacts.", "help.", "security."].some((p) => k.startsWith(p)));
   assert.ok(keys.length >= 200, `expected the tidying keys, found ${keys.length}`);
   for (const lang of ["es", "fr", "hi"]) {
     const missing = keys.filter((k) => !(k in L[lang]));
@@ -221,5 +224,51 @@ test("in Spanish, /import-contacts talks in Spanish from the count to the summar
     await app.advance(2000);
     const done = es["contacts.done"].replace("{parts}", es["contacts.added-many"].replace("{n}", "2"));
     assert.equal(last().textContent, done);
+  } finally { app.close(); }
+});
+
+test("in Spanish, /help's summary is in Spanish and keeps every command", async () => {
+  const app = await bootIn("es");
+  try {
+    const es = app.w.eval("LOCALES.es");
+    app.w.eval('inputEl.value = "/help"; sendMessage()');
+    await app.advance(500);
+    const msg = [...app.w.document.querySelectorAll("#messages .message.system")].pop();
+    const text = msg.textContent;
+    for (const k of ["help.summary-intro", "help.most-useful", "help.line-edit", "help.line-cls", "help.no-internet"]) {
+      assert.ok(text.includes(es[k]), `${k} in: ${text}`);
+    }
+    for (const cmd of ["/edit", "/references", "/archive", "/recall", "/costs", "/cls"]) assert.ok(text.includes(cmd), cmd);
+    assert.equal(msg.querySelector("a").textContent, es["help.full-link"]);
+  } finally { app.close(); }
+});
+
+test("in Hindi, /security shows the login history in Hindi", async () => {
+  const at = "2026-12-20T15:04:00Z";
+  const app = await bootIn("hi", {
+    "/loginLog": { status: 200, body: { ok: true, logins: [{ at, ua: "Desktop · Chrome", method: "passphrase" }] } },
+  });
+  try {
+    const hi = app.w.eval("LOCALES.hi");
+    app.w.eval('inputEl.value = "/security"; sendMessage()');
+    await app.advance(500);
+    const text = [...app.w.document.querySelectorAll("#messages .message.system")].pop().textContent;
+    assert.ok(text.startsWith(hi["security.title"]), text);
+    assert.ok(text.includes(hi["security.unknown-location"]), text);
+    assert.ok(text.includes(hi["security.method.passphrase"]), text);
+    assert.ok(text.includes(hi["security.count-one"].replace("{n}", "1")), text);
+    const when = new Date(at).toLocaleString("hi", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    assert.ok(text.includes(when), `date ${when} in: ${text}`);
+  } finally { app.close(); }
+});
+
+test("in French, a login history that fails to load says so in French", async () => {
+  const app = await bootIn("fr", { "/loginLog": { status: 500, body: { ok: false, error: "boom" } } });
+  try {
+    const fr = app.w.eval("LOCALES.fr");
+    app.w.eval('inputEl.value = "/security"; sendMessage()');
+    await app.advance(500);
+    const text = [...app.w.document.querySelectorAll("#messages .message.system")].pop().textContent;
+    assert.ok(text.startsWith(fr["security.load-failed"].replace("{error}", "")), text);
   } finally { app.close(); }
 });

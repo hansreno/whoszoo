@@ -455,6 +455,7 @@ const LOCALES = {
     "brief.hint":                "Tap to open · or say \"close my [loop name] loop\"",
     "since.title":               "Since last time",
     "since.view":                "View",
+    "since.history":             "History",
     "since.hide":                "Hide",
     "since.tidy":                "Tidy up",
     "since.more":                "Learn more",
@@ -812,6 +813,22 @@ const LOCALES = {
     "tidy.nudge-crit-a": "🚨 Memory at {stat}. About to hit Claude's context limit. Run /archive-review to move records to archive now.",
     "tidy.nudge-crit-ab": "🚨 Memory at {stat}. Turning Archive ON will exceed Claude's context window. Run /archive-review and /deep-review now.",
     "tidy.nudge-crit-b": "🚨 Memory at {stat}. Turning Archive ON will exceed Claude's context window — your message will fail. Run /deep-review now.",
+    "help.summary-intro": "Type / to see all commands with descriptions.",
+    "help.most-useful": "Most useful:",
+    "help.line-edit": "/edit [query]       — browse & edit records (free)",
+    "help.line-references": "/references [topic] — search across all memory",
+    "help.line-archive": "/archive [query]    — move a record to the filing cabinet",
+    "help.line-recall": "/recall [query]     — browse or search cold storage",
+    "help.line-costs": "/costs              — see your API spend",
+    "help.line-cls": "/cls                — clear chat",
+    "help.no-internet": "Claude only answers from your memory files — no internet access.",
+    "help.full-link": "Full command reference & cost guide →",
+    "security.title": "Login history:",
+    "security.none": "No login history recorded yet.",
+    "security.unknown-location": "unknown location",
+    "security.count-one": "{n} session (up to 20 stored). Location from Cloudflare geolocation.",
+    "security.count-many": "{n} sessions (up to 20 stored). Location from Cloudflare geolocation.",
+    "security.load-failed": "Could not load login history: {error}",
     "contacts.none": "No contacts found in {file}. Make sure it's a vCard (.vcf) or CSV export from your contacts app.",
     "contacts.warn-tokens": "\nEstimated token addition: ~{n} tokens.",
     "contacts.warn-batch": " Consider importing a smaller batch if memory is near capacity.",
@@ -1315,6 +1332,7 @@ const LOCALES = {
     "brief.hint":                "Toca para abrir · o di \"cierra mi tarea [nombre]\"", // needs-review
     "since.title":               "Desde la última vez", // needs-review
     "since.view":                "Ver", // needs-review
+    "since.history":             "Historial", // needs-review
     "since.hide":                "Ocultar", // needs-review
     "since.tidy":                "Ordenar", // needs-review
     "since.more":                "Más información", // needs-review
@@ -1672,6 +1690,22 @@ const LOCALES = {
     "tidy.nudge-crit-a": "🚨 Memoria al {stat}. A punto de llegar al límite de contexto de Claude. Ejecuta ya /archive-review para pasar registros al archivo.", // needs-review
     "tidy.nudge-crit-ab": "🚨 Memoria al {stat}. Si activas el Archivo, se superará la ventana de contexto de Claude. Ejecuta ya /archive-review y /deep-review.", // needs-review
     "tidy.nudge-crit-b": "🚨 Memoria al {stat}. Si activas el Archivo, se superará la ventana de contexto de Claude y tu mensaje fallará. Ejecuta ya /deep-review.", // needs-review
+    "help.summary-intro": "Escribe / para ver todos los comandos con su descripción.", // needs-review
+    "help.most-useful": "Los más útiles:", // needs-review
+    "help.line-edit": "/edit [búsqueda]    — ver y editar registros (gratis)", // needs-review
+    "help.line-references": "/references [tema]  — buscar en toda la memoria", // needs-review
+    "help.line-archive": "/archive [búsqueda] — mover un registro al archivador", // needs-review
+    "help.line-recall": "/recall [búsqueda]  — ver o buscar en el almacenamiento en frío", // needs-review
+    "help.line-costs": "/costs              — ver tu gasto en la API", // needs-review
+    "help.line-cls": "/cls                — borrar el chat", // needs-review
+    "help.no-internet": "Claude solo responde a partir de tus archivos de memoria; no tiene acceso a internet.", // needs-review
+    "help.full-link": "Referencia completa de comandos y guía de costos →", // needs-review
+    "security.title": "Historial de inicios de sesión:", // needs-review
+    "security.none": "Todavía no hay inicios de sesión registrados.", // needs-review
+    "security.unknown-location": "ubicación desconocida", // needs-review
+    "security.count-one": "{n} sesión (se guardan hasta 20). Ubicación según la geolocalización de Cloudflare.", // needs-review
+    "security.count-many": "{n} sesiones (se guardan hasta 20). Ubicación según la geolocalización de Cloudflare.", // needs-review
+    "security.load-failed": "No se pudo cargar el historial de inicios de sesión: {error}", // needs-review
     "contacts.none": "No se encontraron contactos en {file}. Asegúrate de que sea una exportación vCard (.vcf) o CSV de tu app de contactos.", // needs-review
     "contacts.warn-tokens": "\nTokens añadidos (estimación): ~{n}.", // needs-review
     "contacts.warn-batch": " Si la memoria está casi llena, plantéate importar un grupo más pequeño.", // needs-review
@@ -2175,6 +2209,7 @@ const LOCALES = {
     "brief.hint":                "Appuyer pour ouvrir · ou dire \"ferme ma tâche [nom]\"", // needs-review
     "since.title":               "Depuis la dernière fois", // needs-review
     "since.view":                "Voir", // needs-review
+    "since.history":             "Historique", // needs-review
     "since.hide":                "Masquer", // needs-review
     "since.tidy":                "Faire du tri", // needs-review
     "since.more":                "En savoir plus", // needs-review
@@ -2532,6 +2567,22 @@ const LOCALES = {
     "tidy.nudge-crit-a": "🚨 Mémoire à {stat}. Presque à la limite de contexte de Claude. Lancez /archive-review maintenant pour archiver des enregistrements.", // needs-review
     "tidy.nudge-crit-ab": "🚨 Mémoire à {stat}. Activer l'Archive dépassera la fenêtre de contexte de Claude. Lancez /archive-review et /deep-review maintenant.", // needs-review
     "tidy.nudge-crit-b": "🚨 Mémoire à {stat}. Activer l'Archive dépassera la fenêtre de contexte de Claude — votre message échouera. Lancez /deep-review maintenant.", // needs-review
+    "help.summary-intro": "Tapez / pour voir toutes les commandes avec leur description.", // needs-review
+    "help.most-useful": "Les plus utiles :", // needs-review
+    "help.line-edit": "/edit [recherche]   — parcourir et modifier les enregistrements (gratuit)", // needs-review
+    "help.line-references": "/references [sujet] — chercher dans toute la mémoire", // needs-review
+    "help.line-archive": "/archive [recherche] — ranger un enregistrement dans le classeur", // needs-review
+    "help.line-recall": "/recall [recherche] — parcourir ou chercher dans le stockage froid", // needs-review
+    "help.line-costs": "/costs              — voir vos dépenses d'API", // needs-review
+    "help.line-cls": "/cls                — effacer la conversation", // needs-review
+    "help.no-internet": "Claude répond uniquement à partir de vos fichiers de mémoire — sans accès à Internet.", // needs-review
+    "help.full-link": "Référence complète des commandes et guide des coûts →", // needs-review
+    "security.title": "Historique des connexions :", // needs-review
+    "security.none": "Aucune connexion enregistrée pour l'instant.", // needs-review
+    "security.unknown-location": "lieu inconnu", // needs-review
+    "security.count-one": "{n} session (jusqu'à 20 conservées). Lieu fourni par la géolocalisation de Cloudflare.", // needs-review
+    "security.count-many": "{n} sessions (jusqu'à 20 conservées). Lieu fourni par la géolocalisation de Cloudflare.", // needs-review
+    "security.load-failed": "Impossible de charger l'historique des connexions : {error}", // needs-review
     "contacts.none": "Aucun contact trouvé dans {file}. Vérifiez qu'il s'agit d'un export vCard (.vcf) ou CSV de votre application de contacts.", // needs-review
     "contacts.warn-tokens": "\nTokens ajoutés (estimation) : ~{n}.", // needs-review
     "contacts.warn-batch": " Si la mémoire est presque pleine, pensez à importer un lot plus petit.", // needs-review
@@ -3035,6 +3086,7 @@ const LOCALES = {
     "brief.hint":                "खोलने के लिए टैप करें · या कहें \"मेरी [नाम] टास्क बंद करो\"", // needs-review
     "since.title":               "पिछली बार से", // needs-review
     "since.view":                "देखें", // needs-review
+    "since.history":             "इतिहास", // needs-review
     "since.hide":                "छिपाएँ", // needs-review
     "since.tidy":                "व्यवस्थित करें", // needs-review
     "since.more":                "और जानें", // needs-review
@@ -3392,6 +3444,22 @@ const LOCALES = {
     "tidy.nudge-crit-a": "🚨 मेमोरी {stat} पर है। Claude की संदर्भ सीमा लगभग पूरी। रिकॉर्ड आर्काइव में भेजने के लिए अभी /archive-review चलाएँ।", // needs-review
     "tidy.nudge-crit-ab": "🚨 मेमोरी {stat} पर है। आर्काइव चालू करने पर Claude की संदर्भ सीमा पार हो जाएगी। अभी /archive-review और /deep-review चलाएँ।", // needs-review
     "tidy.nudge-crit-b": "🚨 मेमोरी {stat} पर है। आर्काइव चालू करने पर Claude की संदर्भ सीमा पार हो जाएगी — आपका संदेश नहीं जाएगा। अभी /deep-review चलाएँ।", // needs-review
+    "help.summary-intro": "सभी कमांड उनके विवरण के साथ देखने के लिए / लिखें।", // needs-review
+    "help.most-useful": "सबसे उपयोगी:", // needs-review
+    "help.line-edit": "/edit [खोज]          — रिकॉर्ड देखें और संपादित करें (मुफ़्त)", // needs-review
+    "help.line-references": "/references [विषय]  — पूरी मेमोरी में खोजें", // needs-review
+    "help.line-archive": "/archive [खोज]       — किसी रिकॉर्ड को फ़ाइलिंग कैबिनेट में भेजें", // needs-review
+    "help.line-recall": "/recall [खोज]        — cold storage देखें या उसमें खोजें", // needs-review
+    "help.line-costs": "/costs              — अपना API खर्च देखें", // needs-review
+    "help.line-cls": "/cls                — चैट साफ़ करें", // needs-review
+    "help.no-internet": "Claude सिर्फ़ आपकी मेमोरी फ़ाइलों से जवाब देता है — इंटरनेट तक पहुँच नहीं है।", // needs-review
+    "help.full-link": "पूरी कमांड सूची और लागत गाइड →", // needs-review
+    "security.title": "लॉगिन इतिहास:", // needs-review
+    "security.none": "अभी तक कोई लॉगिन दर्ज नहीं हुआ है।", // needs-review
+    "security.unknown-location": "अज्ञात स्थान", // needs-review
+    "security.count-one": "{n} सत्र (अधिकतम 20 सहेजे जाते हैं)। स्थान Cloudflare जियोलोकेशन के अनुसार है।", // needs-review
+    "security.count-many": "{n} सत्र (अधिकतम 20 सहेजे जाते हैं)। स्थान Cloudflare जियोलोकेशन के अनुसार है।", // needs-review
+    "security.load-failed": "लॉगिन इतिहास लोड नहीं हो सका: {error}", // needs-review
     "contacts.none": "{file} में कोई संपर्क नहीं मिला। पक्का करें कि यह आपके संपर्क ऐप से निकाली गई vCard (.vcf) या CSV फ़ाइल है।", // needs-review
     "contacts.warn-tokens": "\nअनुमानित नए टोकन: ~{n}।", // needs-review
     "contacts.warn-batch": " अगर मेमोरी लगभग भरी है, तो छोटे हिस्सों में इंपोर्ट करने पर विचार करें।", // needs-review
