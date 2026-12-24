@@ -44,6 +44,8 @@ const NO_LONGER_HARDCODED = [
   "Cancelled — nothing saved", "🔗 View sources", "Checking sources…", "No specific records were used",
   "Cited by the answer but not found", "Polishing entry...", "Unknown command:", "memory updates ready",
   "Memory update ready", "for verbosity...",
+  "No contacts found in", "Estimated token addition", "Consider importing a smaller batch", "contact${",
+  "Importing ${", "already existed (skipped)", "Import done —",
 ];
 
 test("tidying screens are no longer hard-coded English in app.js", () => {
@@ -53,7 +55,7 @@ test("tidying screens are no longer hard-coded English in app.js", () => {
 
 test("every tidying key is translated in es, fr and hi, with the same placeholders", () => {
   const L = loadLocales();
-  const keys = Object.keys(L.en).filter((k) => k.startsWith("tidy."));
+  const keys = Object.keys(L.en).filter((k) => k.startsWith("tidy.") || k.startsWith("contacts."));
   assert.ok(keys.length >= 200, `expected the tidying keys, found ${keys.length}`);
   for (const lang of ["es", "fr", "hi"]) {
     const missing = keys.filter((k) => !(k in L[lang]));
@@ -196,5 +198,28 @@ test("compact checks still work in Spanish", async () => {
     assert.equal(app.w.eval('validateCompactEdit("", "Ann")'), es["tidy.val-empty"]);
     assert.equal(app.w.eval('validateCompactEdit("hola", "Ann")'), es["tidy.val-first-line"].replace("{title}", "Ann"));
     assert.equal(app.w.eval(`validateCompactEdit("## Ann\\nx", "Ann", "## Ann\\n" + "y".repeat(500))`), es["tidy.val-too-short"]);
+  } finally { app.close(); }
+});
+
+test("in Spanish, /import-contacts talks in Spanish from the count to the summary", async () => {
+  const app = await bootIn("es", { "/insertSection": { status: 200, body: { ok: true } } });
+  try {
+    const es = app.w.eval("LOCALES.es");
+    const d = app.w.document;
+    const input = d.getElementById("import-contacts-input");
+    const vcf = "BEGIN:VCARD\nFN:Ann Lee\nEND:VCARD\nBEGIN:VCARD\nFN:Bo Chan\nEND:VCARD\n";
+    Object.defineProperty(input, "files", { configurable: true, value: [{ name: "contactos.vcf", text: async () => vcf }] });
+    input.dispatchEvent(new app.w.Event("change"));
+    await app.advance(500);
+    const last = () => [...d.querySelectorAll("#messages .message.system")].pop();
+    const found = es["contacts.found-many"].replace("{n}", "2").replace("{file}", "contactos.vcf").replace("{warn}", "");
+    assert.ok(last().textContent.startsWith(found), last().textContent);
+    const [importBtn, cancelBtn] = last().querySelectorAll("button");
+    assert.equal(importBtn.textContent, es["contacts.import-btn"].replace("{n}", "2"));
+    assert.equal(cancelBtn.textContent, es["modal.btn-cancel"]);
+    importBtn.click();
+    await app.advance(2000);
+    const done = es["contacts.done"].replace("{parts}", es["contacts.added-many"].replace("{n}", "2"));
+    assert.equal(last().textContent, done);
   } finally { app.close(); }
 });

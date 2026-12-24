@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.18
-const APP_VERSION = "1.9.18";
+// WhosZoo — Frontend App v1.9.19
+const APP_VERSION = "1.9.19";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -10259,7 +10259,7 @@ document.getElementById("import-contacts-input").addEventListener("change", asyn
   const isVcf = file.name.toLowerCase().endsWith(".vcf");
   const contacts = isVcf ? parseVcf(text) : parseCsv(text);
   if (!contacts.length) {
-    appendMessage("system", `No contacts found in ${file.name}. Make sure it's a vCard (.vcf) or CSV export from your contacts app.`);
+    appendMessage("system", t("contacts.none", { file: file.name }));
     return;
   }
 
@@ -10267,22 +10267,22 @@ document.getElementById("import-contacts-input").addEventListener("change", asyn
   const estTokens = Math.round(contacts.length * 40);
   let warningLine = "";
   if (contacts.length > 100) {
-    warningLine = `\nEstimated token addition: ~${estTokens.toLocaleString()} tokens.`;
-    if (contacts.length > 300) warningLine += " Consider importing a smaller batch if memory is near capacity.";
+    warningLine = t("contacts.warn-tokens", { n: estTokens.toLocaleString() });
+    if (contacts.length > 300) warningLine += t("contacts.warn-batch");
   }
 
   const confirmed = await new Promise(resolve => {
     const msgEl = appendMessage("system",
-      `Found ${contacts.length} contact${contacts.length !== 1 ? "s" : ""} in ${file.name}.${warningLine}`);
+      t(contacts.length === 1 ? "contacts.found-one" : "contacts.found-many", { n: contacts.length, file: file.name, warn: warningLine }));
     const btnRow = document.createElement("div");
     btnRow.style.cssText = "display:flex;gap:8px;margin-top:10px;";
     const importBtn = document.createElement("button");
     importBtn.className = "source-btn";
-    importBtn.textContent = `Import ${contacts.length}`;
+    importBtn.textContent = t("contacts.import-btn", { n: contacts.length });
     const cancelBtn = document.createElement("button");
     cancelBtn.className = "source-btn";
     cancelBtn.style.opacity = "0.6";
-    cancelBtn.textContent = "Cancel";
+    cancelBtn.textContent = t("modal.btn-cancel");
     btnRow.appendChild(importBtn);
     btnRow.appendChild(cancelBtn);
     msgEl.appendChild(btnRow);
@@ -10292,11 +10292,11 @@ document.getElementById("import-contacts-input").addEventListener("change", asyn
 
   if (!confirmed) return;
 
-  const progressMsg = appendMessage("system", `Importing 1 / ${contacts.length}…`);
+  const progressMsg = appendMessage("system", t("contacts.importing", { i: 1, n: contacts.length }));
   let added = 0, skipped = 0, failed = 0;
   for (let i = 0; i < contacts.length; i++) {
     const c = contacts[i];
-    progressMsg.textContent = `Importing ${i + 1} / ${contacts.length} — ${c.name}`;
+    progressMsg.textContent = t("contacts.importing-name", { i: i + 1, n: contacts.length, name: c.name });
     try {
       const res = await api("/insertSection", "POST", {
         filename: "people.md",
@@ -10311,10 +10311,10 @@ document.getElementById("import-contacts-input").addEventListener("change", asyn
   }
   progressMsg.remove();
   const parts = [];
-  if (added) parts.push(`${added} new record${added !== 1 ? "s" : ""} added`);
-  if (skipped) parts.push(`${skipped} already existed (skipped)`);
-  if (failed) parts.push(`${failed} failed`);
-  appendMessage("system", `✓ Import done — ${parts.join(", ")}. Type /edit to browse or update any record.`);
+  if (added) parts.push(t(added === 1 ? "contacts.added-one" : "contacts.added-many", { n: added }));
+  if (skipped) parts.push(t("contacts.skipped", { n: skipped }));
+  if (failed) parts.push(t("contacts.failed", { n: failed }));
+  appendMessage("system", t("contacts.done", { parts: parts.join(", ") }));
 });
 
 // Drag & drop

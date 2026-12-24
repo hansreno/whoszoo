@@ -1,6 +1,6 @@
 {
   "name": "whoszoo-worker",
-  "version": "1.9.18",
+  "version": "1.9.19",
   "type": "module",
   "description": "Cloudflare Worker and test suite for WhosWhoZoo.",
   "scripts": {

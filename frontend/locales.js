@@ -812,6 +812,19 @@ const LOCALES = {
     "tidy.nudge-crit-a": "🚨 Memory at {stat}. About to hit Claude's context limit. Run /archive-review to move records to archive now.",
     "tidy.nudge-crit-ab": "🚨 Memory at {stat}. Turning Archive ON will exceed Claude's context window. Run /archive-review and /deep-review now.",
     "tidy.nudge-crit-b": "🚨 Memory at {stat}. Turning Archive ON will exceed Claude's context window — your message will fail. Run /deep-review now.",
+    "contacts.none": "No contacts found in {file}. Make sure it's a vCard (.vcf) or CSV export from your contacts app.",
+    "contacts.warn-tokens": "\nEstimated token addition: ~{n} tokens.",
+    "contacts.warn-batch": " Consider importing a smaller batch if memory is near capacity.",
+    "contacts.found-one": "Found 1 contact in {file}.{warn}",
+    "contacts.found-many": "Found {n} contacts in {file}.{warn}",
+    "contacts.import-btn": "Import {n}",
+    "contacts.importing": "Importing {i} / {n}…",
+    "contacts.importing-name": "Importing {i} / {n} — {name}",
+    "contacts.added-one": "1 new record added",
+    "contacts.added-many": "{n} new records added",
+    "contacts.skipped": "{n} already existed (skipped)",
+    "contacts.failed": "{n} failed",
+    "contacts.done": "✓ Import done — {parts}. Type /edit to browse or update any record.",
     "everyday.saved-next": "Saved. Next update — {i} of {n}. Tap Save or tell me what to change.",
     "everyday.saved-plain": "Saved.",
     "everyday.op-warnings": " · ⚠ Op warnings: {list}",
@@ -1659,6 +1672,19 @@ const LOCALES = {
     "tidy.nudge-crit-a": "🚨 Memoria al {stat}. A punto de llegar al límite de contexto de Claude. Ejecuta ya /archive-review para pasar registros al archivo.", // needs-review
     "tidy.nudge-crit-ab": "🚨 Memoria al {stat}. Si activas el Archivo, se superará la ventana de contexto de Claude. Ejecuta ya /archive-review y /deep-review.", // needs-review
     "tidy.nudge-crit-b": "🚨 Memoria al {stat}. Si activas el Archivo, se superará la ventana de contexto de Claude y tu mensaje fallará. Ejecuta ya /deep-review.", // needs-review
+    "contacts.none": "No se encontraron contactos en {file}. Asegúrate de que sea una exportación vCard (.vcf) o CSV de tu app de contactos.", // needs-review
+    "contacts.warn-tokens": "\nTokens añadidos (estimación): ~{n}.", // needs-review
+    "contacts.warn-batch": " Si la memoria está casi llena, plantéate importar un grupo más pequeño.", // needs-review
+    "contacts.found-one": "Se encontró 1 contacto en {file}.{warn}", // needs-review
+    "contacts.found-many": "Se encontraron {n} contactos en {file}.{warn}", // needs-review
+    "contacts.import-btn": "Importar {n}", // needs-review
+    "contacts.importing": "Importando {i} / {n}…", // needs-review
+    "contacts.importing-name": "Importando {i} / {n} — {name}", // needs-review
+    "contacts.added-one": "1 registro nuevo añadido", // needs-review
+    "contacts.added-many": "{n} registros nuevos añadidos", // needs-review
+    "contacts.skipped": "ya existían (omitidos): {n}", // needs-review
+    "contacts.failed": "con error: {n}", // needs-review
+    "contacts.done": "✓ Importación terminada — {parts}. Escribe /edit para ver o actualizar cualquier registro.", // needs-review
     "everyday.saved-next": "Guardado. Siguiente cambio — {i} de {n}. Toca Guardar o dime qué cambiar.", // needs-review
     "everyday.saved-plain": "Guardado.", // needs-review
     "everyday.op-warnings": " · ⚠ Avisos: {list}", // needs-review
@@ -2506,6 +2532,19 @@ const LOCALES = {
     "tidy.nudge-crit-a": "🚨 Mémoire à {stat}. Presque à la limite de contexte de Claude. Lancez /archive-review maintenant pour archiver des enregistrements.", // needs-review
     "tidy.nudge-crit-ab": "🚨 Mémoire à {stat}. Activer l'Archive dépassera la fenêtre de contexte de Claude. Lancez /archive-review et /deep-review maintenant.", // needs-review
     "tidy.nudge-crit-b": "🚨 Mémoire à {stat}. Activer l'Archive dépassera la fenêtre de contexte de Claude — votre message échouera. Lancez /deep-review maintenant.", // needs-review
+    "contacts.none": "Aucun contact trouvé dans {file}. Vérifiez qu'il s'agit d'un export vCard (.vcf) ou CSV de votre application de contacts.", // needs-review
+    "contacts.warn-tokens": "\nTokens ajoutés (estimation) : ~{n}.", // needs-review
+    "contacts.warn-batch": " Si la mémoire est presque pleine, pensez à importer un lot plus petit.", // needs-review
+    "contacts.found-one": "1 contact trouvé dans {file}.{warn}", // needs-review
+    "contacts.found-many": "{n} contacts trouvés dans {file}.{warn}", // needs-review
+    "contacts.import-btn": "Importer {n}", // needs-review
+    "contacts.importing": "Importation {i} / {n}…", // needs-review
+    "contacts.importing-name": "Importation {i} / {n} — {name}", // needs-review
+    "contacts.added-one": "1 nouvel enregistrement ajouté", // needs-review
+    "contacts.added-many": "{n} nouveaux enregistrements ajoutés", // needs-review
+    "contacts.skipped": "déjà existants (ignorés) : {n}", // needs-review
+    "contacts.failed": "en échec : {n}", // needs-review
+    "contacts.done": "✓ Importation terminée — {parts}. Tapez /edit pour parcourir ou mettre à jour un enregistrement.", // needs-review
     "everyday.saved-next": "Enregistré. Modification suivante — {i} sur {n}. Touchez Enregistrer ou dites-moi quoi changer.", // needs-review
     "everyday.saved-plain": "Enregistré.", // needs-review
     "everyday.op-warnings": " · ⚠ Avertissements : {list}", // needs-review
@@ -3353,6 +3392,19 @@ const LOCALES = {
     "tidy.nudge-crit-a": "🚨 मेमोरी {stat} पर है। Claude की संदर्भ सीमा लगभग पूरी। रिकॉर्ड आर्काइव में भेजने के लिए अभी /archive-review चलाएँ।", // needs-review
     "tidy.nudge-crit-ab": "🚨 मेमोरी {stat} पर है। आर्काइव चालू करने पर Claude की संदर्भ सीमा पार हो जाएगी। अभी /archive-review और /deep-review चलाएँ।", // needs-review
     "tidy.nudge-crit-b": "🚨 मेमोरी {stat} पर है। आर्काइव चालू करने पर Claude की संदर्भ सीमा पार हो जाएगी — आपका संदेश नहीं जाएगा। अभी /deep-review चलाएँ।", // needs-review
+    "contacts.none": "{file} में कोई संपर्क नहीं मिला। पक्का करें कि यह आपके संपर्क ऐप से निकाली गई vCard (.vcf) या CSV फ़ाइल है।", // needs-review
+    "contacts.warn-tokens": "\nअनुमानित नए टोकन: ~{n}।", // needs-review
+    "contacts.warn-batch": " अगर मेमोरी लगभग भरी है, तो छोटे हिस्सों में इंपोर्ट करने पर विचार करें।", // needs-review
+    "contacts.found-one": "{file} में 1 संपर्क मिला।{warn}", // needs-review
+    "contacts.found-many": "{file} में {n} संपर्क मिले।{warn}", // needs-review
+    "contacts.import-btn": "{n} इंपोर्ट करें", // needs-review
+    "contacts.importing": "इंपोर्ट हो रहा है {i} / {n}…", // needs-review
+    "contacts.importing-name": "इंपोर्ट हो रहा है {i} / {n} — {name}", // needs-review
+    "contacts.added-one": "1 नया रिकॉर्ड जोड़ा गया", // needs-review
+    "contacts.added-many": "{n} नए रिकॉर्ड जोड़े गए", // needs-review
+    "contacts.skipped": "{n} पहले से थे (छोड़ दिए गए)", // needs-review
+    "contacts.failed": "{n} असफल रहे", // needs-review
+    "contacts.done": "✓ इंपोर्ट पूरा — {parts}। किसी भी रिकॉर्ड को देखने या बदलने के लिए /edit लिखें।", // needs-review
     "everyday.saved-next": "सेव हो गया। अगला बदलाव — {n} में से {i}। सेव करें दबाएँ या बताएँ क्या बदलना है।", // needs-review
     "everyday.saved-plain": "सेव हो गया।", // needs-review
     "everyday.op-warnings": " · ⚠ चेतावनियाँ: {list}", // needs-review
