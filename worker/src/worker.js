@@ -12,7 +12,7 @@ import { findNameCandidates, peopleHeadings, formatNameHints } from "./name-matc
 // Reads/writes memory files from Cloudflare KV.
 // Calls Claude API server-side for chat.
 
-const WORKER_VERSION = "1.9.20";
+const WORKER_VERSION = "1.9.21";
 
 const MEMORY_FILES = ["people.md", "reflections.md", "fragments.md", "loops.md"];
 const ARCHIVE_FILES = ["archive_people.md", "archive_reflections.md", "archive_fragments.md", "archive_loops.md"];

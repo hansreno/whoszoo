@@ -95,7 +95,7 @@ html, body {
 }
 .settings-input:focus { border-color: var(--accent); }
 .settings-input::placeholder { color: var(--text-dim); }
-.settings-label-hint { font-size: 11px; opacity: 0.6; text-transform: none; letter-spacing: 0; }
+.settings-label-hint { font-size: 12px; opacity: 0.6; text-transform: none; letter-spacing: 0; }
 .settings-text-btn {
   background: none;
   border: none;
@@ -150,9 +150,9 @@ html, body {
 .settings-signout-row { color: var(--red); }
 .settings-signout-row:hover, .settings-signout-row:active { background: var(--surface2); }
 .settings-panel-divider { border-top: 1px solid var(--surface2); margin: 8px 0; }
-.apikey-purpose { font-size: 11px; text-transform: none; letter-spacing: 0; opacity: 0.55; font-weight: 400; }
+.apikey-purpose { font-size: 12px; text-transform: none; letter-spacing: 0; opacity: 0.55; font-weight: 400; }
 .settings-apikey-status-row { display: flex; align-items: center; justify-content: space-between; min-height: 18px; margin-bottom: 2px; }
-.apikey-status { font-size: 11px; }
+.apikey-status { font-size: 12px; }
 /* Per-key Save uses .btn-edit-save (teal — the canonical save color) but
    the inline-row context doesn't want btn-edit-save's flex:2 sizing.
    Reset flex so the button sits at content width next to the input. */
@@ -498,7 +498,7 @@ html, body {
   background: rgba(34, 197, 94, 0.06);
   opacity: 0.85;
 }
-.context-divider-label { font-size: 11px; font-weight: 700; color: var(--green); white-space: nowrap; flex-shrink: 0; }
+.context-divider-label { font-size: 12px; font-weight: 700; color: var(--green); white-space: nowrap; flex-shrink: 0; }
 .context-divider-text { font-size: 12px; color: var(--text-dim); }
 
 .voice-btn {
@@ -670,7 +670,7 @@ html, body {
   gap: 8px;
 }
 .since-title {
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-dim);
@@ -938,7 +938,7 @@ html, body {
   z-index: 200;
 }
 .history-picker-title {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-dim);
   padding: 8px 12px 4px;
   text-transform: uppercase;
@@ -1049,7 +1049,7 @@ html, body {
   background: var(--bg);
 }
 .preview-edit-label {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-dim);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1298,7 +1298,7 @@ html, body {
   cursor: pointer;
 }
 .conv-audio-reason {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-dim);
   opacity: 0.8;
   text-align: center;
@@ -1472,7 +1472,7 @@ html, body {
 .journal-chunk-pill-del:hover { opacity: 1; color: var(--red); background: rgba(239,68,68,0.1); }
 .journal-chunk-pill.editing .journal-chunk-pill-del { display: none; }
 .journal-chunk-pill-num {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--amber);
   min-width: 14px;
@@ -1665,7 +1665,7 @@ html, body {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-dim);
   letter-spacing: 0.08em;
@@ -1738,7 +1738,7 @@ html, body {
   border-radius: var(--radius-sm);
   color: var(--text-dim);
   font-family: "SF Mono", "Fira Code", monospace;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   padding: 10px 12px;
   white-space: pre-wrap;
@@ -1822,7 +1822,7 @@ html, body {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-dim);
   letter-spacing: 0.08em;
@@ -1832,15 +1832,15 @@ html, body {
 }
 .compact-badge-wrap { display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
 .compact-level-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 8px 0 4px; }
-.compact-level-label { font-size: 11px; color: var(--text-dim); white-space: nowrap; }
+.compact-level-label { font-size: 12px; color: var(--text-dim); white-space: nowrap; }
 .compact-level-chip {
-  font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 10px;
+  font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 10px;
   border: 1px solid var(--surface2); background: transparent; color: var(--text-dim);
   cursor: pointer; transition: all 0.15s;
 }
 .compact-level-chip.active { border-color: #06b6d4; color: #06b6d4; background: rgba(6,182,212,0.08); }
 .compact-level-chip:hover:not(.active) { border-color: var(--text-dim); color: var(--text); }
-.compact-level-warn { font-size: 11px; padding: 5px 8px; border-radius: 6px; width: 100%; margin-bottom: 2px; min-height: 0; }
+.compact-level-warn { font-size: 12px; padding: 5px 8px; border-radius: 6px; width: 100%; margin-bottom: 2px; min-height: 0; }
 .compact-level-warn:empty { display: none; }
 .compact-level-warn.warn-medium { background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.35); color: rgba(251,191,36,0.9); }
 .compact-level-warn.warn-high   { background: rgba(239,68,68,0.1);  border: 1px solid rgba(239,68,68,0.35);  color: rgba(239,68,68,0.9); }
@@ -1869,7 +1869,7 @@ html, body {
   cursor: pointer;
 }
 .compact-score-badge {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   padding: 2px 6px;
   border-radius: 8px;
@@ -1880,7 +1880,7 @@ html, body {
   flex-shrink: 0;
 }
 .compact-savings-badge {
-  font-size: 11px;
+  font-size: 12px;
   padding: 2px 6px;
   border-radius: 8px;
   background: rgba(34, 197, 94, 0.08);
@@ -1890,7 +1890,7 @@ html, body {
   flex-shrink: 0;
 }
 .compact-edit-btn {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   padding: 4px 9px;
   border-radius: 10px;
@@ -1904,7 +1904,7 @@ html, body {
 }
 .compact-edit-btn:hover { background: rgba(6, 182, 212, 0.1); }
 .compact-skip-btn {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   padding: 4px 9px;
   border-radius: 10px;
@@ -1920,7 +1920,7 @@ html, body {
 .compact-text-area { display: none; padding: 0 0 12px; }
 .compact-text-area.open { display: block; }
 .compact-section-label {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--text-dim);
@@ -1960,7 +1960,7 @@ html, body {
 }
 .compact-text-area textarea:focus { border-color: #06b6d4; }
 .compact-text-area textarea.compact-ta-error { border-color: var(--red); }
-.compact-validation-error { color: var(--red); font-size: 11px; margin-top: 4px; display: none; }
+.compact-validation-error { color: var(--red); font-size: 12px; margin-top: 4px; display: none; }
 .compact-validation-error.visible { display: block; }
 .compact-modal-footer {
   display: flex;
@@ -2002,14 +2002,14 @@ html, body {
 .edit-modal-title { font-weight: 700; font-size: 16px; }
 .edit-modal-body { flex: 1; overflow-y: auto; padding: 12px 20px; }
 .edit-modal-section-name {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-dim);
   font-family: "SF Mono", "Fira Code", monospace;
   margin-bottom: 4px;
 }
 .edit-modal-md-link {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-dim);
   text-decoration: none;
   margin-bottom: 8px;
@@ -2063,7 +2063,7 @@ html, body {
   justify-content: space-between;
 }
 .edit-modal-tier-badge {
-  font-size: 10px;
+  font-size: 12px;
   font-family: "SF Mono", "Fira Code", monospace;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -2296,7 +2296,7 @@ mark { background: rgba(245, 158, 11, 0.28); color: inherit; border-radius: 2px;
 .browse-list { display: flex; flex-direction: column; margin-top: 6px; max-height: 480px; overflow-y: auto; border: 1px solid var(--surface2); border-radius: var(--radius-sm); }
 .browse-group-header { padding: 10px 8px 4px; font-size: 12px; font-family: var(--font-mono); color: var(--text-dim); letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.7; }
 .browse-header { display: flex; align-items: center; justify-content: space-between; padding: 6px 14px; background: var(--surface); border-bottom: 1px solid var(--surface2); position: sticky; top: 0; z-index: 1; }
-.browse-header-col { font-size: 11px; font-family: var(--font-mono); color: var(--text-dim); letter-spacing: 0.05em; cursor: pointer; user-select: none; padding: 2px 4px; border-radius: 3px; transition: color 0.15s, background 0.15s; }
+.browse-header-col { font-size: 12px; font-family: var(--font-mono); color: var(--text-dim); letter-spacing: 0.05em; cursor: pointer; user-select: none; padding: 2px 4px; border-radius: 3px; transition: color 0.15s, background 0.15s; }
 .browse-header-col:hover { color: var(--accent); background: var(--surface2); }
 .browse-header-tok-col { text-align: right; }
 /* flex-shrink: 0 for the same reason as .checklist-item — .browse-list is a
@@ -2313,8 +2313,8 @@ mark { background: rgba(245, 158, 11, 0.28); color: inherit; border-radius: 2px;
 .browse-item:hover { background: var(--surface2); }
 .browse-item:focus { outline: none; background: var(--surface2); }
 .browse-item-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.browse-item-tier { font-size: 10px; color: var(--text-dim); font-family: var(--font-mono); letter-spacing: 0.05em; flex-shrink: 0; }
-.browse-item-tok { font-size: 10px; color: var(--text-dim); font-family: var(--font-mono); letter-spacing: 0.04em; flex-shrink: 0; }
+.browse-item-tier { font-size: 12px; color: var(--text-dim); font-family: var(--font-mono); letter-spacing: 0.05em; flex-shrink: 0; }
+.browse-item-tok { font-size: 12px; color: var(--text-dim); font-family: var(--font-mono); letter-spacing: 0.04em; flex-shrink: 0; }
 .browse-expand { padding: 10px 14px; background: var(--surface); border-top: 1px solid var(--surface2); }
 
 /* ---- Result Cards (delete / archive / restore / recall) ---- */
@@ -2329,17 +2329,17 @@ mark { background: rgba(245, 158, 11, 0.28); color: inherit; border-radius: 2px;
 .delete-result-btn.archive-result-item  { box-shadow: inset 3px 0 0 rgba(251, 146, 60, 0.55); }
 .delete-result-btn.restore-result-item  { box-shadow: inset 3px 0 0 rgba(167, 139, 250, 0.65); }
 .delete-result-btn.delete-hover         { box-shadow: inset 3px 0 0 rgba(239, 68, 68, 0.55); }
-.delete-result-file { font-size: 11px; color: var(--text-dim); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
+.delete-result-file { font-size: 12px; color: var(--text-dim); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
 .delete-result-section { font-size: 14px; font-weight: 600; color: var(--text); }
 .delete-result-preview { font-size: 12px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; margin-top: 2px; }
 .delete-result-btn.delete-result-done { opacity: 0.35; cursor: default; pointer-events: none; border-color: transparent !important; }
-.delete-result-btn.delete-result-done .delete-result-section::after { content: " · deleted"; color: var(--red); font-weight: 400; font-size: 11px; }
+.delete-result-btn.delete-result-done .delete-result-section::after { content: " · deleted"; color: var(--red); font-weight: 400; font-size: 12px; }
 .archive-result-item { cursor: pointer; }
 .archive-result-item.delete-result-done { opacity: 0.35; cursor: default; pointer-events: none; border-color: transparent !important; }
-.archive-result-item.delete-result-done .delete-result-section::after { content: " · archived"; color: var(--amber); font-weight: 400; font-size: 11px; }
+.archive-result-item.delete-result-done .delete-result-section::after { content: " · archived"; color: var(--amber); font-weight: 400; font-size: 12px; }
 .restore-result-item { cursor: pointer; }
 .restore-result-item.delete-result-done { opacity: 0.35; cursor: default; pointer-events: none; border-color: transparent !important; }
-.restore-result-item.delete-result-done .delete-result-section::after { content: " · restored"; color: var(--accent); font-weight: 400; font-size: 11px; }
+.restore-result-item.delete-result-done .delete-result-section::after { content: " · restored"; color: var(--accent); font-weight: 400; font-size: 12px; }
 
 /* ---- Sources footer ---- */
 .sources-bar { padding-top: 8px; margin-top: 6px; border-top: 1px solid rgba(255,255,255,0.08); }
@@ -2377,7 +2377,7 @@ mark { background: rgba(245, 158, 11, 0.28); color: inherit; border-radius: 2px;
 .install-banner-dismiss { flex-shrink: 0; min-height: 44px; min-width: 44px; background: none; border: none; color: var(--text-dim); font-size: 16px; cursor: pointer; padding: 0; margin-left: 4px; line-height: 1; font-family: inherit; }
 .install-banner-dismiss:hover { color: var(--text); }
 .archive-expand { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.07); }
-.archive-expand-content { background: var(--bg); border-radius: 6px; padding: 10px 12px; font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); max-height: 220px; overflow-y: auto; white-space: pre-wrap; -webkit-overflow-scrolling: touch; margin-bottom: 10px; }
+.archive-expand-content { background: var(--bg); border-radius: 6px; padding: 10px 12px; font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); max-height: 220px; overflow-y: auto; white-space: pre-wrap; -webkit-overflow-scrolling: touch; margin-bottom: 10px; }
 /* Editable cold-storage / recall preview. Mirrors .edit-modal-ta colors
    (green monospace on bg, teal focus border) so the editing affordance
    reads the same across modals and inline expands. */
@@ -2389,7 +2389,7 @@ mark { background: rgba(245, 158, 11, 0.28); color: inherit; border-radius: 2px;
   border-radius: 6px;
   color: var(--green);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   padding: 10px 12px;
   resize: vertical;
@@ -2544,7 +2544,7 @@ mark { background: rgba(245, 158, 11, 0.28); color: inherit; border-radius: 2px;
   margin-bottom: 10px;
 }
 .photo-strip-label {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-dim);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -2696,7 +2696,7 @@ mark { background: rgba(245, 158, 11, 0.28); color: inherit; border-radius: 2px;
    below it used to own, so the label and its photos sit together as one
    unit instead of the label floating against the paragraph above. */
 .photo-inline-label {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-dim);
   font-family: var(--font-mono);
   text-transform: uppercase;
@@ -2748,3 +2748,23 @@ mark { background: rgba(245, 158, 11, 0.28); color: inherit; border-radius: 2px;
 }
 .settings-action-note a { color: var(--accent); text-decoration: none; }
 .settings-action-note a:hover { text-decoration: underline; }
+
+/* ---- Reduce motion (v1.9.21) ----
+   The phone's "reduce motion" setting stops the looping, decorative
+   animations. Every voice-orb state keeps its own colour, so the orb still
+   shows listening, thinking and speaking without moving. The ↺ long-press
+   fill stays: it shows progress, not decoration. */
+@media (prefers-reduced-motion: reduce) {
+  .loading-pulse,
+  .conv-orb.listening,
+  .conv-orb.listening::after,
+  .conv-orb.thinking,
+  .conv-orb.speaking,
+  .conv-label--starting,
+  .conv-mute-btn.muted,
+  .preview-panel,
+  .toast {
+    animation: none;
+  }
+  .conv-orb.thinking { box-shadow: 0 0 16px 4px rgba(245, 158, 11, 0.35); }
+}

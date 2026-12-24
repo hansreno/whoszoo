@@ -382,6 +382,10 @@ const LOCALES = {
     "tooltip.conv-archive":    "Tap to include archive files in chat",
     "tooltip.conv-transfer":   "Send this conversation to your other device",
     "tooltip.conv-mute":       "Mute mic",
+    "tooltip.find-prev":       "Previous match",
+    "tooltip.find-next":       "Next match",
+    "tooltip.photo-prev":      "Previous photo",
+    "tooltip.photo-next":      "Next photo",
     "tooltip.conv-discard":    "Discard last chunk",
     "tooltip.conv-finish":     "Finish journaling",
     "conv.discard":            "↺ Discard",
@@ -1259,6 +1263,10 @@ const LOCALES = {
     "tooltip.conv-archive":    "Toca para incluir archivos del archivo en el chat", // needs-review
     "tooltip.conv-transfer":   "Enviar esta conversación a tu otro dispositivo", // needs-review
     "tooltip.conv-mute":       "Silenciar micrófono", // needs-review
+    "tooltip.find-prev":       "Coincidencia anterior", // needs-review
+    "tooltip.find-next":       "Coincidencia siguiente", // needs-review
+    "tooltip.photo-prev":      "Foto anterior", // needs-review
+    "tooltip.photo-next":      "Foto siguiente", // needs-review
     "tooltip.conv-discard":    "Descartar último fragmento", // needs-review
     "tooltip.conv-finish":     "Terminar diario", // needs-review
     "conv.discard":            "↺ Descartar", // needs-review
@@ -2136,6 +2144,10 @@ const LOCALES = {
     "tooltip.conv-archive":    "Appuyez pour inclure les fichiers d'archive dans le chat", // needs-review
     "tooltip.conv-transfer":   "Envoyer cette conversation vers votre autre appareil", // needs-review
     "tooltip.conv-mute":       "Couper le microphone", // needs-review
+    "tooltip.find-prev":       "Occurrence précédente", // needs-review
+    "tooltip.find-next":       "Occurrence suivante", // needs-review
+    "tooltip.photo-prev":      "Photo précédente", // needs-review
+    "tooltip.photo-next":      "Photo suivante", // needs-review
     "tooltip.conv-discard":    "Ignorer le dernier fragment", // needs-review
     "tooltip.conv-finish":     "Terminer le journal", // needs-review
     "conv.discard":            "↺ Ignorer", // needs-review
@@ -3013,6 +3025,10 @@ const LOCALES = {
     "tooltip.conv-archive":    "chat में आर्काइव फ़ाइलें शामिल करने के लिए टैप करें", // needs-review
     "tooltip.conv-transfer":   "इस बातचीत को अपने दूसरे डिवाइस पर भेजें", // needs-review
     "tooltip.conv-mute":       "माइक्रोफ़ोन म्यूट करें", // needs-review
+    "tooltip.find-prev":       "पिछला मिलान", // needs-review
+    "tooltip.find-next":       "अगला मिलान", // needs-review
+    "tooltip.photo-prev":      "पिछली फ़ोटो", // needs-review
+    "tooltip.photo-next":      "अगली फ़ोटो", // needs-review
     "tooltip.conv-discard":    "आखिरी हिस्सा हटाएँ", // needs-review
     "tooltip.conv-finish":     "जर्नलिंग समाप्त करें", // needs-review
     "conv.discard":            "↺ हटाएँ", // needs-review
@@ -3552,5 +3568,9 @@ function applyLocale() {
   });
   document.querySelectorAll("[data-i18n-title]").forEach(el => {
     el.title = t(el.dataset.i18nTitle);
+  });
+  // Spoken name for icon-only buttons: phones never show a hover tooltip.
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+    el.setAttribute("aria-label", t(el.dataset.i18nAria));
   });
 }

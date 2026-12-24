@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.20
-const APP_VERSION = "1.9.20";
+// WhosZoo — Frontend App v1.9.21
+const APP_VERSION = "1.9.21";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -1675,6 +1675,7 @@ async function startSession(skipLoading = false) {
     convBtn.style.opacity = "0.35";
     convBtn.style.cursor = "not-allowed";
     convBtn.title = t("tooltip.voice-unsupported");
+    convBtn.setAttribute("aria-label", t("tooltip.voice-unsupported"));
   }
   if (!skipLoading) {
     show(loadingScreen);
@@ -1976,7 +1977,11 @@ async function sendMessage(text, brief = false, silent = false) {
     updateContextAttachBar();
     updateVaultBar();
     updateMemoryBadge(_workingBytes);
+    // An export/import since your last login is a security warning, not
+    // chat: it survives clearing until you dismiss it with ✕.
+    const keepAlert = sinceCard(false)?.querySelector('.since-row[data-row="alert"]');
     messagesEl.innerHTML = "";
+    if (keepAlert) setSinceRow("alert", keepAlert);
     appendMessage("system", t("chat.cleared"));
     checkPendingTransfer(); // starting fresh: offer a conversation waiting from another device
     return;
@@ -4566,6 +4571,7 @@ function showWelcomeCard() {
   dismiss.className = "welcome-card-dismiss";
   dismiss.textContent = "✕";
   dismiss.title = t("tooltip.dismiss");
+  dismiss.setAttribute("aria-label", t("tooltip.dismiss"));
   dismiss.addEventListener("click", dismissWelcomeCard);
   card.appendChild(dismiss);
 
@@ -4680,6 +4686,7 @@ function showInstallBanner() {
   close.className = "install-banner-dismiss";
   close.textContent = "✕";
   close.title = t("tooltip.dismiss");
+  close.setAttribute("aria-label", t("tooltip.dismiss"));
   // Explicit ✕ is a real refusal, so remember it and stop asking.
   close.addEventListener("click", () => dismissInstallBanner(true));
   bar.appendChild(close);
@@ -6967,6 +6974,7 @@ function makePhotoThumb(filename, photoLine, file, section) {
   delBtn.className = "photo-thumb-delete";
   delBtn.textContent = "✕";
   delBtn.title = t("everyday.delete-photo");
+  delBtn.setAttribute("aria-label", t("everyday.delete-photo"));
   delBtn.addEventListener("click", async e => {
     e.stopPropagation();
     if (delBtn.dataset.busy) return;
@@ -7034,6 +7042,12 @@ function renderPhotoStrip(file, content, section) {
   addTile.className = "photo-add-tile";
   addTile.title = t("photo.strip.add");
   addTile.textContent = photoLines.length === 0 ? `📎 ${t("photo.strip.add")}` : "+";
+  addTile.setAttribute("role", "button");
+  addTile.setAttribute("tabindex", "0");
+  addTile.setAttribute("aria-label", t("photo.strip.add"));
+  addTile.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); addTile.click(); }
+  });
   addTile.addEventListener("click", () => {
     if (photoStripEl.dataset.photoStripBusy) return;
     const input = document.getElementById("edit-modal-photo-input");
@@ -7752,6 +7766,7 @@ function enterConvMode() {
   convMuted = false;
   _convChimePlayed = false; // fresh session — first listen will chime once
   convMuteBtn.classList.remove("muted");
+  convMuteBtn.setAttribute("aria-pressed", "false");
   convMuteBtn.textContent = "🎤";
   convDiscardBtn.classList.add("invisible");
   convOverlay.classList.remove("hidden");
@@ -7922,6 +7937,7 @@ function pauseForScreenOff() {
 function toggleMute() {
   convMuted = !convMuted;
   convMuteBtn.classList.toggle("muted", convMuted);
+  convMuteBtn.setAttribute("aria-pressed", String(convMuted));
   // Re-bless the session AudioContext on every user gesture (iOS policy)
   if (thinkingAudioCtx && thinkingAudioCtx.state !== 'running') {
     thinkingAudioCtx.resume().catch(() => {});
@@ -8261,6 +8277,7 @@ function setJournalMode(on) {
     // journal entry so the user starts each journal session clean.
     convMuted = false;
     convMuteBtn.classList.remove("muted");
+    convMuteBtn.setAttribute("aria-pressed", "false");
     journalChunks = [];
     journalChunkListEl.innerHTML = "";
     convFinishBtn.disabled = true;
@@ -8487,7 +8504,7 @@ function renderChunkList() {
     const delBtn = document.createElement("button");
     delBtn.type = "button";
     delBtn.className = "journal-chunk-pill-del";
-    delBtn.setAttribute("aria-label", "Delete this chunk");
+    delBtn.setAttribute("aria-label", t("tooltip.delete-chunk"));
     delBtn.title = t("tooltip.delete-chunk");
     delBtn.textContent = "✕";
     delBtn.addEventListener("click", (e) => {
@@ -10056,6 +10073,7 @@ function rebuildAttachmentPreviews() {
     const removeBtn = document.createElement("button");
     removeBtn.className = "attachment-clear-btn";
     removeBtn.title = t("tooltip.remove");
+    removeBtn.setAttribute("aria-label", t("tooltip.remove"));
     removeBtn.textContent = "✕";
     removeBtn.addEventListener("click", () => {
       pendingAttachments.splice(idx, 1);
@@ -10457,6 +10475,7 @@ function updateMemoryBadge(workingBytes) {
     badge.title = parts.length === 1
       ? t("tooltip.badge-memory-only", { totalK, pct: pctLabel })
       : t("tooltip.badge-breakdown", { totalK, pct: pctLabel, parts: parts.join(" + ") });
+    badge.setAttribute("aria-label", badge.title);
   }
 
   // Mirror the indicator into the conversation overlay
@@ -10491,6 +10510,14 @@ document.getElementById("deep-record-badge").addEventListener("click", () => {
   hideCmdSuggestions();
   sendMessage("/recall", false, true);
 });
+
+// The two header badges are spans acting as buttons: Enter or Space opens
+// them too, for keyboards and screen readers.
+for (const id of ["memory-badge", "deep-record-badge"]) {
+  document.getElementById(id).addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); }
+  });
+}
 
 // ---- Android keyboard / Visual Viewport fix ----
 // Keeps the preview overlay above the keyboard on Android Chrome

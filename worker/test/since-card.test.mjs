@@ -92,6 +92,37 @@ test("an export since the last login goes first, marked as a warning", async () 
   } finally { app.close(); }
 });
 
+test("the export warning stays at the top after /cls; the other rows go", async () => {
+  const app = await boot({ logins: [login("passphrase", 0), login("export", 2), login("biometric", 20)], loops: LOOPS });
+  try {
+    assert.deepEqual(rowKeys(app), ["alert", "login", "loops"]);
+    app.w.eval('sendMessage("/cls", false, true)');
+    await app.advance(500);
+    assert.deepEqual(rowKeys(app), ["alert"]);
+    assert.equal(doc(app).getElementById("messages").firstElementChild, card(app), "still at the top");
+    assert.match(rows(app)[0].textContent, /change your passphrase/);
+  } finally { app.close(); }
+});
+
+test("/cls with no export warning still clears the card", async () => {
+  const app = await boot({ loops: LOOPS });
+  try {
+    app.w.eval('sendMessage("/cls", false, true)');
+    await app.advance(500);
+    assert.equal(card(app), null);
+  } finally { app.close(); }
+});
+
+test("a warning dismissed with ✕ does not come back on /cls", async () => {
+  const app = await boot({ logins: [login("passphrase", 0), login("export", 2), login("biometric", 20)] });
+  try {
+    card(app).querySelector(".since-dismiss").click();
+    app.w.eval('sendMessage("/cls", false, true)');
+    await app.advance(500);
+    assert.equal(card(app), null);
+  } finally { app.close(); }
+});
+
 test("nothing to report: no card at all", async () => {
   const app = await boot({ logins: [login("passphrase", 0)] });
   try {
