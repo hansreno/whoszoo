@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.28
-const APP_VERSION = "1.9.28";
+// WhosZoo — Frontend App v1.9.29
+const APP_VERSION = "1.9.29";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -985,6 +985,10 @@ function lockApp() {
   previewOverlay.classList.add("hidden");
   deleteModal.classList.add("hidden");
   convOverlay.classList.add("hidden");
+  [archiveModal, deepModal, compactModal, exportModal, exportZipModal, resetModal].forEach((el) => el.classList.add("hidden"));
+  closeImportModal();
+  closeReauthGate();
+  closeAppMenu();
   closeLightbox();
   // Restore send/stop button state (finally block in sendMessage may not run if
   // the abort propagates before sendMessage gets a chance to reach it)
@@ -1001,15 +1005,24 @@ function saveSession(token, expiresAt) {
   sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
 }
 
+// ---- Work that must not be cut short ----
+// A backup, restore or reset in progress: Back waits and the app does not lock
+// itself, because losing the session halfway would leave memory half written.
+let _busy = 0;
+const whileBusy = (fn) => async (...args) => {
+  _busy++;
+  try { return await fn(...args); } finally { _busy--; _lastActivity = Date.now(); }
+};
+
 // ---- Inactivity timer ----
 ["click", "keydown", "touchstart"].forEach(e =>
   document.addEventListener(e, () => { _lastActivity = Date.now(); }, { passive: true })
 );
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && session && Date.now() - _lastActivity > inactivityMs) lockApp();
+  if (!document.hidden && session && !_busy && Date.now() - _lastActivity > inactivityMs) lockApp();
 });
 setInterval(() => {
-  if (session && Date.now() - _lastActivity > inactivityMs) lockApp();
+  if (session && !_busy && Date.now() - _lastActivity > inactivityMs) lockApp();
 }, 60_000);
 
 // ---- Back-button intercept ----
@@ -1023,9 +1036,54 @@ const backGuards = () => (history.state && history.state.guard) || 0;
 const addBackGuards = (upTo) => { for (let i = backGuards() + 1; i <= upTo; i++) history.pushState({ app: "whoszoo", guard: i }, ""); };
 addBackGuards(1);
 let _lastGuard = backGuards();
+let _steppingBack = false;
 ["click", "keydown"].forEach(e =>
-  document.addEventListener(e, () => { addBackGuards(BACK_GUARDS); _lastGuard = backGuards(); }, { capture: true, passive: true })
+  document.addEventListener(e, () => {
+    if (_steppingBack) return; // a button pressed by Back itself is not a touch
+    addBackGuards(BACK_GUARDS);
+    _lastGuard = backGuards();
+  }, { capture: true, passive: true })
 );
+
+// Text the owner changed by hand. Setting .value from code fires no input event.
+const _typedIn = new WeakSet();
+document.addEventListener("input", (e) => { if (e.target.tagName === "TEXTAREA") _typedIn.add(e.target); }, true);
+
+// Closes the window in front, one step at a time, by pressing its own Cancel or
+// Close button. Topmost first. False when only the chat is left.
+function closeTopWindow() {
+  const shown = (el) => !el.classList.contains("hidden");
+  const press = (id) => document.getElementById(id).click();
+  const typed = (el) => [...el.querySelectorAll("textarea")].some((ta) => _typedIn.has(ta));
+  const keep = () => showToast(t("everyday.back-unsaved")); // typing is never thrown away by Back
+  if (shown(photoLightbox)) closeLightbox();
+  else if (_busy) showToast(t("everyday.back-busy"));
+  else if (shown(importModal)) press(shown(importPhase2) ? "import-modal-back" : "import-modal-cancel");
+  else if (shown(exportModal)) press("export-modal-cancel");
+  else if (shown(resetModal)) press("reset-cancel");
+  else if (shown(exportZipModal)) press("export-zip-cancel");
+  else if (shown(accessKeyGateModal)) press("access-key-gate-cancel");
+  else if (shown(deleteModal)) closeDeleteModal();
+  else if (shown(editModal)) {
+    if (editModalTa.value === (editModalTa.dataset.originalContent || "").replace(/\r\n?/g, "\n")) closeEditModal();
+    else keep();
+  }
+  else if (shown(compactModal)) { if (typed(compactModal)) keep(); else press("compact-modal-close"); }
+  else if (shown(deepModal)) press("deep-modal-close");
+  else if (shown(archiveModal)) press("archive-modal-close");
+  else if (shown(previewOverlay)) { if (typed(previewContent)) keep(); else press("preview-reject"); }
+  else if (shown(journalExitDialog)) press("journal-exit-cancel");
+  else if (convMode) press("conv-exit"); // asks first when a journal has recordings
+  else if (notesOpen()) notesStepBack();
+  else if (shown(appMenu)) {
+    if (shown(appMenu.querySelector('[data-page="main"]'))) closeAppMenu();
+    else showMenuPage("main");
+  }
+  else if (shown(settingsScreen) && shown(settingsPanel)) press(shown(cpForm) ? "cp-cancel" : "panel-back-btn");
+  else return false;
+  return true;
+}
+
 window.addEventListener("popstate", () => {
   const wentForward = backGuards() > _lastGuard;
   _lastGuard = backGuards();
@@ -1035,14 +1093,9 @@ window.addEventListener("popstate", () => {
     return;
   }
   if (!backGuards()) addBackGuards(1); // stock used up without a touch: better than nothing
-  const shown = (el) => !el.classList.contains("hidden");
-  if (shown(photoLightbox) || shown(deleteModal) || shown(editModal) || notesOpen()) { // back closes the top window first
-    if (shown(photoLightbox)) closeLightbox();
-    else if (shown(deleteModal)) closeDeleteModal();
-    else if (!shown(editModal)) notesStepBack();
-    else if (editModalTa.value === (editModalTa.dataset.originalContent || "").replace(/\r\n?/g, "\n")) closeEditModal(); // unsaved typing stays put
-    return;
-  }
+  _steppingBack = true;
+  try { if (closeTopWindow()) return; }
+  finally { _steppingBack = false; }
   if (confirm(t("everyday.signout-confirm"))) {
     lockApp();
     if (backGuards()) history.go(-backGuards()); // the next Back leaves the app
@@ -10176,7 +10229,7 @@ exportModalCancel.addEventListener("click", () => {
   exportModal.classList.add("hidden");
 });
 
-exportModalConfirm.addEventListener("click", async () => {
+exportModalConfirm.addEventListener("click", whileBusy(async () => {
   const pw  = exportPwEl.value;
   const pw2 = exportPw2El.value;
   exportModalErrorEl.classList.add("hidden");
@@ -10237,7 +10290,7 @@ exportModalConfirm.addEventListener("click", async () => {
     exportModalConfirm.disabled = false;
     exportModalConfirm.textContent = t("modal.btn-export-confirm");
   }
-});
+}));
 
 // ---- Import modal ----
 
@@ -10312,7 +10365,7 @@ accessKeyGateInput.addEventListener("keydown", e => {
   if (e.key === "Enter" && !accessKeyGateConfirm.disabled) accessKeyGateConfirm.click();
 });
 
-accessKeyGateConfirm.addEventListener("click", async () => {
+accessKeyGateConfirm.addEventListener("click", whileBusy(async () => {
   const key = accessKeyGateInput.value.trim();
   if (!key) return;
   accessKeyGateError.classList.add("hidden");
@@ -10336,7 +10389,7 @@ accessKeyGateConfirm.addEventListener("click", async () => {
     accessKeyGateConfirm.disabled = false;
     accessKeyGateConfirm.textContent = t("modal.btn-access-confirm");
   }
-});
+}));
 
 importFileInput.addEventListener("change", async () => {
   const file = importFileInput.files[0];
@@ -10397,7 +10450,7 @@ importFileInput.addEventListener("change", async () => {
   }
 });
 
-importModalDecrypt.addEventListener("click", async () => {
+importModalDecrypt.addEventListener("click", whileBusy(async () => {
   const pw = importPwEl.value;
   importModalErrorEl.classList.add("hidden");
   if (!pw) { showImportError("Password is required."); return; }
@@ -10438,7 +10491,7 @@ importModalDecrypt.addEventListener("click", async () => {
     importModalDecrypt.disabled = false;
     importModalDecrypt.textContent = t("modal.btn-import-decrypt");
   }
-});
+}));
 
 importConfirmInput.addEventListener("input", () => {
   importModalConfirmBtn.disabled = importConfirmInput.value.trim().toLowerCase() !== "overwrite";
@@ -10456,7 +10509,7 @@ exportZipCancel.addEventListener("click", () => {
   exportZipConfirm.disabled = true;
 });
 
-exportZipConfirm.addEventListener("click", async () => {
+exportZipConfirm.addEventListener("click", whileBusy(async () => {
   exportZipError.classList.add("hidden");
   exportZipConfirm.disabled = true;
   exportZipConfirm.textContent = t("everyday.zip-building");
@@ -10508,15 +10561,16 @@ exportZipConfirm.addEventListener("click", async () => {
     exportZipConfirm.disabled = false;
     exportZipConfirm.textContent = t("modal.btn-export-zip-confirm");
   }
-});
+}));
 
-importModalConfirmBtn.addEventListener("click", async () => {
+importModalConfirmBtn.addEventListener("click", whileBusy(async () => {
   if (!importPendingPayload) return;
+  const payload = importPendingPayload; // closing the window clears the shared one
   importModalError2.classList.add("hidden");
   importModalConfirmBtn.disabled = true;
   importModalConfirmBtn.textContent = t("everyday.importing");
   try {
-    const entries = Object.entries(importPendingPayload.files).filter(([f]) => BACKUP_FILES.includes(f));
+    const entries = Object.entries(payload.files).filter(([f]) => BACKUP_FILES.includes(f));
     for (const [filename, content] of entries) {
       const res  = await api("/putMemoryFile", "POST", { filename, content });
       const data = await res.json();
@@ -10524,7 +10578,7 @@ importModalConfirmBtn.addEventListener("click", async () => {
     }
 
     // Restore photos if present in payload
-    const photoEntries = Object.entries(importPendingPayload.photos || {});
+    const photoEntries = Object.entries(payload.photos || {});
     let photosDone = 0;
     if (photoEntries.length) {
       appendMessage("system", t("chat.photo-restore-progress", { done: 0, total: photoEntries.length }));
@@ -10559,7 +10613,7 @@ importModalConfirmBtn.addEventListener("click", async () => {
     importModalConfirmBtn.disabled = false;
     importModalConfirmBtn.textContent = t("modal.btn-import-confirm");
   }
-});
+}));
 
 // ---- API ----
 async function api(path, method = "GET", body = null, auth = true, signal = null) {
@@ -11111,7 +11165,7 @@ resetConfirmWord.addEventListener("input", updateResetBtn);
 
 resetCancelBtn.addEventListener("click", () => resetModal.classList.add("hidden"));
 
-resetConfirmBtn.addEventListener("click", async () => {
+resetConfirmBtn.addEventListener("click", whileBusy(async () => {
   const key = resetAccessKey.value.trim();
   const newName = resetNewName.value.trim();
   resetConfirmBtn.disabled = true;
@@ -11140,7 +11194,7 @@ resetConfirmBtn.addEventListener("click", async () => {
     resetConfirmBtn.disabled = false;
     resetConfirmBtn.textContent = t("modal.btn-reset-confirm");
   }
-});
+}));
 
 // Attach a show/hide eye toggle to every passphrase input. Single-source helper
 // so adding new password fields elsewhere is just an ID-list update — no HTML

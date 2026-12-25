@@ -866,6 +866,8 @@ const LOCALES = {
     "everyday.couldnt-save-create": "Couldn't save: {error}\n\nAsk me to create a new record for {name} first, then I can add to it.",
     "everyday.this-person": "this person",
     "everyday.cancelled-nothing": "Cancelled — nothing saved.",
+    "everyday.back-unsaved": "You have changes here. Tap Save or Cancel first.",
+    "everyday.back-busy": "Still working. Please wait a moment.",
     "everyday.cancelled-more": "Cancelled — nothing saved. Remaining proposed updates also discarded.",
     "everyday.checklist-failed": "Couldn't update: {error}",
     "everyday.delete-photo": "Delete photo",
@@ -1792,6 +1794,8 @@ const LOCALES = {
     "everyday.couldnt-save-create": "No se pudo guardar: {error}\n\nPídeme primero que cree un registro nuevo para {name} y luego podré añadirle cosas.", // needs-review
     "everyday.this-person": "esta persona", // needs-review
     "everyday.cancelled-nothing": "Cancelado — no se guardó nada.", // needs-review
+    "everyday.back-unsaved": "Tienes cambios aquí. Toca primero Guardar o Cancelar.", // needs-review
+    "everyday.back-busy": "Todavía en curso. Espera un momento.", // needs-review
     "everyday.cancelled-more": "Cancelado — no se guardó nada. También se descartaron los demás cambios propuestos.", // needs-review
     "everyday.checklist-failed": "No se pudo actualizar: {error}", // needs-review
     "everyday.delete-photo": "Eliminar foto", // needs-review
@@ -2718,6 +2722,8 @@ const LOCALES = {
     "everyday.couldnt-save-create": "Impossible d'enregistrer : {error}\n\nDemandez-moi d'abord de créer un nouvel enregistrement pour {name}, puis je pourrai y ajouter des informations.", // needs-review
     "everyday.this-person": "cette personne", // needs-review
     "everyday.cancelled-nothing": "Annulé — rien n'a été enregistré.", // needs-review
+    "everyday.back-unsaved": "Vous avez des modifications ici. Touchez d'abord Enregistrer ou Annuler.", // needs-review
+    "everyday.back-busy": "Encore en cours. Patientez un instant.", // needs-review
     "everyday.cancelled-more": "Annulé — rien n'a été enregistré. Les autres modifications proposées ont aussi été abandonnées.", // needs-review
     "everyday.checklist-failed": "Impossible de mettre à jour : {error}", // needs-review
     "everyday.delete-photo": "Supprimer la photo", // needs-review
@@ -3644,6 +3650,8 @@ const LOCALES = {
     "everyday.couldnt-save-create": "सेव नहीं हो सका: {error}\n\nपहले मुझसे {name} के लिए नया रिकॉर्ड बनाने को कहें, फिर उसमें जानकारी जोड़ी जा सकेगी।", // needs-review
     "everyday.this-person": "इस व्यक्ति", // needs-review
     "everyday.cancelled-nothing": "रद्द — कुछ भी सेव नहीं हुआ।", // needs-review
+    "everyday.back-unsaved": "यहाँ आपके बदलाव हैं। पहले सेव करें या रद्द करें पर टैप करें।", // needs-review
+    "everyday.back-busy": "अभी काम चल रहा है। थोड़ा इंतज़ार करें।", // needs-review
     "everyday.cancelled-more": "रद्द — कुछ भी सेव नहीं हुआ। बाकी सुझाए गए बदलाव भी हटा दिए गए।", // needs-review
     "everyday.checklist-failed": "अपडेट नहीं हो सका: {error}", // needs-review
     "everyday.delete-photo": "फ़ोटो हटाएँ", // needs-review
