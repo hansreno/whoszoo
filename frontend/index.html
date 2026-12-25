@@ -11,9 +11,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0a0f1e">
-  <link rel="stylesheet" href="style.css?v=1.9.22">
+  <link rel="stylesheet" href="style.css?v=1.9.23">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="locales.js?v=1.9.22"></script>
+  <script src="locales.js?v=1.9.23"></script>
 </head>
 <body>
 
@@ -64,7 +64,7 @@
                and on iOS (v1.9.6), where it shows the manual Share → Add to
                Home Screen steps because iOS has no install-prompt API. -->
           <button id="panel-install" class="settings-action-row" style="display:none;">Install to home screen <span class="settings-action-chevron">→</span></button>
-          <a href="help.html?from=settings&amp;v=1.9.22" class="settings-action-row"><span data-i18n="settings.btn-help">Help &amp; docs</span> <span class="settings-action-chevron">→</span></a>
+          <a href="help.html?from=settings&amp;v=1.9.23" class="settings-action-row"><span data-i18n="settings.btn-help">Help &amp; docs</span> <span class="settings-action-chevron">→</span></a>
           <!-- Shares the PRODUCT page, never this install. Every user runs their
                own copy at their own URL, so the only thing they can otherwise
                hand someone is their address bar — i.e. the login page to their
@@ -179,7 +179,7 @@
           <div class="installer-link-sub" data-i18n="install.get-sub">whoszoo.app — setup wizard, install guide, and how it works</div>
         </a>
       </div>
-      <a id="settings-help-link" href="help.html?from=app&amp;v=1.9.22" class="settings-help-link" style="margin-top:16px" data-i18n="setup.link-how">How does this work? →</a>
+      <a id="settings-help-link" href="help.html?from=app&amp;v=1.9.23" class="settings-help-link" style="margin-top:16px" data-i18n="setup.link-how">How does this work? →</a>
     </div>
   </div>
 
@@ -204,13 +204,40 @@
         <div class="header-right">
           <button id="cls-btn" class="icon-btn" data-i18n-title="tooltip.cls-btn" data-i18n-aria="tooltip.cls-btn">↺</button>
           <button id="copy-chat-btn" class="icon-btn" data-i18n-title="tooltip.copy-chat" data-i18n-aria="tooltip.copy-chat">📋</button>
-          <button id="settings-btn" class="icon-btn" data-i18n-title="tooltip.settings" data-i18n-aria="tooltip.settings">⚙</button>
+          <button id="menu-btn" class="icon-btn" aria-expanded="false" aria-controls="app-menu" data-i18n-title="menu.title" data-i18n-aria="menu.title">☰</button>
         </div>
       </div>
       <div class="header-controls">
         <button id="model-btn" class="model-btn haiku" data-i18n-title="tooltip.model-btn">Quick</button>
         <span id="cache-badge" class="cache-badge hidden"></span>
         <button id="archive-btn" class="archive-btn" data-i18n-title="tooltip.archive-btn">📦 Archive</button>
+      </div>
+      <div id="app-menu" class="app-menu hidden">
+        <div data-page="main">
+          <button class="menu-item" data-menu-cmd="/browse people"><span class="menu-icon" aria-hidden="true">👤</span><span class="menu-label" data-i18n="menu.people"></span></button>
+          <button class="menu-item" data-menu-cmd="/browse open loops"><span class="menu-icon" aria-hidden="true">📌</span><span class="menu-label" data-i18n="menu.loops"></span></button>
+          <button class="menu-item" data-menu-page="journal"><span class="menu-icon" aria-hidden="true">📖</span><span class="menu-label" data-i18n="menu.journal"></span><span class="menu-more" aria-hidden="true">›</span></button>
+          <button class="menu-item" data-menu-cmd="/recall"><span class="menu-icon" aria-hidden="true">🔐</span><span class="menu-label" data-i18n="menu.vault"></span></button>
+          <button class="menu-item" data-menu-page="clean"><span class="menu-icon" aria-hidden="true">🧹</span><span class="menu-label" data-i18n="menu.clean"></span><span class="menu-more" aria-hidden="true">›</span></button>
+          <button class="menu-item" data-menu-cmd="/transfer"><span class="menu-icon" aria-hidden="true">📲</span><span class="menu-label" data-i18n="menu.transfer"></span></button>
+          <div class="menu-divider"></div>
+          <button id="settings-btn" class="menu-item"><span class="menu-icon" aria-hidden="true">⚙</span><span class="menu-label" data-i18n="settings.title"></span></button>
+          <button class="menu-item" data-menu-cmd="/help"><span class="menu-icon" aria-hidden="true">?</span><span class="menu-label" data-i18n="menu.help"></span></button>
+        </div>
+        <div data-page="journal" class="hidden">
+          <button class="menu-item menu-back" data-menu-page="main"><span class="menu-icon" aria-hidden="true">‹</span><span class="menu-label" data-i18n="menu.journal"></span></button>
+          <button class="menu-item" data-menu-prefill="/journal "><span class="menu-icon" aria-hidden="true">✏️</span><span class="menu-label" data-i18n="menu.journal-write"></span><span class="cmd-cost cost-chat">$</span></button>
+          <button class="menu-item" data-menu-cmd="/browse reflections"><span class="menu-icon" aria-hidden="true">📚</span><span class="menu-label" data-i18n="menu.journal-past"></span></button>
+          <div class="cmd-legend" data-i18n="cmd.cost-legend"></div>
+        </div>
+        <div data-page="clean" class="hidden">
+          <button class="menu-item menu-back" data-menu-page="main"><span class="menu-icon" aria-hidden="true">‹</span><span class="menu-label" data-i18n="menu.clean"></span></button>
+          <button class="menu-item" data-menu-cmd="/audit"><span class="menu-icon" aria-hidden="true">🔎</span><span class="menu-label" data-i18n="menu.clean-check"></span></button>
+          <button class="menu-item" data-menu-cmd="/archive-review"><span class="menu-icon" aria-hidden="true">📦</span><span class="menu-label" data-i18n="menu.clean-archive"></span><span class="cmd-cost cost-haiku">¢</span></button>
+          <button class="menu-item" data-menu-cmd="/compact-review"><span class="menu-icon" aria-hidden="true">✂️</span><span class="menu-label" data-i18n="menu.clean-shorten"></span><span class="cmd-cost cost-haiku">¢</span></button>
+          <button class="menu-item" data-menu-cmd="/deep-review"><span class="menu-icon" aria-hidden="true">🔐</span><span class="menu-label" data-i18n="menu.clean-vault"></span><span class="cmd-cost cost-haiku">¢</span></button>
+          <div class="cmd-legend" data-i18n="cmd.cost-legend"></div>
+        </div>
       </div>
     </div>
 
@@ -535,7 +562,7 @@
     <button id="photo-lightbox-next" class="photo-lightbox-nav photo-lightbox-next" data-i18n-aria="tooltip.photo-next">&#x203a;</button>
   </div>
 
-  <script src="voice-logic.js?v=1.9.22"></script>
-  <script src="app.js?v=1.9.22"></script>
+  <script src="voice-logic.js?v=1.9.23"></script>
+  <script src="app.js?v=1.9.23"></script>
 </body>
 </html>

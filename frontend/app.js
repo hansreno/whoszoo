@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.22
-const APP_VERSION = "1.9.22";
+// WhosZoo — Frontend App v1.9.23
+const APP_VERSION = "1.9.23";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -144,6 +144,8 @@ const messagesEl      = document.getElementById("messages");
 const inputEl         = document.getElementById("input");
 const sendBtn         = document.getElementById("send-btn");
 const settingsBtn     = document.getElementById("settings-btn");
+const menuBtn         = document.getElementById("menu-btn");
+const appMenu         = document.getElementById("app-menu");
 const clsBtn          = document.getElementById("cls-btn");
 const copyChatBtn     = document.getElementById("copy-chat-btn");
 const settingsUrl             = document.getElementById("settings-url");
@@ -554,6 +556,22 @@ function pruneSinceCard() {
   if (card && !card.querySelector(".since-row")) card.remove();
 }
 
+// Headings of the loops that are closed. The first Status line counts, the
+// same rule checkDailyBrief() uses; no Status line means open.
+function closedLoopTitles(text) {
+  const closed = new Set();
+  let title = null;
+  for (const line of text.split(/\r?\n/)) {
+    const h = line.match(/^##\s+(.+)/);
+    if (h) { title = h[1].trim(); continue; }
+    const st = title && line.match(/^[-–]\s+Status:\s*(.+)/i);
+    if (!st) continue;
+    if (/^(closed|resolved)$/i.test(st[1].trim())) closed.add(title);
+    title = null;
+  }
+  return closed;
+}
+
 async function checkDailyBrief() {
   try {
     const today = new Date().toLocaleDateString("en-CA");
@@ -922,6 +940,7 @@ function offerJournalDraftRestore() {
 
 function lockApp() {
   session = null;
+  closeAppMenu();
   _loginInProgress = false;
   _sessionStarting = false;
   sessionStorage.removeItem(SESSION_KEY);
@@ -1573,6 +1592,59 @@ copyChatBtn.addEventListener("click", () => {
     if (text) lines.push(`${role}: ${text}`);
   });
   navigator.clipboard.writeText(lines.join("\n\n")).then(() => showToast(t("toast.conversation-copied"))).catch(() => showToast(t("toast.copy-failed")));
+});
+
+// ---- ☰ menu ----
+// A short list for people who don't know the / commands. Every item runs the
+// same command a user could type (data-menu-cmd), opens a second list
+// (data-menu-page), or prepares a command to finish typing (data-menu-prefill).
+function showMenuPage(page) {
+  appMenu.querySelectorAll("[data-page]").forEach((el) => el.classList.toggle("hidden", el.dataset.page !== page));
+  appMenu.scrollTop = 0;
+  appMenu.querySelector(`[data-page="${page}"] button`).focus();
+}
+
+function openAppMenu() {
+  hideCmdSuggestions();
+  appMenu.classList.remove("hidden");
+  menuBtn.setAttribute("aria-expanded", "true");
+  showMenuPage("main");
+}
+
+function closeAppMenu() {
+  appMenu.classList.add("hidden");
+  menuBtn.setAttribute("aria-expanded", "false");
+}
+
+menuBtn.addEventListener("click", () => {
+  if (appMenu.classList.contains("hidden")) openAppMenu();
+  else closeAppMenu();
+});
+
+appMenu.addEventListener("click", (e) => {
+  const item = e.target.closest(".menu-item");
+  if (!item) return;
+  const { menuCmd, menuPage, menuPrefill } = item.dataset;
+  if (menuPage) { showMenuPage(menuPage); return; }
+  closeAppMenu();
+  if (menuPrefill) {
+    if (!inputEl.value.startsWith(menuPrefill)) inputEl.value = menuPrefill + inputEl.value;
+    inputEl.focus();
+    inputEl.setSelectionRange(inputEl.value.length, inputEl.value.length);
+    inputEl.dispatchEvent(new Event("input"));
+  } else if (menuCmd) {
+    // Commands clear the input box as they start; put a half-typed message back.
+    const draft = inputEl.value;
+    sendMessage(menuCmd);
+    if (draft) { inputEl.value = draft; inputEl.dispatchEvent(new Event("input")); }
+  }
+});
+
+document.addEventListener("pointerdown", (e) => {
+  if (!appMenu.classList.contains("hidden") && !e.target.closest("#app-menu, #menu-btn")) closeAppMenu();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !appMenu.classList.contains("hidden")) { closeAppMenu(); menuBtn.focus(); }
 });
 
 settingsBtn.addEventListener("click", () => {
@@ -2414,8 +2486,7 @@ async function sendMessage(text, brief = false, silent = false) {
     const fileMap = { people: "people.md", loops: "loops.md", reflections: "reflections.md", fragments: "fragments.md" };
     const targetFile = fileArg ? fileMap[fileArg.toLowerCase()] : null;
     const label = [targetFile || t("tidy.label-all-files"), isDeep ? t("tidy.label-deep") : "", context ? `"${context}"` : ""].filter(Boolean).join(" · ");
-    appendMessage("system", t("tidy.analyzing", { label }));
-    runArchiveReview(targetFile, isDeep, context);
+    startReview("archive", t("tidy.analyzing", { label }), () => runArchiveReview(targetFile, isDeep, context));
     return;
   }
 
@@ -2441,8 +2512,7 @@ async function sendMessage(text, brief = false, silent = false) {
     const fileArg = deepReviewMatch[1];
     const context = deepReviewMatch[2] || null;
     const label = [fileArg ? `archive_${fileArg}` : t("tidy.label-all-archive"), context ? `"${context}"` : ""].filter(Boolean).join(" · ");
-    appendMessage("system", t("tidy.analyzing-cold", { label }));
-    runDeepReview(fileArg || null, context);
+    startReview("deep", t("tidy.analyzing-cold", { label }), () => runDeepReview(fileArg || null, context));
     return;
   }
 
@@ -2680,7 +2750,9 @@ async function sendMessage(text, brief = false, silent = false) {
   }
 
   // /browse [cold|archive?] [file] — list all section headers from one memory file (no tokens)
-  const browseMatch = userText.trim().match(/^\/?browse\s+(cold\s+|archive\s+)?(people|loops|reflections|fragments)$/i);
+  // "/browse open loops" (the ☰ menu's Open loops) leaves out the closed ones.
+  const openLoopsOnly = /^\/?browse\s+open\s+loops$/i.test(userText.trim());
+  const browseMatch = (openLoopsOnly ? "/browse loops" : userText.trim()).match(/^\/?browse\s+(cold\s+|archive\s+)?(people|loops|reflections|fragments)$/i);
   if (browseMatch) {
     inputEl.value = "";
     inputEl.style.height = "auto";
@@ -2699,9 +2771,16 @@ async function sendMessage(text, brief = false, silent = false) {
       const res = await api(`/browseFile?filename=${encodeURIComponent(filename)}`, "GET");
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "Browse failed");
-      const items = data.sections || data.headers.map(h => ({ title: h, tokLabel: null }));
+      let items = data.sections || data.headers.map(h => ({ title: h, tokLabel: null }));
+      if (openLoopsOnly) {
+        const file = await api("/getMemoryFile?filename=loops.md", "GET");
+        if (!file.ok) throw new Error("Browse failed");
+        const closed = closedLoopTitles(await file.text());
+        items = items.filter(it => !closed.has(it.title.trim()));
+        if (!items.length) { msgEl.textContent = t("menu.loops-none"); return; }
+      }
       if (!items.length) { msgEl.textContent = t("tidy.browse-empty", { tier: tierLabel, file: fileType }); return; }
-      msgEl.textContent = t(items.length === 1 ? "tidy.browse-count-one" : "tidy.browse-count-many", { tier: tierLabel, file: fileType, n: items.length });
+      msgEl.textContent = openLoopsOnly ? `${t("menu.loops")} — ${items.length}` : t(items.length === 1 ? "tidy.browse-count-one" : "tidy.browse-count-many", { tier: tierLabel, file: fileType, n: items.length });
 
       const listEl = document.createElement("div");
       listEl.className = "browse-list";
@@ -2866,8 +2945,7 @@ async function sendMessage(text, brief = false, silent = false) {
     const fileMap = { people: "people.md", loops: "loops.md", reflections: "reflections.md", fragments: "fragments.md" };
     const fileArg = compactReviewMatch[1];
     const targetFile = fileArg ? fileMap[fileArg.toLowerCase()] : null;
-    appendMessage("system", t("tidy.scanning-verbose", { file: targetFile || t("tidy.label-all-files") }));
-    runCompactReview(targetFile);
+    startReview("compact", t("tidy.scanning-verbose", { file: targetFile || t("tidy.label-all-files") }), () => runCompactReview(targetFile));
     return;
   }
 
@@ -5932,6 +6010,16 @@ function _relativeTimeFrom(ts) {
 }
 
 // ---- Archive Review ----
+// The three reviews cost money and take a while. A second tap or command while
+// one is still working must not run, and charge for, the same review again.
+const _reviewsRunning = new Set();
+async function startReview(name, message, run) {
+  if (_reviewsRunning.has(name)) { appendMessage("system", t("tidy.review-running")); return; }
+  _reviewsRunning.add(name);
+  appendMessage("system", message);
+  try { await run(); } finally { _reviewsRunning.delete(name); }
+}
+
 async function runArchiveReview(targetFile, deep = false, context = null) {
   try {
     const payload = {};
@@ -8403,7 +8491,7 @@ function convListen() {
   // still feeling responsive on short utterances.
   //
   // The `dispatched` latch (inside VoiceLogic.createPendingFinals) protects
-  // against post-stop() queue drains (the "how" + "how old is Marcy"
+  // against post-stop() queue drains (the "how" + "how old is Nadia"
   // double-dispatch bug); once we send, any further finals from this
   // recognition object are ignored.
   const pending = VoiceLogic.createPendingFinals();

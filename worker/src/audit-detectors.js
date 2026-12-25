@@ -305,7 +305,7 @@ function _cleanName(s) {
 //   - exactly one differing token (so the rest of the name matches identically)
 //   - the differing token has edit distance 1-2
 //   - distance 2 requires both differing tokens ≥ 5 chars (avoids
-//     "Max Reno" vs "Maya Reno" — coincidental short-name collisions)
+//     "Max Weller" vs "Maya Weller" — coincidental short-name collisions)
 //   - distance 1 requires both differing tokens ≥ 4 chars
 // Returns { dist, mismatchIdx } or null.
 function _tokenLevelMismatch(canonicalA, canonicalB) {

@@ -264,6 +264,7 @@ html, body {
 
 /* ---- Chat Screen ---- */
 .chat-header {
+  position: relative; /* anchors the ☰ menu */
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -2451,6 +2452,44 @@ mark { background: rgba(245, 158, 11, 0.28); color: inherit; border-radius: 2px;
   color: var(--text-dim);
   border-top: 1px solid rgba(255,255,255,0.06);
 }
+
+/* ---- ☰ menu ---- */
+.app-menu {
+  position: absolute;
+  top: 56px;
+  right: 12px;
+  z-index: 50;
+  width: min(300px, calc(100vw - 24px));
+  max-height: calc(100vh - 140px);
+  max-height: calc(100dvh - 140px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--surface2);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+.menu-item:hover, .menu-item:focus-visible { background: var(--surface2); }
+.menu-icon { width: 22px; text-align: center; flex-shrink: 0; }
+.menu-label { flex: 1; min-width: 0; }
+.menu-more { color: var(--text-dim); font-size: 20px; line-height: 1; }
+.menu-item .cmd-cost { font-size: 14px; }
+.menu-back { color: var(--text-dim); border-bottom: 1px solid var(--surface2); }
+.menu-divider { border-top: 1px solid var(--surface2); margin: 4px 0; }
 
 /* ---- Scrollbar ---- */
 ::-webkit-scrollbar { width: 4px; }

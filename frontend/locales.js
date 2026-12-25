@@ -366,7 +366,6 @@ const LOCALES = {
     "tooltip.deep-badge":      "Vault — tap to browse",
     "tooltip.cls-btn":         "Tap: clear chat (/cls) · Long-press: fresh start (/r)",
     "tooltip.copy-chat":       "Copy conversation",
-    "tooltip.settings":        "Settings",
     "tooltip.model-btn":       "Tap to switch model",
     "tooltip.archive-btn":     "Tap to include archive files in chat and search",
     "archive.label.off":       "📦 Archive: OFF",
@@ -596,6 +595,7 @@ const LOCALES = {
     "tidy.label-all-archive": "all archive files",
     "tidy.label-deep": "deep",
     "tidy.no-archive-candidates": "No archive candidates found.",
+    "tidy.review-running": "Still working on that review. The results will appear here when it is done.",
     "tidy.no-cold-candidates": "No vault candidates found.",
     "tidy.archive-review-failed": "Archive review failed: {error}",
     "tidy.deep-review-failed": "Vault review failed: {error}",
@@ -892,6 +892,21 @@ const LOCALES = {
     "everyday.vault-clear": "clear",
     "everyday.cache-hit": "💾 cheaper",
     "cmd.cost-legend": "¢ costs a few cents at most · $ costs about as much as a chat message",
+    "menu.title": "Menu",
+    "menu.people": "People",
+    "menu.loops": "Open loops",
+    "menu.loops-none": "No open loops right now.",
+    "menu.journal": "Journal",
+    "menu.vault": "Search the vault",
+    "menu.clean": "Clean up memory",
+    "menu.transfer": "Send to my other device",
+    "menu.help": "Help",
+    "menu.journal-write": "Write an entry",
+    "menu.journal-past": "Past entries",
+    "menu.clean-check": "Check for problems",
+    "menu.clean-archive": "Move old records to the archive",
+    "menu.clean-shorten": "Shorten long records",
+    "menu.clean-vault": "Move old records to the vault",
     "everyday.analyzing-verbosity": "Analyzing \"{section}\" for verbosity...",
     "everyday.updates-ready-many": "{n} memory updates ready — reviewing 1 of {n}. Tap Save or tell me what to change.",
     "everyday.update-ready": "Memory update ready — tap Save or tell me what to change.",
@@ -1255,7 +1270,6 @@ const LOCALES = {
     "tooltip.deep-badge":      "Bóveda — toca para explorar", // needs-review
     "tooltip.cls-btn":         "Toca: limpiar chat (/cls) · Mantén: empezar de cero (/r)", // needs-review
     "tooltip.copy-chat":       "Copiar conversación", // needs-review
-    "tooltip.settings":        "Configuración", // needs-review
     "tooltip.model-btn":       "Toca para cambiar modelo", // needs-review
     "tooltip.archive-btn":     "Toca para incluir archivos del archivo en el chat y búsqueda", // needs-review
     "archive.label.off":       "📦 Archivo: OFF", // needs-review
@@ -1485,6 +1499,7 @@ const LOCALES = {
     "tidy.label-all-archive": "todos los archivos archivados", // needs-review
     "tidy.label-deep": "a fondo", // needs-review
     "tidy.no-archive-candidates": "No se encontraron registros para archivar.", // needs-review
+    "tidy.review-running": "Esa revisión sigue en marcha. Los resultados aparecerán aquí cuando termine.", // needs-review
     "tidy.no-cold-candidates": "No se encontraron registros para la bóveda.", // needs-review
     "tidy.archive-review-failed": "La revisión del archivo falló: {error}", // needs-review
     "tidy.deep-review-failed": "La revisión de la bóveda falló: {error}", // needs-review
@@ -1781,6 +1796,21 @@ const LOCALES = {
     "everyday.vault-clear": "quitar", // needs-review
     "everyday.cache-hit": "💾 más barato", // needs-review
     "cmd.cost-legend": "¢ cuesta unos pocos céntimos como máximo · $ cuesta más o menos lo que un mensaje del chat", // needs-review
+    "menu.title": "Menú", // needs-review
+    "menu.people": "Personas", // needs-review
+    "menu.loops": "Tareas pendientes", // needs-review
+    "menu.loops-none": "No hay tareas pendientes ahora mismo.", // needs-review
+    "menu.journal": "Diario", // needs-review
+    "menu.vault": "Buscar en la bóveda", // needs-review
+    "menu.clean": "Ordenar la memoria", // needs-review
+    "menu.transfer": "Enviar a mi otro dispositivo", // needs-review
+    "menu.help": "Ayuda", // needs-review
+    "menu.journal-write": "Escribir una entrada", // needs-review
+    "menu.journal-past": "Entradas anteriores", // needs-review
+    "menu.clean-check": "Buscar problemas", // needs-review
+    "menu.clean-archive": "Mover registros antiguos al archivo", // needs-review
+    "menu.clean-shorten": "Acortar registros largos", // needs-review
+    "menu.clean-vault": "Mover registros antiguos a la bóveda", // needs-review
     "everyday.analyzing-verbosity": "Analizando si «{section}» es demasiado extenso...", // needs-review
     "everyday.updates-ready-many": "{n} cambios de memoria listos — revisando 1 de {n}. Toca Guardar o dime qué cambiar.", // needs-review
     "everyday.update-ready": "Cambio de memoria listo — toca Guardar o dime qué cambiar.", // needs-review
@@ -2144,7 +2174,6 @@ const LOCALES = {
     "tooltip.deep-badge":      "Coffre-fort — appuyez pour parcourir", // needs-review
     "tooltip.cls-btn":         "Appuyer : effacer le chat (/cls) · Maintenir : repartir à zéro (/r)", // needs-review
     "tooltip.copy-chat":       "Copier la conversation", // needs-review
-    "tooltip.settings":        "Paramètres", // needs-review
     "tooltip.model-btn":       "Appuyez pour changer de modèle", // needs-review
     "tooltip.archive-btn":     "Appuyez pour inclure les fichiers d'archive dans le chat et la recherche", // needs-review
     "archive.label.off":       "📦 Archive : OFF", // needs-review
@@ -2374,6 +2403,7 @@ const LOCALES = {
     "tidy.label-all-archive": "tous les fichiers d'archive", // needs-review
     "tidy.label-deep": "approfondi", // needs-review
     "tidy.no-archive-candidates": "Aucun enregistrement à archiver.", // needs-review
+    "tidy.review-running": "Cette analyse est encore en cours. Les résultats apparaîtront ici une fois terminée.", // needs-review
     "tidy.no-cold-candidates": "Aucun enregistrement à passer au coffre-fort.", // needs-review
     "tidy.archive-review-failed": "La révision de l'archive a échoué : {error}", // needs-review
     "tidy.deep-review-failed": "La révision du coffre-fort a échoué : {error}", // needs-review
@@ -2670,6 +2700,21 @@ const LOCALES = {
     "everyday.vault-clear": "retirer", // needs-review
     "everyday.cache-hit": "💾 moins cher", // needs-review
     "cmd.cost-legend": "¢ coûte quelques centimes au plus · $ coûte à peu près un message de discussion", // needs-review
+    "menu.title": "Menu", // needs-review
+    "menu.people": "Personnes", // needs-review
+    "menu.loops": "Boucles ouvertes", // needs-review
+    "menu.loops-none": "Aucune boucle ouverte pour le moment.", // needs-review
+    "menu.journal": "Journal", // needs-review
+    "menu.vault": "Chercher dans le coffre-fort", // needs-review
+    "menu.clean": "Ranger la mémoire", // needs-review
+    "menu.transfer": "Envoyer vers mon autre appareil", // needs-review
+    "menu.help": "Aide", // needs-review
+    "menu.journal-write": "Écrire une entrée", // needs-review
+    "menu.journal-past": "Entrées précédentes", // needs-review
+    "menu.clean-check": "Rechercher des problèmes", // needs-review
+    "menu.clean-archive": "Déplacer les anciennes fiches vers les archives", // needs-review
+    "menu.clean-shorten": "Raccourcir les fiches longues", // needs-review
+    "menu.clean-vault": "Déplacer les anciennes fiches vers le coffre-fort", // needs-review
     "everyday.analyzing-verbosity": "Analyse de la longueur de « {section} »...", // needs-review
     "everyday.updates-ready-many": "{n} modifications de mémoire prêtes — 1 sur {n} en cours de relecture. Touchez Enregistrer ou dites-moi quoi changer.", // needs-review
     "everyday.update-ready": "Modification de mémoire prête — touchez Enregistrer ou dites-moi quoi changer.", // needs-review
@@ -3033,7 +3078,6 @@ const LOCALES = {
     "tooltip.deep-badge":      "तिजोरी — ब्राउज़ करने के लिए टैप करें", // needs-review
     "tooltip.cls-btn":         "टैप: chat साफ करें (/cls) · लंबा दबाएँ: नई शुरुआत (/r)", // needs-review
     "tooltip.copy-chat":       "बातचीत कॉपी करें", // needs-review
-    "tooltip.settings":        "सेटिंग्स", // needs-review
     "tooltip.model-btn":       "मॉडल बदलने के लिए टैप करें", // needs-review
     "tooltip.archive-btn":     "chat और खोज में आर्काइव फ़ाइलें शामिल करने के लिए टैप करें", // needs-review
     "archive.label.off":       "📦 आर्काइव: बंद", // needs-review
@@ -3263,6 +3307,7 @@ const LOCALES = {
     "tidy.label-all-archive": "सभी आर्काइव फ़ाइलें", // needs-review
     "tidy.label-deep": "गहराई से", // needs-review
     "tidy.no-archive-candidates": "आर्काइव करने लायक कोई रिकॉर्ड नहीं मिला।", // needs-review
+    "tidy.review-running": "यह समीक्षा अभी चल रही है। पूरी होने पर नतीजे यहीं दिखेंगे।", // needs-review
     "tidy.no-cold-candidates": "तिजोरी के लायक कोई रिकॉर्ड नहीं मिला।", // needs-review
     "tidy.archive-review-failed": "आर्काइव समीक्षा नहीं हो सकी: {error}", // needs-review
     "tidy.deep-review-failed": "तिजोरी समीक्षा नहीं हो सकी: {error}", // needs-review
@@ -3559,6 +3604,21 @@ const LOCALES = {
     "everyday.vault-clear": "हटाएँ", // needs-review
     "everyday.cache-hit": "💾 सस्ता", // needs-review
     "cmd.cost-legend": "¢ ज़्यादा से ज़्यादा कुछ सेंट · $ लगभग एक चैट संदेश जितना", // needs-review
+    "menu.title": "मेनू", // needs-review
+    "menu.people": "लोग", // needs-review
+    "menu.loops": "खुले काम", // needs-review
+    "menu.loops-none": "अभी कोई खुला काम नहीं है।", // needs-review
+    "menu.journal": "डायरी", // needs-review
+    "menu.vault": "तिजोरी में खोजें", // needs-review
+    "menu.clean": "मेमोरी साफ़ करें", // needs-review
+    "menu.transfer": "मेरे दूसरे डिवाइस पर भेजें", // needs-review
+    "menu.help": "मदद", // needs-review
+    "menu.journal-write": "नई प्रविष्टि लिखें", // needs-review
+    "menu.journal-past": "पिछली प्रविष्टियाँ", // needs-review
+    "menu.clean-check": "समस्याएँ जाँचें", // needs-review
+    "menu.clean-archive": "पुराने रिकॉर्ड आर्काइव में ले जाएँ", // needs-review
+    "menu.clean-shorten": "लंबे रिकॉर्ड छोटे करें", // needs-review
+    "menu.clean-vault": "पुराने रिकॉर्ड तिजोरी में ले जाएँ", // needs-review
     "everyday.analyzing-verbosity": "\"{section}\" कितना लंबा है, यह जाँचा जा रहा है...", // needs-review
     "everyday.updates-ready-many": "मेमोरी के {n} बदलाव तैयार — {n} में से 1 देखा जा रहा है। सेव करें दबाएँ या बताएँ क्या बदलना है।", // needs-review
     "everyday.update-ready": "मेमोरी का बदलाव तैयार — सेव करें दबाएँ या बताएँ क्या बदलना है।", // needs-review

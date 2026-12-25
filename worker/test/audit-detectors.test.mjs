@@ -112,7 +112,7 @@ test("detectFormatViolations does NOT flag fragments without a date prefix", () 
 test("detectFormatViolations accepts permissive name shapes for people.md", () => {
   const md = [
     "## Karl Slade",          // OK: 2 caps
-    "## Marcy",                // OK: 1 cap
+    "## Nadia",                // OK: 1 cap
     "## Karl Slade Jr.",       // OK: 3 tokens
     "## broken header",        // FAIL: lowercase
     "## 2026-01-01 – wrong",   // FAIL: dated header in people file
@@ -209,8 +209,8 @@ test("signatureFor builds stable strings per category", () => {
     "loops.md:2026-01-01 – ship:stale-due",
   );
   assert.equal(
-    signatureFor({ category: "near-duplicates", pair: ["Ali Wilkinson", "Ali Reno"] }),
-    "near-duplicates:ali reno|ali wilkinson",
+    signatureFor({ category: "near-duplicates", pair: ["Ana Winslow", "Ana Weller"] }),
+    "near-duplicates:ana weller|ana winslow",
   );
   assert.equal(
     signatureFor({ category: "name-mismatches", pair: ["Aviad Phillip", "Aviad Philipp"] }),
@@ -231,9 +231,9 @@ test("pruneIgnored drops signatures whose target section is gone", () => {
   const ignored = [
     { signature: "people.md:karl slade:U+1D12F", category: "broken-characters", addedAt: 1 },
     { signature: "people.md:gone person:U+1D12F", category: "broken-characters", addedAt: 2 },
-    { signature: "near-duplicates:ali reno|ali wilkinson", category: "near-duplicates", addedAt: 3 },
+    { signature: "near-duplicates:ana weller|ana winslow", category: "near-duplicates", addedAt: 3 },
   ];
-  const existing = new Set(["people.md:karl slade", "people.md:ali wilkinson", "people.md:ali reno"]);
+  const existing = new Set(["people.md:karl slade", "people.md:ana winslow", "people.md:ana weller"]);
   const { kept, pruned } = pruneIgnored(ignored, existing);
   assert.equal(kept.length, 2);
   assert.equal(pruned.length, 1);
@@ -242,9 +242,9 @@ test("pruneIgnored drops signatures whose target section is gone", () => {
 
 test("pruneIgnored keeps near-duplicate pairs only when BOTH sides still exist", () => {
   const ignored = [
-    { signature: "near-duplicates:ali reno|ali wilkinson", category: "near-duplicates", addedAt: 1 },
+    { signature: "near-duplicates:ana weller|ana winslow", category: "near-duplicates", addedAt: 1 },
   ];
-  const existing = new Set(["people.md:ali reno"]);  // ali wilkinson missing
+  const existing = new Set(["people.md:ana weller"]);  // ana winslow missing
   const { kept, pruned } = pruneIgnored(ignored, existing);
   assert.equal(kept.length, 0);
   assert.equal(pruned.length, 1);
@@ -458,17 +458,17 @@ test("detectNameMismatches strips trailing periods so 'Steve Thurber' = 'Steve T
   assert.deepEqual(detectNameMismatches(fileObjs), []);
 });
 
-test("detectNameMismatches does NOT flag short-token coincidental collisions (Max Reno / Maya Reno)", () => {
+test("detectNameMismatches does NOT flag short-token coincidental collisions (Max Weller / Maya Weller)", () => {
   // Same surname but distance-2 difference in a 3- or 4-char first name —
   // very likely two different people, not a typo of one. Reject.
   const fileObjs = [
-    { name: "people.md", content: "## Max Reno\n– Tags: family" },
-    { name: "people.md", content: "## Maya Reno\n– Tags: family" },
+    { name: "people.md", content: "## Max Weller\n– Tags: family" },
+    { name: "people.md", content: "## Maya Weller\n– Tags: family" },
   ];
   // (Use distinct files to avoid same-record-skip path)
   const fileObjs2 = [
-    { name: "people.md", content: "## Max Reno\n– Tags: family" },
-    { name: "fragments.md", content: "## Notes\nMaya Reno called." },
+    { name: "people.md", content: "## Max Weller\n– Tags: family" },
+    { name: "fragments.md", content: "## Notes\nMaya Weller called." },
   ];
   assert.deepEqual(detectNameMismatches(fileObjs2), []);
 });
