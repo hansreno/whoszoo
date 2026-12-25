@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>WhosWhoZoo — How It Works</title>
   <link rel="icon" href="owl.png">
+  <script src="theme.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -18,8 +19,22 @@
       --green: #22c55e;
       --amber: #f59e0b;
       --red: #ef4444;
+      --purple: #a78bfa;
       --radius: 14px;
       --radius-sm: 8px;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f0e4;
+      --surface: #fffdf8;
+      --surface2: #ebe2d0;
+      --accent: #1d4ed8;
+      --text: #2b2519;
+      --text-dim: #685f4e;
+      --green: #166534;
+      --amber: #9a4505;
+      --red: #b91c1c;
+      --purple: #6d28d9;
     }
 
     html, body {
@@ -269,7 +284,7 @@
         <div class="card-title"><span class="card-icon">📦</span>Archive — your filing cabinet</div>
         <div class="card-desc">Older records you don't need every day but still want accessible. Tap <strong>📦 Archive</strong> once to include archive files in chat and search. Use <strong>/archive-review</strong> to let AI suggest what's ready to move here.</div>
       </div>
-      <div class="card" style="border-left: 3px solid #a78bfa;">
+      <div class="card" style="border-left: 3px solid var(--purple);">
         <div class="card-title"><span class="card-icon">🔐</span>Vault — rarely accessed, never auto-loaded</div>
         <div class="card-desc">Records you want to keep long-term but rarely need. Vault files are <strong>never suggested for cleanup</strong> and are <strong>never loaded automatically</strong> — they only open when you ask. Use <strong>/deep [name]</strong> to move a record here. Run <strong>/recall [name]</strong> to search the vault, or bare <strong>/recall</strong> to browse everything in it.</div>
       </div>
@@ -597,6 +612,11 @@
         <span class="control-icon">☰ ⚙</span>
         <span class="control-label">Settings</span>
         <span class="control-desc">Update your Worker URL, change your passphrase, set up fingerprint unlock, manage API key overrides (Anthropic, ElevenLabs), configure auto-lock timeout, set a daily Anthropic spend cap ($1/$2/$5/$10/Never — default $1/day), choose your display language, toggle Forget voice chats (on by default — clears the conversation when you exit voice mode so the next chat starts fresh; turn off to preserve history across voice sessions), or sign out. Access key is only needed during initial setup or passphrase reset — Settings shows a reminder next to Change passphrase that it can be rotated at whoszoo.app/setup.</span>
+      </div>
+      <div class="control-row">
+        <span class="control-icon">🎨</span>
+        <span class="control-label">Appearance</span>
+        <span class="control-desc">Settings → Appearance. Dark is the default. Light gives dark text on a warm paper color. Match my device follows the light or dark setting of your phone or computer. Changes at once, on this device only.</span>
       </div>
       <div class="control-row">
         <span class="control-icon">🌐</span>

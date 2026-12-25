@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>WhosWhoZoo — Comment ça marche</title> <!-- needs-review -->
   <link rel="icon" href="owl.png">
+  <script src="theme.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -18,8 +19,22 @@
       --green: #22c55e;
       --amber: #f59e0b;
       --red: #ef4444;
+      --purple: #a78bfa;
       --radius: 14px;
       --radius-sm: 8px;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f0e4;
+      --surface: #fffdf8;
+      --surface2: #ebe2d0;
+      --accent: #1d4ed8;
+      --text: #2b2519;
+      --text-dim: #685f4e;
+      --green: #166534;
+      --amber: #9a4505;
+      --red: #b91c1c;
+      --purple: #6d28d9;
     }
 
     html, body {
@@ -279,7 +294,7 @@
         <div class="card-title"><span class="card-icon">📦</span>Archives — votre classeur</div> <!-- needs-review -->
         <div class="card-desc">Les anciens enregistrements dont vous n'avez pas besoin chaque jour mais auxquels vous souhaitez toujours accéder. Appuyez une fois sur <strong>📦 Archives</strong> pour inclure les fichiers d'archives dans le chat et la recherche. Utilisez <strong>/archive-review</strong> pour laisser l'IA suggérer ce qui est prêt à y être déplacé.</div> <!-- needs-review -->
       </div>
-      <div class="card" style="border-left: 3px solid #a78bfa;">
+      <div class="card" style="border-left: 3px solid var(--purple);">
         <div class="card-title"><span class="card-icon">🔐</span>Coffre-fort — rarement consulté, jamais chargé automatiquement</div> <!-- needs-review -->
         <div class="card-desc">Les enregistrements que vous souhaitez conserver à long terme mais dont vous avez rarement besoin. Les fichiers du coffre-fort ne sont <strong>jamais suggérés pour le nettoyage</strong> et ne sont <strong>jamais chargés automatiquement</strong> — ils ne s'ouvrent que lorsque vous le demandez. Utilisez <strong>/deep [nom]</strong> pour y déplacer un enregistrement. Lancez <strong>/recall [nom]</strong> pour rechercher dans le coffre-fort, ou <strong>/recall</strong> seul pour parcourir tout ce qu'il contient.</div> <!-- needs-review -->
       </div>
@@ -607,6 +622,11 @@
         <span class="control-icon">☰ ⚙</span>
         <span class="control-label">Paramètres</span> <!-- needs-review -->
         <span class="control-desc">Mettez à jour votre URL Worker, changez votre mot de passe, configurez le déverrouillage par empreinte digitale, gérez les remplacements de clés API (Anthropic, ElevenLabs), configurez le verrouillage automatique, définissez un plafond de dépenses Anthropic quotidien ($1/$2/$5/$10/Jamais — par défaut $1/jour), choisissez votre langue d'affichage, activez ou désactivez Oublier les échanges vocaux (activé par défaut — efface la conversation à la sortie du mode vocal pour que la suivante reparte à zéro ; désactivez-le pour conserver l'historique entre les sessions vocales), ou déconnectez-vous. La clé d'accès n'est nécessaire que lors de la configuration initiale ou de la réinitialisation du mot de passe — Paramètres affiche un rappel à côté de Changer le mot de passe indiquant qu'elle peut être renouvelée sur whoszoo.app/setup.</span> <!-- needs-review -->
+      </div>
+      <div class="control-row">
+        <span class="control-icon">🎨</span>
+        <span class="control-label">Apparence</span>
+        <span class="control-desc">Paramètres → Apparence. Sombre est le réglage par défaut. Clair affiche un texte foncé sur une couleur papier chaude. Comme mon appareil suit le mode clair ou sombre de votre téléphone ou ordinateur. Le changement est immédiat et ne concerne que cet appareil.</span> <!-- needs-review -->
       </div>
       <div class="control-row">
         <span class="control-icon">🌐</span>

@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.26
-const APP_VERSION = "1.9.26";
+// WhosZoo — Frontend App v1.9.27
+const APP_VERSION = "1.9.27";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -1292,6 +1292,13 @@ panelTokenSaver.value = tokenSaverEnabled() ? "on" : "off";
 panelTokenSaver.addEventListener("change", () => {
   localStorage.setItem(TOKEN_SAVER_KEY, panelTokenSaver.value);
 });
+
+// ---- Appearance ---- (theme.js applied the saved choice before the page was drawn)
+const panelTheme = document.getElementById("panel-theme");
+if (window.whoszooTheme) {
+  panelTheme.value = window.whoszooTheme.get();
+  panelTheme.addEventListener("change", () => window.whoszooTheme.set(panelTheme.value));
+}
 
 // ---- API Key Management ----
 let _apikeyStatusTimers = {};
@@ -2768,7 +2775,7 @@ async function sendMessage(text, brief = false, silent = false) {
     const helpLink = document.createElement("a");
     helpLink.href = helpUrl("app");
     helpLink.textContent = t("help.full-link");
-    helpLink.style.cssText = "display:block;margin-top:8px;color:#a78bfa;font-size:0.85em;";
+    helpLink.style.cssText = "display:block;margin-top:8px;color:var(--violet);font-size:0.85em;";
     helpMsg.appendChild(helpLink);
     return;
   }
@@ -9795,7 +9802,7 @@ function keepFailedRecording(blob) {
     a.href = URL.createObjectURL(blob);
     a.download = `journal-${stamp}.${ext}`;
     a.textContent = t("voice.recording-download");
-    a.style.cssText = "display:block;margin-top:6px;color:#a78bfa;";
+    a.style.cssText = "display:block;margin-top:6px;color:var(--violet);";
     msg.appendChild(a);
   } catch {}
 }

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>WhosWhoZoo — कैसे काम करता है</title> <!-- needs-review -->
   <link rel="icon" href="owl.png">
+  <script src="theme.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -18,8 +19,22 @@
       --green: #22c55e;
       --amber: #f59e0b;
       --red: #ef4444;
+      --purple: #a78bfa;
       --radius: 14px;
       --radius-sm: 8px;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f0e4;
+      --surface: #fffdf8;
+      --surface2: #ebe2d0;
+      --accent: #1d4ed8;
+      --text: #2b2519;
+      --text-dim: #685f4e;
+      --green: #166534;
+      --amber: #9a4505;
+      --red: #b91c1c;
+      --purple: #6d28d9;
     }
 
     html, body {
@@ -280,7 +295,7 @@
         <div class="card-title"><span class="card-icon">📦</span>आर्काइव — आपका फाइल कैबिनेट</div> <!-- needs-review -->
         <div class="card-desc">पुराने रिकॉर्ड जिनकी आपको रोज़ ज़रूरत नहीं लेकिन फिर भी एक्सेस करना चाहते हैं। आर्काइव फाइलों को चैट और सर्च में शामिल करने के लिए <strong>📦 आर्काइव</strong> एक बार टैप करें। AI से सुझाव पाने के लिए <strong>/archive-review</strong> इस्तेमाल करें।</div> <!-- needs-review -->
       </div>
-      <div class="card" style="border-left: 3px solid #a78bfa;">
+      <div class="card" style="border-left: 3px solid var(--purple);">
         <div class="card-title"><span class="card-icon">🔐</span>तिजोरी — कभी-कभार एक्सेस, कभी अपने-आप लोड नहीं होता</div> <!-- needs-review -->
         <div class="card-desc">वे रिकॉर्ड जिन्हें आप दीर्घकालिक रखना चाहते हैं लेकिन शायद ही कभी ज़रूरत पड़ती है। तिजोरी की फाइलें <strong>कभी साफ़ करने के लिए सुझाई नहीं जातीं</strong> और <strong>कभी अपने-आप लोड नहीं होतीं</strong> — तभी खुलती हैं जब आप मांगें। किसी रिकॉर्ड को यहां भेजने के लिए <strong>/deep [नाम]</strong> इस्तेमाल करें। तिजोरी में खोजने के लिए <strong>/recall [नाम]</strong> चलाएं, या सब कुछ देखने के लिए सिर्फ <strong>/recall</strong>।</div> <!-- needs-review -->
       </div>
@@ -608,6 +623,11 @@
         <span class="control-icon">☰ ⚙</span>
         <span class="control-label">सेटिंग्स</span> <!-- needs-review -->
         <span class="control-desc">Worker URL अपडेट करें, पासवर्ड बदलें, फिंगरप्रिंट अनलॉक सेट करें, API कुंजी ओवरराइड प्रबंधित करें (Anthropic, ElevenLabs), ऑटो-लॉक टाइम सेट करें, Anthropic का दैनिक खर्च सीमा तय करें ($1/$2/$5/$10/कभी नहीं — डिफ़ॉल्ट $1/दिन), अपनी डिस्प्ले भाषा चुनें, वॉइस चैट भूलें चालू/बंद करें (डिफ़ॉल्ट रूप से चालू — वॉइस मोड से बाहर निकलने पर बातचीत मिटा देता है ताकि अगली चैट नए सिरे से शुरू हो; वॉइस सेशन के बीच इतिहास सुरक्षित रखने के लिए इसे बंद करें), या साइन आउट करें। Access Key केवल प्रारंभिक सेटअप या पासवर्ड रीसेट के दौरान ज़रूरी है — Settings में पासवर्ड बदलें के पास एक रिमाइंडर दिखता है कि इसे whoszoo.app/setup पर बदला जा सकता है।</span> <!-- needs-review -->
+      </div>
+      <div class="control-row">
+        <span class="control-icon">🎨</span>
+        <span class="control-label">रंग-रूप</span>
+        <span class="control-desc">Settings → रंग-रूप. डिफ़ॉल्ट गहरा है। हल्का में हल्के काग़ज़ी रंग पर गहरा टेक्स्ट दिखता है। मेरे डिवाइस जैसा चुनने पर ऐप आपके फ़ोन या कंप्यूटर की लाइट या डार्क सेटिंग के साथ बदलता है। बदलाव तुरंत होता है, और सिर्फ़ इसी डिवाइस पर।</span> <!-- needs-review -->
       </div>
       <div class="control-row">
         <span class="control-icon">🌐</span>

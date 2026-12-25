@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>WhosWhoZoo — Cómo Funciona</title> <!-- needs-review -->
   <link rel="icon" href="owl.png">
+  <script src="theme.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -18,8 +19,22 @@
       --green: #22c55e;
       --amber: #f59e0b;
       --red: #ef4444;
+      --purple: #a78bfa;
       --radius: 14px;
       --radius-sm: 8px;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f0e4;
+      --surface: #fffdf8;
+      --surface2: #ebe2d0;
+      --accent: #1d4ed8;
+      --text: #2b2519;
+      --text-dim: #685f4e;
+      --green: #166534;
+      --amber: #9a4505;
+      --red: #b91c1c;
+      --purple: #6d28d9;
     }
 
     html, body {
@@ -279,7 +294,7 @@
         <div class="card-title"><span class="card-icon">📦</span>Archivo — tu archivador</div> <!-- needs-review -->
         <div class="card-desc">Registros más antiguos que no necesitas cada día pero a los que aún quieres acceder. Toca <strong>📦 Archivo</strong> una vez para incluir los archivos de archivo en el chat y la búsqueda. Usa <strong>/archive-review</strong> para que la IA sugiera qué está listo para moverse aquí.</div> <!-- needs-review -->
       </div>
-      <div class="card" style="border-left: 3px solid #a78bfa;">
+      <div class="card" style="border-left: 3px solid var(--purple);">
         <div class="card-title"><span class="card-icon">🔐</span>Bóveda — acceso raro, nunca se carga automáticamente</div> <!-- needs-review -->
         <div class="card-desc">Registros que quieres conservar a largo plazo pero que rara vez necesitas. Los archivos de la bóveda <strong>nunca se sugieren para limpieza</strong> y <strong>nunca se cargan automáticamente</strong> — solo se abren cuando lo pides. Usa <strong>/deep [nombre]</strong> para mover un registro aquí. Ejecuta <strong>/recall [nombre]</strong> para buscar en la bóveda, o usa <strong>/recall</strong> solo para explorar todo lo que contiene.</div> <!-- needs-review -->
       </div>
@@ -607,6 +622,11 @@
         <span class="control-icon">☰ ⚙</span>
         <span class="control-label">Configuración</span> <!-- needs-review -->
         <span class="control-desc">Actualiza tu URL de Worker, cambia tu contraseña, configura el desbloqueo por huella dactilar, gestiona anulaciones de claves de API (Anthropic, ElevenLabs), configura el tiempo de bloqueo automático, establece un límite de gasto diario de Anthropic ($1/$2/$5/$10/Nunca — por defecto $1/día), elige tu idioma de visualización, activa o desactiva Olvidar chats de voz (activado por defecto — borra la conversación al salir del modo de voz para que el siguiente chat empiece de cero; desactívalo para conservar el historial entre sesiones de voz), o cierra sesión. La clave de acceso solo es necesaria durante la configuración inicial o el restablecimiento de contraseña — Ajustes muestra un recordatorio junto a Cambiar contraseña de que se puede rotar en whoszoo.app/setup.</span> <!-- needs-review -->
+      </div>
+      <div class="control-row">
+        <span class="control-icon">🎨</span>
+        <span class="control-label">Apariencia</span>
+        <span class="control-desc">Ajustes → Apariencia. Oscuro es la opción predeterminada. Claro muestra texto oscuro sobre un color papel cálido. Igual que mi dispositivo sigue el modo claro u oscuro de tu teléfono u ordenador. Cambia al instante y solo en este dispositivo.</span> <!-- needs-review -->
       </div>
       <div class="control-row">
         <span class="control-icon">🌐</span>

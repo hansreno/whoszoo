@@ -68,6 +68,10 @@ const LOCALES = {
     "settings.opt-on":          "On",
     "settings.opt-off":         "Off",
     "settings.label-cap":       "Daily spend cap",
+    "settings.label-theme": "Appearance",
+    "settings.opt-dark": "Dark",
+    "settings.opt-light": "Light",
+    "settings.opt-device": "Match my device",
     "settings.label-token-saver":  "Forget voice chats",
     "settings.hint-token-saver":   "Starts a fresh conversation each time you leave voice mode, which keeps replies cheaper. Your memory is not affected.",
     "settings.label-language":  "Language",
@@ -990,6 +994,10 @@ const LOCALES = {
     "settings.opt-on":          "Activado", // needs-review
     "settings.opt-off":         "Desactivado", // needs-review
     "settings.label-cap":       "Límite de gasto diario",
+    "settings.label-theme": "Apariencia", // needs-review
+    "settings.opt-dark": "Oscuro", // needs-review
+    "settings.opt-light": "Claro", // needs-review
+    "settings.opt-device": "Igual que mi dispositivo", // needs-review
     "settings.label-token-saver":  "Olvidar chats de voz", // needs-review
     "settings.hint-token-saver":   "Empieza una conversación nueva cada vez que sales del modo de voz, así las respuestas salen más baratas. Tu memoria no cambia.", // needs-review
     "settings.label-language":  "Idioma",
@@ -1912,6 +1920,10 @@ const LOCALES = {
     "settings.opt-on":          "Activé", // needs-review
     "settings.opt-off":         "Désactivé", // needs-review
     "settings.label-cap":       "Plafond de dépenses quotidien",
+    "settings.label-theme": "Apparence", // needs-review
+    "settings.opt-dark": "Sombre", // needs-review
+    "settings.opt-light": "Clair", // needs-review
+    "settings.opt-device": "Comme mon appareil", // needs-review
     "settings.label-token-saver":  "Oublier les échanges vocaux", // needs-review
     "settings.hint-token-saver":   "Repart d'une conversation neuve chaque fois que vous quittez le mode vocal, ce qui rend les réponses moins chères. Votre mémoire ne change pas.", // needs-review
     "settings.label-language":  "Langue",
@@ -2834,6 +2846,10 @@ const LOCALES = {
     "settings.opt-on":          "चालू", // needs-review
     "settings.opt-off":         "बंद", // needs-review
     "settings.label-cap":       "दैनिक खर्च सीमा", // needs-review
+    "settings.label-theme": "रंग-रूप", // needs-review
+    "settings.opt-dark": "गहरा", // needs-review
+    "settings.opt-light": "हल्का", // needs-review
+    "settings.opt-device": "मेरे डिवाइस जैसा", // needs-review
     "settings.label-token-saver":  "वॉइस चैट भूलें", // needs-review
     "settings.hint-token-saver":   "हर बार वॉइस मोड छोड़ने पर नई बातचीत शुरू होती है, जिससे जवाब सस्ते रहते हैं। आपकी मेमोरी पर कोई असर नहीं पड़ता।", // needs-review
     "settings.label-language":  "भाषा", // needs-review

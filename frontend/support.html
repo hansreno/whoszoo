@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>WhosWhoZoo — Technical Reference</title>
   <link rel="icon" href="owl.png">
+  <script src="theme.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -21,6 +22,19 @@
       --purple: #a78bfa;
       --radius: 14px;
       --radius-sm: 8px;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f0e4;
+      --surface: #fffdf8;
+      --surface2: #ebe2d0;
+      --accent: #1d4ed8;
+      --text: #2b2519;
+      --text-dim: #685f4e;
+      --green: #166534;
+      --amber: #9a4505;
+      --red: #b91c1c;
+      --purple: #6d28d9;
     }
 
     html, body {
