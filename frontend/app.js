@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.27
-const APP_VERSION = "1.9.27";
+// WhosZoo — Frontend App v1.9.28
+const APP_VERSION = "1.9.28";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -1013,30 +1013,39 @@ setInterval(() => {
 }, 60_000);
 
 // ---- Back-button intercept ----
-// Mobile system back / browser back was yanking the user clean out of the app
-// when they were signed in. Push one history entry at boot so the FIRST back
-// press is captured by popstate; if the user is signed in, ask to confirm
-// sign-out. If they cancel, re-push the entry so the next back can be caught
-// again. If session is already null (user already on login screen), let the
-// normal back proceed.
-history.pushState({ app: "whoszoo" }, "");
+// The phone's Back button must close the top window, or ask before signing out,
+// never drop the owner out of the app. Each Back uses up one history entry.
+// Chrome skips entries that a page adds without a touch, so re-adding one here
+// in popstate does NOT hold: the next Back would leave the app unasked. So a
+// stock of entries is laid down during a touch, and popstate only uses them up.
+const BACK_GUARDS = 10;
+const backGuards = () => (history.state && history.state.guard) || 0;
+const addBackGuards = (upTo) => { for (let i = backGuards() + 1; i <= upTo; i++) history.pushState({ app: "whoszoo", guard: i }, ""); };
+addBackGuards(1);
+let _lastGuard = backGuards();
+["click", "keydown"].forEach(e =>
+  document.addEventListener(e, () => { addBackGuards(BACK_GUARDS); _lastGuard = backGuards(); }, { capture: true, passive: true })
+);
 window.addEventListener("popstate", () => {
-  if (!session) return; // already logged out — normal back behavior
+  const wentForward = backGuards() > _lastGuard;
+  _lastGuard = backGuards();
+  if (wentForward) return;
+  if (!session) { // already logged out: drop the leftover guards, so the next Back leaves
+    if (backGuards()) history.go(-backGuards());
+    return;
+  }
+  if (!backGuards()) addBackGuards(1); // stock used up without a touch: better than nothing
   const shown = (el) => !el.classList.contains("hidden");
   if (shown(photoLightbox) || shown(deleteModal) || shown(editModal) || notesOpen()) { // back closes the top window first
     if (shown(photoLightbox)) closeLightbox();
     else if (shown(deleteModal)) closeDeleteModal();
     else if (!shown(editModal)) notesStepBack();
     else if (editModalTa.value === (editModalTa.dataset.originalContent || "").replace(/\r\n?/g, "\n")) closeEditModal(); // unsaved typing stays put
-    history.pushState({ app: "whoszoo" }, "");
     return;
   }
   if (confirm(t("everyday.signout-confirm"))) {
     lockApp();
-    // After lockApp, leave the consumed state alone — a second back-press
-    // should now exit the app cleanly since the user explicitly chose to leave.
-  } else {
-    history.pushState({ app: "whoszoo" }, "");
+    if (backGuards()) history.go(-backGuards()); // the next Back leaves the app
   }
 });
 
