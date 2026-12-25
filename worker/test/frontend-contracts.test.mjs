@@ -92,7 +92,7 @@ test("a copied context reset is marked distinctly, not labelled as a System mess
   // regression (deleting the branch removes both).
   assert.match(
     handler,
-    /["'`]-{2,}\s*Context Reset\s*-{2,}["'`]/,
+    /["'`]-{2,}\s*Fresh start\s*-{2,}["'`]/,
     "an explicit reset marker string must exist; without it the divider falls " +
     "through the role ternary to \"System\" and emits its two spans " +
     "concatenated, reading as if the app had said something"

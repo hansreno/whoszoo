@@ -139,7 +139,7 @@ function evalDynamicPrompt(userMessage) {
     today: "2026-05-15",
     yesterday: "2026-05-14",
     brief: false,
-    nameHints: formatNameHints(findNameCandidates(userMessage, EVAL_PEOPLE)),
+    nameHints: formatNameHints(findNameCandidates(userMessage, EVAL_PEOPLE, { notes: EVAL_MEMORY_CONTEXT })),
   });
 }
 

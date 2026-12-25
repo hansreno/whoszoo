@@ -12,7 +12,7 @@ import { findNameCandidates, peopleHeadings, formatNameHints } from "./name-matc
 // Reads/writes memory files from Cloudflare KV.
 // Calls Claude API server-side for chat.
 
-const WORKER_VERSION = "1.9.21";
+const WORKER_VERSION = "1.9.22";
 
 const MEMORY_FILES = ["people.md", "reflections.md", "fragments.md", "loops.md"];
 const ARCHIVE_FILES = ["archive_people.md", "archive_reflections.md", "archive_fragments.md", "archive_loops.md"];
@@ -2800,7 +2800,7 @@ Return a JSON array ordered by relevance (most directly used first), max 6 items
         const estimatedInputTokens = Math.round((memoryContext.length + messagesChars) / 4);
         if (estimatedInputTokens > MAX_INPUT_TOKENS) {
           const advice = includeArchive
-            ? "Either turn 📦 Archive OFF for this query, or run /deep-review to move older items to cold storage."
+            ? "Either turn 📦 Archive OFF for this query, or run /deep-review to move older items to the vault."
             : "Run /archive-review or /compact-review to reduce active memory.";
           return json({
             ok: false,
@@ -2843,7 +2843,7 @@ Return a JSON array ordered by relevance (most directly used first), max 6 items
             ...peopleHeadings(peopleFile ? peopleFile.content : "", "active"),
             ...peopleHeadings(archivePeopleText, "archive"),
           ];
-          nameHints = formatNameHints(findNameCandidates(lastUser ? lastUser.content : "", people));
+          nameHints = formatNameHints(findNameCandidates(lastUser ? lastUser.content : "", people, { notes: memoryContext }));
         } catch { nameHints = ""; }
         const dynamicPrompt = buildDynamicPrompt({ today, yesterday, brief, nameHints });
 

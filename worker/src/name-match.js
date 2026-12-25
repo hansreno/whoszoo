@@ -105,6 +105,7 @@ function indexMessage(message) {
   if (text.length > MAX_CHARS_HEAD + MAX_CHARS_TAIL) text = text.slice(0, MAX_CHARS_HEAD) + " " + text.slice(-MAX_CHARS_TAIL);
   const raw = String(text).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").match(/[A-Za-z]+/g) || [];
   const words = new Map(); // lower-case word -> { w, cap, key }
+  const seq = raw.map((r) => r.toLowerCase()); // the words in order, for two-word phrases
   for (const r of raw) {
     const w = r.toLowerCase();
     const cap = r[0] !== w[0];
@@ -123,7 +124,7 @@ function indexMessage(message) {
     const fk = e.w[0] + e.w.length;
     (byFirst.get(fk) || byFirst.set(fk, []).get(fk)).push(e);
   }
-  return { words, byKey, byFirst };
+  return { words, byKey, byFirst, seq };
 }
 
 // The best word in the message for one part of a name, or null.
@@ -147,13 +148,23 @@ function bestWord(part, partKey, idx) {
   return best;
 }
 
+// The message spells out the whole name, side by side. Checked before the
+// word-by-word match, which skips everyday words ("max weller", "may lee").
+function saysWholeName(parts, idx) {
+  if (parts.length < 2 || !parts.every((w) => idx.words.has(w))) return false;
+  return idx.seq.some((_, i) => parts.every((w, j) => idx.seq[i + j] === w));
+}
+
 /**
  * People the message probably means, when it does not name them exactly.
  * @param message  the latest user message (string or content blocks)
  * @param people   [{ name, tier }] from peopleHeadings()
+ * @param notes    optional memory text: a two-word name the message shares with
+ *                 the notes ("terry weller", written in a sibling list) is that
+ *                 person, so nobody else is suggested for its words
  * @returns [{ name, tier, heard, how }] — how: "first" | "last" | "part" | "similar"; at most `max`
  */
-export function findNameCandidates(message, people, { max = 5 } = {}) {
+export function findNameCandidates(message, people, { max = 5, notes = "" } = {}) {
   if (!Array.isArray(people)) return [];
   const idx = indexMessage(message);
   if (!idx.words.size) return [];
@@ -169,6 +180,7 @@ export function findNameCandidates(message, people, { max = 5 } = {}) {
   const namedInFull = new Set(); // words of people the message names exactly
   for (const p of parsed) {
     if (!p.parts.length) continue;
+    if (saysWholeName(p.parts, idx)) { p.parts.forEach((w) => namedInFull.add(w)); continue; }
     let hits = []; // { index, word, kind, weak }
     p.parts.forEach((part, index) => {
       const best = bestWord(part, p.keys[index], idx);
@@ -187,6 +199,37 @@ export function findNameCandidates(message, people, { max = 5 } = {}) {
     } else how = hits[0].index === p.parts.length - 1 ? "last" : "part";
     const heard = order.filter((w) => hits.some((h) => h.word === w)).join(" ");
     out.push({ name: p.name, tier: p.tier || "active", heard, how, matched: hits.length, exactWords: hits.filter((h) => h.kind === "exact").map((h) => h.word) });
+  }
+
+  // A one-word match whose neighbour in the message makes a name the notes
+  // spell out ("terry weller" when Terry is written in Sam Weller's sibling list)
+  // means that person, not the heading that shares one word with it.
+  if (notes && out.some((c) => c.matched === 1 && c.how !== "similar")) {
+    let lower = null;
+    const inNotes = (phrase) => {
+      if (lower === null) lower = String(notes).toLowerCase();
+      for (let at = lower.indexOf(phrase); at !== -1 && at < lower.length; at = lower.indexOf(phrase, at + 1)) {
+        const before = lower[at - 1], after = lower[at + phrase.length];
+        if (!(before && /[a-z]/.test(before)) && !(after && /[a-z]/.test(after))) return true;
+      }
+      return false;
+    };
+    for (const c of out) {
+      if (c.matched !== 1 || c.how === "similar") continue;
+      const word = c.heard;
+      const own = c.name.toLowerCase();
+      let seen = 0;
+      for (let i = 0; i < idx.seq.length && seen < 3; i++) {
+        if (idx.seq[i] !== word) continue;
+        seen++;
+        for (const phrase of [i > 0 ? idx.seq[i - 1] + " " + word : "", i + 1 < idx.seq.length ? word + " " + idx.seq[i + 1] : ""]) {
+          if (!phrase || own.includes(phrase)) continue;
+          const other = phrase.split(" ").find((w) => w !== word);
+          if (!other || other.length < 2 || STOP.has(other)) continue;
+          if (inNotes(phrase)) { phrase.split(" ").forEach((w) => namedInFull.add(w)); }
+        }
+      }
+    }
   }
 
   // Words already spent on someone named in full point at nobody else

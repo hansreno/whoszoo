@@ -280,12 +280,12 @@
         <div class="card-desc">Registros más antiguos que no necesitas cada día pero a los que aún quieres acceder. Toca <strong>📦 Archivo</strong> una vez para incluir los archivos de archivo en el chat y la búsqueda. Usa <strong>/archive-review</strong> para que la IA sugiera qué está listo para moverse aquí.</div> <!-- needs-review -->
       </div>
       <div class="card" style="border-left: 3px solid #a78bfa;">
-        <div class="card-title"><span class="card-icon">🔐</span>Almacenamiento en frío — acceso raro, nunca se carga automáticamente</div> <!-- needs-review -->
-        <div class="card-desc">Registros que quieres conservar a largo plazo pero que rara vez necesitas. Los archivos de almacenamiento en frío <strong>nunca se sugieren para limpieza</strong> y <strong>nunca se cargan automáticamente</strong> — solo se abren cuando lo pides. Usa <strong>/deep [nombre]</strong> para mover un registro aquí. Ejecuta <strong>/recall [nombre]</strong> para buscar en el almacenamiento en frío, o usa <strong>/recall</strong> solo para explorar todo lo que contiene.</div> <!-- needs-review -->
+        <div class="card-title"><span class="card-icon">🔐</span>Bóveda — acceso raro, nunca se carga automáticamente</div> <!-- needs-review -->
+        <div class="card-desc">Registros que quieres conservar a largo plazo pero que rara vez necesitas. Los archivos de la bóveda <strong>nunca se sugieren para limpieza</strong> y <strong>nunca se cargan automáticamente</strong> — solo se abren cuando lo pides. Usa <strong>/deep [nombre]</strong> para mover un registro aquí. Ejecuta <strong>/recall [nombre]</strong> para buscar en la bóveda, o usa <strong>/recall</strong> solo para explorar todo lo que contiene.</div> <!-- needs-review -->
       </div>
       <div class="card" style="background: var(--surface2);">
         <div class="card-title" style="font-size:13px;color:var(--text-dim);">Mover registros entre niveles</div> <!-- needs-review -->
-        <div class="card-desc" style="font-size:13px;">Activo → Archivo: <code style="font-family:monospace;color:var(--green)">/archive [nombre]</code> o <code style="font-family:monospace;color:var(--green)">/archive-review</code><br>Archivo → Almacenamiento en frío: <code style="font-family:monospace;color:var(--green)">/deep [nombre]</code> o <code style="font-family:monospace;color:var(--green)">/deep-review</code><br>Cualquier nivel → Activo: <code style="font-family:monospace;color:var(--green)">/restore [nombre]</code></div> <!-- needs-review -->
+        <div class="card-desc" style="font-size:13px;">Activo → Archivo: <code style="font-family:monospace;color:var(--green)">/archive [nombre]</code> o <code style="font-family:monospace;color:var(--green)">/archive-review</code><br>Archivo → Bóveda: <code style="font-family:monospace;color:var(--green)">/deep [nombre]</code> o <code style="font-family:monospace;color:var(--green)">/deep-review</code><br>Cualquier nivel → Activo: <code style="font-family:monospace;color:var(--green)">/restore [nombre]</code></div> <!-- needs-review -->
       </div>
     </div>
   </div>
@@ -296,7 +296,7 @@
     <div class="cards">
       <div class="card">
         <div class="card-title"><span class="card-icon">💾</span>Tu memoria, tus archivos</div> <!-- needs-review -->
-        <div class="card-desc">Tus notas viven en tu propia cuenta — no en los servidores de WhosWhoZoo. Puedes exportar o borrar todo en cualquier momento. Hay 4 archivos activos (people, reflections, fragments, loops), 4 archivos de archivo para registros más antiguos, y 4 archivos de almacenamiento en frío para registros de largo plazo a los que rara vez accedes.</div> <!-- needs-review -->
+        <div class="card-desc">Tus notas viven en tu propia cuenta — no en los servidores de WhosWhoZoo. Puedes exportar o borrar todo en cualquier momento. Hay 4 archivos activos (people, reflections, fragments, loops), 4 archivos de archivo para registros más antiguos, y 4 archivos de la bóveda para registros de largo plazo a los que rara vez accedes.</div> <!-- needs-review -->
       </div>
       <div class="card">
         <div class="card-title"><span class="card-icon">🧠</span>Claude lo lee todo, cada vez</div> <!-- needs-review -->
@@ -304,11 +304,11 @@
       </div>
       <div class="card">
         <div class="card-title"><span class="card-icon">📦</span>El archivo mantiene todo ligero</div> <!-- needs-review -->
-        <div class="card-desc">Los registros que ya no necesitas a diario se mueven al archivo. Usa el botón 📦 para incluir los archivos de archivo en el chat y la búsqueda. El almacenamiento en frío es independiente — usa <strong>/recall</strong> para buscarlo. Los registros de almacenamiento en frío nunca se cargan automáticamente.</div> <!-- needs-review -->
+        <div class="card-desc">Los registros que ya no necesitas a diario se mueven al archivo. Usa el botón 📦 para incluir los archivos de archivo en el chat y la búsqueda. La bóveda es independiente — usa <strong>/recall</strong> para buscarla. Los registros de la bóveda nunca se cargan automáticamente.</div> <!-- needs-review -->
       </div>
       <div class="card">
         <div class="card-title"><span class="card-icon">🔒</span>Memoria curada — sin ruido externo</div> <!-- needs-review -->
-        <div class="card-desc">Claude lee solo lo que has guardado — no internet, no datos de otras personas. Por eso las respuestas se apoyan en tus propias notas y no en conocimiento genérico de la web. Un consejo práctico: cuando dos personas comparten el nombre de pila, o no estás seguro de cómo se escribe, da el nombre completo. Un nombre parcial o mal escrito es el único caso en que puede dar con el registro equivocado, o decir que no encuentra a alguien que sí está ahí — si pasa, reinicia el contexto y pregunta de nuevo con el nombre completo.</div> <!-- needs-review -->
+        <div class="card-desc">Claude lee solo lo que has guardado — no internet, no datos de otras personas. Por eso las respuestas se apoyan en tus propias notas y no en conocimiento genérico de la web. Un consejo práctico: cuando dos personas comparten el nombre de pila, o no estás seguro de cómo se escribe, da el nombre completo. Un nombre parcial o mal escrito es el único caso en que puede dar con el registro equivocado, o decir que no encuentra a alguien que sí está ahí — si pasa, empieza de cero con /r y pregunta de nuevo con el nombre completo.</div> <!-- needs-review -->
       </div>
       <div class="card">
         <div class="card-title"><span class="card-icon">🎙</span>Voz de entrada, voz de salida</div> <!-- needs-review -->
@@ -358,7 +358,7 @@
         </div>
         <div class="cmd-row">
           <span class="cmd-name">/recall [query]</span>
-          <span class="cmd-desc">Explora los encabezados del almacenamiento en frío (/recall solo — gratis) o busca por nombre/tema — Haiku encuentra coincidencias (cuesta tokens). Toca un resultado para previsualizarlo, restaurarlo o añadirlo al contexto del chat.</span> <!-- needs-review -->
+          <span class="cmd-desc">Explora los encabezados de la bóveda (/recall solo — gratis) o busca por nombre/tema — Haiku encuentra coincidencias (cuesta tokens). Toca un resultado para previsualizarlo, restaurarlo o añadirlo al contexto del chat.</span> <!-- needs-review -->
           <span class="cmd-badge badge-free">free*</span>
         </div>
         <div class="cmd-row">
@@ -412,12 +412,12 @@
         </div>
         <div class="cmd-row">
           <span class="cmd-name">/deep [query]</span>
-          <span class="cmd-desc">Mover un registro al almacenamiento en frío (nivel de acceso raro)</span> <!-- needs-review -->
+          <span class="cmd-desc">Mover un registro a la bóveda (nivel de acceso raro)</span> <!-- needs-review -->
           <span class="cmd-badge badge-free">free</span>
         </div>
         <div class="cmd-row">
           <span class="cmd-name">/deep-review</span>
-          <span class="cmd-desc">La IA sugiere candidatos para el almacenamiento en frío · añade [file] [criteria]</span> <!-- needs-review -->
+          <span class="cmd-desc">La IA sugiere candidatos para la bóveda · añade [file] [criteria]</span> <!-- needs-review -->
           <span class="cmd-badge badge-tokens">tokens</span>
         </div>
         <div class="cmd-row">
@@ -427,7 +427,7 @@
         </div>
         <div class="cmd-row">
           <span class="cmd-name">/restore [query]</span>
-          <span class="cmd-desc">Restaurar un registro del archivo o almacenamiento en frío a la memoria activa</span> <!-- needs-review -->
+          <span class="cmd-desc">Restaurar un registro del archivo o la bóveda a la memoria activa</span> <!-- needs-review -->
           <span class="cmd-badge badge-free">free</span>
         </div>
       </div>
@@ -510,7 +510,7 @@
         </div>
         <div class="cmd-row">
           <span class="cmd-name">/r</span>
-          <span class="cmd-desc">Reiniciar el contexto de conversación (la memoria permanece cargada)</span> <!-- needs-review -->
+          <span class="cmd-desc">Empezar de cero: borra el contexto de la conversación (la memoria permanece cargada)</span> <!-- needs-review -->
           <span class="cmd-badge badge-free">free</span>
         </div>
         <div class="cmd-row">
@@ -581,8 +581,8 @@
       </div>
       <div class="control-row">
         <span class="control-icon">⚡</span>
-        <span class="control-label">Haiku / Sonnet</span>
-        <span class="control-desc">Toca para cambiar el modelo de IA. Haiku es rápido y económico. Sonnet es más inteligente para tareas complejas.</span> <!-- needs-review -->
+        <span class="control-label">Rápido / A fondo</span>
+        <span class="control-desc">Toca para cambiar el modelo de IA. Rápido (Claude Haiku) es veloz y económico. A fondo (Claude Sonnet) es más inteligente para tareas complejas.</span> <!-- needs-review -->
       </div>
       <div class="control-row">
         <span class="control-icon">📋</span>
@@ -597,7 +597,7 @@
       <div class="control-row">
         <span class="control-icon">⚙</span>
         <span class="control-label">Configuración</span> <!-- needs-review -->
-        <span class="control-desc">Actualiza tu URL de Worker, cambia tu contraseña, configura el desbloqueo por huella dactilar, gestiona anulaciones de claves de API (Anthropic, ElevenLabs), configura el tiempo de bloqueo automático, establece un límite de gasto diario de Anthropic ($1/$2/$5/$10/Nunca — por defecto $1/día), elige tu idioma de visualización, activa o desactiva Token Saver (activado por defecto — borra el historial de conversación al salir del modo de voz para ahorrar tokens de contexto; desactívalo para conservar el historial entre sesiones de voz), o cierra sesión. La clave de acceso solo es necesaria durante la configuración inicial o el restablecimiento de contraseña — Ajustes muestra un recordatorio junto a Cambiar contraseña de que se puede rotar en whoszoo.app/setup.</span> <!-- needs-review -->
+        <span class="control-desc">Actualiza tu URL de Worker, cambia tu contraseña, configura el desbloqueo por huella dactilar, gestiona anulaciones de claves de API (Anthropic, ElevenLabs), configura el tiempo de bloqueo automático, establece un límite de gasto diario de Anthropic ($1/$2/$5/$10/Nunca — por defecto $1/día), elige tu idioma de visualización, activa o desactiva Olvidar chats de voz (activado por defecto — borra la conversación al salir del modo de voz para que el siguiente chat empiece de cero; desactívalo para conservar el historial entre sesiones de voz), o cierra sesión. La clave de acceso solo es necesaria durante la configuración inicial o el restablecimiento de contraseña — Ajustes muestra un recordatorio junto a Cambiar contraseña de que se puede rotar en whoszoo.app/setup.</span> <!-- needs-review -->
       </div>
       <div class="control-row">
         <span class="control-icon">🌐</span>
@@ -612,12 +612,12 @@
       <div class="control-row">
         <span class="control-icon">📦</span>
         <span class="control-label">Archivo</span> <!-- needs-review -->
-        <span class="control-desc">Toca para incluir los archivos de archivo en el chat y la búsqueda. Toca de nuevo para desactivarlo. El almacenamiento en frío es independiente — usa /recall para abrirlo.</span> <!-- needs-review -->
+        <span class="control-desc">Toca para incluir los archivos de archivo en el chat y la búsqueda. Toca de nuevo para desactivarlo. La bóveda es independiente — usa /recall para abrirla.</span> <!-- needs-review -->
       </div>
       <div class="control-row">
         <span class="control-icon">🔐</span>
-        <span class="control-label">Almacenamiento en frío</span> <!-- needs-review -->
-        <span class="control-desc">Muestra cuántos registros hay en el almacenamiento en frío. Toca para explorarlos todos. Cuando se carga un registro del almacenamiento en frío para el chat, aparece una barra morada encima del campo de entrada — toca borrar para eliminarlo.</span> <!-- needs-review -->
+        <span class="control-label">Bóveda</span> <!-- needs-review -->
+        <span class="control-desc">Muestra cuántos registros hay en la bóveda (🔐 Bóveda N). Toca para explorarlos todos. Cuando se carga un registro de la bóveda para el chat, aparece una barra morada encima del campo de entrada — toca borrar para eliminarlo.</span> <!-- needs-review -->
       </div>
     </div>
   </div>
@@ -640,8 +640,8 @@
         <div class="card-desc">Configuración → Idioma de voz. Establece el idioma que Whisper escucha: English, हिन्दी (Hindi), Español o Français. Por defecto, inglés. Fijar el idioma evita que Whisper genere texto incorrecto con audio casi silencioso — un defecto conocido cuando no se especifica idioma. Solo aplica al modo Whisper; Auto usa el reconocimiento de voz del navegador, que detecta el idioma automáticamente.</div> <!-- needs-review -->
       </div>
       <div class="card" style="border-left: 3px solid var(--text-dim);">
-        <div class="card-title"><span class="card-icon">💾</span>Token Saver — Configuración → Token Saver</div> <!-- needs-review -->
-        <div class="card-desc">Controla qué pasa con la conversación al cerrar el modo de voz. <strong>Activado (predeterminado):</strong> el historial de conversación se borra al salir — libera tokens de contexto para que la siguiente sesión empiece de cero. <strong>Desactivado:</strong> el historial de conversación se conserva — puedes continuar el chat justo donde lo dejaste después de cerrar el modo de voz. Desactívalo si quieres mantener el contexto entre sesiones de voz.</div> <!-- needs-review -->
+        <div class="card-title"><span class="card-icon">💾</span>Olvidar chats de voz — Configuración → Olvidar chats de voz</div> <!-- needs-review -->
+        <div class="card-desc">Controla qué pasa con la conversación al cerrar el modo de voz. <strong>Activado (predeterminado):</strong> la conversación se borra al salir para que el siguiente chat empiece de cero. Tu memoria no se ve afectada. <strong>Desactivado:</strong> el historial de conversación se conserva — puedes continuar el chat justo donde lo dejaste después de cerrar el modo de voz. Desactívalo si quieres mantener el contexto entre sesiones de voz.</div> <!-- needs-review -->
       </div>
     </div>
   </div>
@@ -655,8 +655,8 @@
       <div class="tip"><strong>Añade un ámbito de archivo a cualquier búsqueda.</strong> <code style="font-family:monospace;color:var(--green)">/edit people adam</code> limita la búsqueda a people.md. <code style="font-family:monospace;color:var(--green)">/archive loops</code> archiva solo desde loops.md.</div> <!-- needs-review -->
       <div class="tip"><strong>El archivo mantiene a Claude ágil.</strong> Mueve los registros obsoletos al archivo. Siguen siendo buscables con el botón 📦 Archivo activado — simplemente no se cargan en cada mensaje del chat.</div> <!-- needs-review -->
       <div class="tip"><strong>La voz omite las URLs y el código.</strong> En el modo de conversación, los enlaces dicen "ver enlace en el chat" y el código dice "ver código en el chat" — el contenido completo sigue estando en la burbuja del chat.</div> <!-- needs-review -->
-      <div class="tip"><strong>/r es tu válvula de reinicio.</strong> Si una conversación se desvía, /r borra el contexto sin perder tus archivos de memoria.</div> <!-- needs-review -->
-      <div class="tip"><strong>Añade registros del almacenamiento en frío al chat.</strong> Usa <strong>/recall [nombre]</strong> para encontrar un registro del almacenamiento en frío, luego toca "Usar en chat" — aparece una barra morada encima del campo de entrada confirmando que el registro está cargado. Claude lo verá en cada mensaje hasta que toques borrar.</div> <!-- needs-review -->
+      <div class="tip"><strong>/r es tu válvula de reinicio.</strong> Si una conversación se desvía, /r empieza de cero sin perder tus archivos de memoria.</div> <!-- needs-review -->
+      <div class="tip"><strong>Añade registros de la bóveda al chat.</strong> Usa <strong>/recall [nombre]</strong> para encontrar un registro de la bóveda, luego toca "Usar en chat" — aparece una barra morada encima del campo de entrada confirmando que el registro está cargado. Claude lo verá en cada mensaje hasta que toques borrar.</div> <!-- needs-review -->
       <div class="tip"><strong>Los archivos de memoria son Markdown.</strong> Al editar registros directamente con <code style="font-family:monospace;color:var(--green)">/edit</code>, los encabezados usan <code style="font-family:monospace;color:var(--green);">##</code>, las viñetas usan <code style="font-family:monospace;color:var(--green);">-</code> y la negrita usa <code style="font-family:monospace;color:var(--green);">**texto**</code>. ¿No estás seguro de la sintaxis? <a href="https://www.markdownguide.org/basic-syntax/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">Sintaxis básica de Markdown →</a></div> <!-- needs-review -->
       <div class="tip"><strong>Instala en tu pantalla de inicio para una experiencia de app nativa.</strong> La app funciona como una app instalada a pantalla completa en ambas plataformas — sin App Store necesario.<br><br>
         <strong>Chrome, Edge o Samsung Internet:</strong> después de iniciar sesión, busca un banner de <em>Instalar</em> con un solo toque encima del campo de mensaje — tócalo y listo. No aparece si la app ya está instalada. En iPhone, el mismo banner muestra los pasos de Compartir → <em>Añadir a pantalla de inicio</em> en lugar de un botón Instalar (mira abajo).<br><br> <!-- needs-review -->

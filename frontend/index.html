@@ -11,9 +11,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0a0f1e">
-  <link rel="stylesheet" href="style.css?v=1.9.21">
+  <link rel="stylesheet" href="style.css?v=1.9.22">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="locales.js?v=1.9.21"></script>
+  <script src="locales.js?v=1.9.22"></script>
 </head>
 <body>
 
@@ -64,7 +64,7 @@
                and on iOS (v1.9.6), where it shows the manual Share → Add to
                Home Screen steps because iOS has no install-prompt API. -->
           <button id="panel-install" class="settings-action-row" style="display:none;">Install to home screen <span class="settings-action-chevron">→</span></button>
-          <a href="help.html?from=settings&amp;v=1.9.21" class="settings-action-row"><span data-i18n="settings.btn-help">Help &amp; docs</span> <span class="settings-action-chevron">→</span></a>
+          <a href="help.html?from=settings&amp;v=1.9.22" class="settings-action-row"><span data-i18n="settings.btn-help">Help &amp; docs</span> <span class="settings-action-chevron">→</span></a>
           <!-- Shares the PRODUCT page, never this install. Every user runs their
                own copy at their own URL, so the only thing they can otherwise
                hand someone is their address bar — i.e. the login page to their
@@ -124,7 +124,7 @@
             </select>
           </div>
           <div class="settings-row-inline" style="margin-top:8px;">
-            <label class="settings-label" style="margin:0;" data-i18n="settings.label-token-saver">Token Saver</label>
+            <label class="settings-label" style="margin:0;" data-i18n="settings.label-token-saver">Forget voice chats</label>
             <select id="panel-token-saver" class="settings-select">
               <option value="on" selected data-i18n="settings.opt-on">On</option>
               <option value="off" data-i18n="settings.opt-off">Off</option>
@@ -179,7 +179,7 @@
           <div class="installer-link-sub" data-i18n="install.get-sub">whoszoo.app — setup wizard, install guide, and how it works</div>
         </a>
       </div>
-      <a id="settings-help-link" href="help.html?from=app&amp;v=1.9.21" class="settings-help-link" style="margin-top:16px" data-i18n="setup.link-how">How does this work? →</a>
+      <a id="settings-help-link" href="help.html?from=app&amp;v=1.9.22" class="settings-help-link" style="margin-top:16px" data-i18n="setup.link-how">How does this work? →</a>
     </div>
   </div>
 
@@ -199,7 +199,7 @@
         <div class="header-left">
           <span id="ready-badge" class="ready-badge hidden"></span>
           <span id="memory-badge" class="memory-badge" role="button" tabindex="0"></span>
-          <span id="deep-record-badge" class="deep-record-badge hidden" role="button" tabindex="0" data-i18n-title="tooltip.deep-badge">🔐 Cold Storage <span id="deep-record-count">0</span></span>
+          <span id="deep-record-badge" class="deep-record-badge hidden" role="button" tabindex="0" data-i18n-title="tooltip.deep-badge">🔐 <span data-i18n="header.vault">Vault</span> <span id="deep-record-count">0</span></span>
         </div>
         <div class="header-right">
           <button id="cls-btn" class="icon-btn" data-i18n-title="tooltip.cls-btn" data-i18n-aria="tooltip.cls-btn">↺</button>
@@ -208,7 +208,7 @@
         </div>
       </div>
       <div class="header-controls">
-        <button id="model-btn" class="model-btn haiku" data-i18n-title="tooltip.model-btn">Haiku</button>
+        <button id="model-btn" class="model-btn haiku" data-i18n-title="tooltip.model-btn">Quick</button>
         <span id="cache-badge" class="cache-badge hidden"></span>
         <button id="archive-btn" class="archive-btn" data-i18n-title="tooltip.archive-btn">📦 Archive</button>
       </div>
@@ -230,7 +230,7 @@
     <div class="input-bar">
       <div id="cmd-suggestions" class="cmd-suggestions hidden"></div>
       <div id="context-attach-bar" class="context-attach-bar hidden">📎 <span id="context-attach-names"></span></div>
-      <div id="vault-context-bar" class="vault-context-bar hidden">🔐 <span id="vault-context-label"></span> · cold storage record in context · <button id="vault-context-clear" class="vault-context-clear-btn" data-i18n-title="tooltip.vault-clear">clear</button></div>
+      <div id="vault-context-bar" class="vault-context-bar hidden">🔐 <span id="vault-context-label"></span> · <span data-i18n="everyday.vault-in-context">vault record in context</span> · <button id="vault-context-clear" class="vault-context-clear-btn" data-i18n-title="tooltip.vault-clear" data-i18n="everyday.vault-clear">clear</button></div>
       <div id="attachment-preview" class="attachment-preview hidden"></div>
       <div class="input-row">
         <div class="input-wrap">
@@ -265,7 +265,7 @@
     <div id="conv-context-indicator" class="conv-context-indicator">
       <div class="conv-chips-left">
         <span id="conv-ctx-pct" class="conv-ctx-pct">0%</span>
-        <button id="conv-reset-ctx" class="conv-reset-ctx-btn" data-i18n-title="tooltip.conv-reset-ctx" data-i18n="header.context-reset">↺ Context Reset</button>
+        <button id="conv-reset-ctx" class="conv-reset-ctx-btn" data-i18n-title="tooltip.conv-reset-ctx" data-i18n="header.context-reset">↺ Fresh start</button>
         <button id="conv-voice-btn" class="voice-btn" data-i18n-title="tooltip.conv-voice"></button>
         <button id="conv-archive-btn" class="archive-btn" data-i18n-title="tooltip.conv-archive">📦 Archive</button>
         <button id="conv-transfer-btn" class="archive-btn" data-i18n-title="tooltip.conv-transfer" data-i18n-aria="tooltip.conv-transfer">📲</button>
@@ -314,13 +314,13 @@
   <div id="deep-modal" class="archive-modal hidden">
     <div class="archive-modal-inner">
       <div class="archive-modal-header">
-        <span class="archive-modal-title" data-i18n="modal.deep-title">Cold Storage Review</span>
+        <span class="archive-modal-title" data-i18n="modal.deep-title">Vault Review</span>
         <button id="deep-modal-close" class="modal-close" data-i18n-title="tooltip.modal-close" data-i18n-aria="tooltip.modal-close">✕</button>
       </div>
       <div id="deep-modal-body" class="archive-modal-body"></div>
       <div class="archive-modal-footer">
         <button id="deep-modal-cancel" class="btn-secondary" data-i18n="modal.btn-deep-cancel">Cancel</button>
-        <button id="deep-modal-confirm" class="btn-archive-confirm" disabled>Move to Cold Storage (0)</button>
+        <button id="deep-modal-confirm" class="btn-archive-confirm" disabled>Move to the Vault (0)</button>
       </div>
     </div>
   </div>
@@ -535,7 +535,7 @@
     <button id="photo-lightbox-next" class="photo-lightbox-nav photo-lightbox-next" data-i18n-aria="tooltip.photo-next">&#x203a;</button>
   </div>
 
-  <script src="voice-logic.js?v=1.9.21"></script>
-  <script src="app.js?v=1.9.21"></script>
+  <script src="voice-logic.js?v=1.9.22"></script>
+  <script src="app.js?v=1.9.22"></script>
 </body>
 </html>

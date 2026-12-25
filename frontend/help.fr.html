@@ -280,12 +280,12 @@
         <div class="card-desc">Les anciens enregistrements dont vous n'avez pas besoin chaque jour mais auxquels vous souhaitez toujours accéder. Appuyez une fois sur <strong>📦 Archives</strong> pour inclure les fichiers d'archives dans le chat et la recherche. Utilisez <strong>/archive-review</strong> pour laisser l'IA suggérer ce qui est prêt à y être déplacé.</div> <!-- needs-review -->
       </div>
       <div class="card" style="border-left: 3px solid #a78bfa;">
-        <div class="card-title"><span class="card-icon">🔐</span>Stockage froid — rarement consulté, jamais chargé automatiquement</div> <!-- needs-review -->
-        <div class="card-desc">Les enregistrements que vous souhaitez conserver à long terme mais dont vous avez rarement besoin. Les fichiers de stockage froid ne sont <strong>jamais suggérés pour le nettoyage</strong> et ne sont <strong>jamais chargés automatiquement</strong> — ils ne s'ouvrent que lorsque vous le demandez. Utilisez <strong>/deep [nom]</strong> pour y déplacer un enregistrement. Lancez <strong>/recall [nom]</strong> pour rechercher dans le stockage froid, ou <strong>/recall</strong> seul pour parcourir tout ce qu'il contient.</div> <!-- needs-review -->
+        <div class="card-title"><span class="card-icon">🔐</span>Coffre-fort — rarement consulté, jamais chargé automatiquement</div> <!-- needs-review -->
+        <div class="card-desc">Les enregistrements que vous souhaitez conserver à long terme mais dont vous avez rarement besoin. Les fichiers du coffre-fort ne sont <strong>jamais suggérés pour le nettoyage</strong> et ne sont <strong>jamais chargés automatiquement</strong> — ils ne s'ouvrent que lorsque vous le demandez. Utilisez <strong>/deep [nom]</strong> pour y déplacer un enregistrement. Lancez <strong>/recall [nom]</strong> pour rechercher dans le coffre-fort, ou <strong>/recall</strong> seul pour parcourir tout ce qu'il contient.</div> <!-- needs-review -->
       </div>
       <div class="card" style="background: var(--surface2);">
         <div class="card-title" style="font-size:13px;color:var(--text-dim);">Déplacer des enregistrements entre les niveaux</div> <!-- needs-review -->
-        <div class="card-desc" style="font-size:13px;">Actif → Archives : <code style="font-family:monospace;color:var(--green)">/archive [nom]</code> ou <code style="font-family:monospace;color:var(--green)">/archive-review</code><br>Archives → Stockage froid : <code style="font-family:monospace;color:var(--green)">/deep [nom]</code> ou <code style="font-family:monospace;color:var(--green)">/deep-review</code><br>N'importe quel niveau → Actif : <code style="font-family:monospace;color:var(--green)">/restore [nom]</code></div> <!-- needs-review -->
+        <div class="card-desc" style="font-size:13px;">Actif → Archives : <code style="font-family:monospace;color:var(--green)">/archive [nom]</code> ou <code style="font-family:monospace;color:var(--green)">/archive-review</code><br>Archives → Coffre-fort : <code style="font-family:monospace;color:var(--green)">/deep [nom]</code> ou <code style="font-family:monospace;color:var(--green)">/deep-review</code><br>N'importe quel niveau → Actif : <code style="font-family:monospace;color:var(--green)">/restore [nom]</code></div> <!-- needs-review -->
       </div>
     </div>
   </div>
@@ -296,7 +296,7 @@
     <div class="cards">
       <div class="card">
         <div class="card-title"><span class="card-icon">💾</span>Votre mémoire, vos fichiers</div> <!-- needs-review -->
-        <div class="card-desc">Vos notes vivent dans votre propre compte — pas sur les serveurs de WhosWhoZoo. Vous pouvez tout exporter ou supprimer à tout moment. Il y a 4 fichiers actifs (people, reflections, fragments, loops), 4 fichiers d'archives pour les anciens enregistrements, et 4 fichiers de stockage froid pour les enregistrements à long terme rarement consultés.</div> <!-- needs-review -->
+        <div class="card-desc">Vos notes vivent dans votre propre compte — pas sur les serveurs de WhosWhoZoo. Vous pouvez tout exporter ou supprimer à tout moment. Il y a 4 fichiers actifs (people, reflections, fragments, loops), 4 fichiers d'archives pour les anciens enregistrements, et 4 fichiers du coffre-fort pour les enregistrements à long terme rarement consultés.</div> <!-- needs-review -->
       </div>
       <div class="card">
         <div class="card-title"><span class="card-icon">🧠</span>Claude lit tout, à chaque fois</div> <!-- needs-review -->
@@ -304,11 +304,11 @@
       </div>
       <div class="card">
         <div class="card-title"><span class="card-icon">📦</span>Les archives maintiennent la légèreté</div> <!-- needs-review -->
-        <div class="card-desc">Les enregistrements dont vous n'avez plus besoin quotidiennement sont déplacés vers les archives. Utilisez le bouton 📦 pour inclure les fichiers d'archives dans le chat et la recherche. Le stockage froid est séparé — utilisez <strong>/recall</strong> pour le rechercher. Les enregistrements du stockage froid ne sont jamais chargés automatiquement.</div> <!-- needs-review -->
+        <div class="card-desc">Les enregistrements dont vous n'avez plus besoin quotidiennement sont déplacés vers les archives. Utilisez le bouton 📦 pour inclure les fichiers d'archives dans le chat et la recherche. Le coffre-fort est séparé — utilisez <strong>/recall</strong> pour le rechercher. Les enregistrements du coffre-fort ne sont jamais chargés automatiquement.</div> <!-- needs-review -->
       </div>
       <div class="card">
         <div class="card-title"><span class="card-icon">🔒</span>Mémoire organisée — sans bruit extérieur</div> <!-- needs-review -->
-        <div class="card-desc">Claude ne lit que ce que vous avez enregistré — pas internet, pas les données des autres. C'est pourquoi les réponses s'appuient sur vos propres notes plutôt que sur des connaissances générales du web. Un conseil pratique : quand deux personnes partagent le même prénom, ou que vous hésitez sur l'orthographe, donnez le nom complet. Un nom partiel ou mal orthographié est le seul cas où Claude peut tomber sur le mauvais dossier, ou affirmer qu'une personne est absente alors qu'elle est bien là — si cela arrive, réinitialisez le contexte et redemandez avec le nom complet.</div> <!-- needs-review -->
+        <div class="card-desc">Claude ne lit que ce que vous avez enregistré — pas internet, pas les données des autres. C'est pourquoi les réponses s'appuient sur vos propres notes plutôt que sur des connaissances générales du web. Un conseil pratique : quand deux personnes partagent le même prénom, ou que vous hésitez sur l'orthographe, donnez le nom complet. Un nom partiel ou mal orthographié est le seul cas où Claude peut tomber sur le mauvais dossier, ou affirmer qu'une personne est absente alors qu'elle est bien là — si cela arrive, repartez à zéro avec /r et redemandez avec le nom complet.</div> <!-- needs-review -->
       </div>
       <div class="card">
         <div class="card-title"><span class="card-icon">🎙</span>Voix en entrée, voix en sortie</div> <!-- needs-review -->
@@ -358,7 +358,7 @@
         </div>
         <div class="cmd-row">
           <span class="cmd-name">/recall [query]</span>
-          <span class="cmd-desc">Parcourir les en-têtes du stockage froid (/recall seul — gratuit) ou rechercher par nom/sujet — Haiku trouve des correspondances (coûte des tokens). Appuyez sur un résultat pour le prévisualiser, le restaurer ou l'ajouter au contexte du chat.</span> <!-- needs-review -->
+          <span class="cmd-desc">Parcourir les en-têtes du coffre-fort (/recall seul — gratuit) ou rechercher par nom/sujet — Haiku trouve des correspondances (coûte des tokens). Appuyez sur un résultat pour le prévisualiser, le restaurer ou l'ajouter au contexte du chat.</span> <!-- needs-review -->
           <span class="cmd-badge badge-free">free*</span>
         </div>
         <div class="cmd-row">
@@ -412,12 +412,12 @@
         </div>
         <div class="cmd-row">
           <span class="cmd-name">/deep [query]</span>
-          <span class="cmd-desc">Déplacer un enregistrement vers le stockage froid (niveau d'accès rare)</span> <!-- needs-review -->
+          <span class="cmd-desc">Déplacer un enregistrement vers le coffre-fort (niveau d'accès rare)</span> <!-- needs-review -->
           <span class="cmd-badge badge-free">free</span>
         </div>
         <div class="cmd-row">
           <span class="cmd-name">/deep-review</span>
-          <span class="cmd-desc">L'IA suggère des candidats pour le stockage froid · ajoutez [file] [criteria]</span> <!-- needs-review -->
+          <span class="cmd-desc">L'IA suggère des candidats pour le coffre-fort · ajoutez [file] [criteria]</span> <!-- needs-review -->
           <span class="cmd-badge badge-tokens">tokens</span>
         </div>
         <div class="cmd-row">
@@ -427,7 +427,7 @@
         </div>
         <div class="cmd-row">
           <span class="cmd-name">/restore [query]</span>
-          <span class="cmd-desc">Restaurer un enregistrement des archives ou du stockage froid vers la mémoire active</span> <!-- needs-review -->
+          <span class="cmd-desc">Restaurer un enregistrement des archives ou du coffre-fort vers la mémoire active</span> <!-- needs-review -->
           <span class="cmd-badge badge-free">free</span>
         </div>
       </div>
@@ -510,7 +510,7 @@
         </div>
         <div class="cmd-row">
           <span class="cmd-name">/r</span>
-          <span class="cmd-desc">Réinitialiser le contexte de conversation (la mémoire reste chargée)</span> <!-- needs-review -->
+          <span class="cmd-desc">Repartir à zéro : efface le contexte de la conversation (la mémoire reste chargée)</span> <!-- needs-review -->
           <span class="cmd-badge badge-free">free</span>
         </div>
         <div class="cmd-row">
@@ -581,8 +581,8 @@
       </div>
       <div class="control-row">
         <span class="control-icon">⚡</span>
-        <span class="control-label">Haiku / Sonnet</span>
-        <span class="control-desc">Appuyez pour changer de modèle d'IA. Haiku est rapide et économique. Sonnet est plus intelligent pour les tâches complexes.</span> <!-- needs-review -->
+        <span class="control-label">Rapide / Approfondi</span>
+        <span class="control-desc">Appuyez pour changer de modèle d'IA. Rapide (Claude Haiku) est véloce et économique. Approfondi (Claude Sonnet) est plus intelligent pour les tâches complexes.</span> <!-- needs-review -->
       </div>
       <div class="control-row">
         <span class="control-icon">📋</span>
@@ -597,7 +597,7 @@
       <div class="control-row">
         <span class="control-icon">⚙</span>
         <span class="control-label">Paramètres</span> <!-- needs-review -->
-        <span class="control-desc">Mettez à jour votre URL Worker, changez votre mot de passe, configurez le déverrouillage par empreinte digitale, gérez les remplacements de clés API (Anthropic, ElevenLabs), configurez le verrouillage automatique, définissez un plafond de dépenses Anthropic quotidien ($1/$2/$5/$10/Jamais — par défaut $1/jour), choisissez votre langue d'affichage, activez ou désactivez Token Saver (activé par défaut — efface l'historique de conversation à la sortie du mode vocal pour économiser des tokens de contexte ; désactivez-le pour conserver l'historique entre les sessions vocales), ou déconnectez-vous. La clé d'accès n'est nécessaire que lors de la configuration initiale ou de la réinitialisation du mot de passe — Paramètres affiche un rappel à côté de Changer le mot de passe indiquant qu'elle peut être renouvelée sur whoszoo.app/setup.</span> <!-- needs-review -->
+        <span class="control-desc">Mettez à jour votre URL Worker, changez votre mot de passe, configurez le déverrouillage par empreinte digitale, gérez les remplacements de clés API (Anthropic, ElevenLabs), configurez le verrouillage automatique, définissez un plafond de dépenses Anthropic quotidien ($1/$2/$5/$10/Jamais — par défaut $1/jour), choisissez votre langue d'affichage, activez ou désactivez Oublier les échanges vocaux (activé par défaut — efface la conversation à la sortie du mode vocal pour que la suivante reparte à zéro ; désactivez-le pour conserver l'historique entre les sessions vocales), ou déconnectez-vous. La clé d'accès n'est nécessaire que lors de la configuration initiale ou de la réinitialisation du mot de passe — Paramètres affiche un rappel à côté de Changer le mot de passe indiquant qu'elle peut être renouvelée sur whoszoo.app/setup.</span> <!-- needs-review -->
       </div>
       <div class="control-row">
         <span class="control-icon">🌐</span>
@@ -612,12 +612,12 @@
       <div class="control-row">
         <span class="control-icon">📦</span>
         <span class="control-label">Archives</span> <!-- needs-review -->
-        <span class="control-desc">Appuyez pour inclure les fichiers d'archives dans le chat et la recherche. Appuyez à nouveau pour désactiver. Le stockage froid est séparé — utilisez /recall pour l'ouvrir.</span> <!-- needs-review -->
+        <span class="control-desc">Appuyez pour inclure les fichiers d'archives dans le chat et la recherche. Appuyez à nouveau pour désactiver. Le coffre-fort est séparé — utilisez /recall pour l'ouvrir.</span> <!-- needs-review -->
       </div>
       <div class="control-row">
         <span class="control-icon">🔐</span>
-        <span class="control-label">Stockage froid</span> <!-- needs-review -->
-        <span class="control-desc">Indique combien d'enregistrements sont dans le stockage froid. Appuyez pour les parcourir tous. Lorsqu'un enregistrement du stockage froid est chargé pour le chat, une barre violette apparaît au-dessus du champ de saisie — appuyez sur effacer pour le supprimer.</span> <!-- needs-review -->
+        <span class="control-label">Coffre-fort</span> <!-- needs-review -->
+        <span class="control-desc">Indique combien d'enregistrements sont dans le coffre-fort (🔐 Coffre-fort N). Appuyez pour les parcourir tous. Lorsqu'un enregistrement du coffre-fort est chargé pour le chat, une barre violette apparaît au-dessus du champ de saisie — appuyez sur effacer pour le supprimer.</span> <!-- needs-review -->
       </div>
     </div>
   </div>
@@ -640,8 +640,8 @@
         <div class="card-desc">Paramètres → Langue vocale. Définit la langue que Whisper écoute : English, हिन्दी (Hindi), Español ou Français. Par défaut : English. Fixer la langue empêche Whisper de générer du texte incorrect sur un audio quasi-silencieux — un défaut connu quand aucune langue n'est précisée. S'applique uniquement au mode Whisper ; Auto utilise la reconnaissance vocale du navigateur, qui détecte la langue automatiquement.</div> <!-- needs-review -->
       </div>
       <div class="card" style="border-left: 3px solid var(--text-dim);">
-        <div class="card-title"><span class="card-icon">💾</span>Token Saver — Paramètres → Token Saver</div> <!-- needs-review -->
-        <div class="card-desc">Contrôle ce qui arrive à la conversation lorsque vous fermez le mode vocal. <strong>Activé (par défaut) :</strong> l'historique de conversation est effacé à la sortie — libère des tokens de contexte pour que la prochaine session démarre à zéro. <strong>Désactivé :</strong> l'historique de conversation est conservé — vous pouvez reprendre le chat exactement là où vous l'avez laissé après avoir fermé le mode vocal. Désactivez-le si vous voulez conserver le contexte entre les sessions vocales.</div> <!-- needs-review -->
+        <div class="card-title"><span class="card-icon">💾</span>Oublier les échanges vocaux — Paramètres → Oublier les échanges vocaux</div> <!-- needs-review -->
+        <div class="card-desc">Contrôle ce qui arrive à la conversation lorsque vous fermez le mode vocal. <strong>Activé (par défaut) :</strong> la conversation est effacée à la sortie pour que la suivante reparte à zéro. Votre mémoire n'est pas touchée. <strong>Désactivé :</strong> l'historique de conversation est conservé — vous pouvez reprendre le chat exactement là où vous l'avez laissé après avoir fermé le mode vocal. Désactivez-le si vous voulez conserver le contexte entre les sessions vocales.</div> <!-- needs-review -->
       </div>
     </div>
   </div>
@@ -655,8 +655,8 @@
       <div class="tip"><strong>Ajoutez une portée de fichier à n'importe quelle recherche.</strong> <code style="font-family:monospace;color:var(--green)">/edit people adam</code> limite à people.md. <code style="font-family:monospace;color:var(--green)">/archive loops</code> archive uniquement depuis loops.md.</div> <!-- needs-review -->
       <div class="tip"><strong>Les archives maintiennent Claude rapide.</strong> Déplacez les enregistrements périmés vers les archives. Ils restent consultables avec le bouton 📦 Archives activé — ils ne sont simplement pas chargés à chaque message du chat.</div> <!-- needs-review -->
       <div class="tip"><strong>La voix ignore les URL et le code.</strong> En mode conversation, les liens disent « voir le lien dans le chat » et le code dit « voir le code dans le chat » — le contenu complet est toujours dans la bulle de chat.</div> <!-- needs-review -->
-      <div class="tip"><strong>/r est votre soupape de réinitialisation.</strong> Si une conversation déraille, /r efface le contexte sans perdre vos fichiers mémoire.</div> <!-- needs-review -->
-      <div class="tip"><strong>Ajoutez des enregistrements du stockage froid au chat.</strong> Utilisez <strong>/recall [nom]</strong> pour trouver un enregistrement du stockage froid, puis appuyez sur « Utiliser dans le chat » — une barre violette apparaît au-dessus du champ de saisie confirmant que l'enregistrement est chargé. Claude le verra dans chaque message jusqu'à ce que vous appuyiez sur effacer.</div> <!-- needs-review -->
+      <div class="tip"><strong>/r est votre soupape de réinitialisation.</strong> Si une conversation déraille, /r repart à zéro sans perdre vos fichiers mémoire.</div> <!-- needs-review -->
+      <div class="tip"><strong>Ajoutez des enregistrements du coffre-fort au chat.</strong> Utilisez <strong>/recall [nom]</strong> pour trouver un enregistrement du coffre-fort, puis appuyez sur « Utiliser dans le chat » — une barre violette apparaît au-dessus du champ de saisie confirmant que l'enregistrement est chargé. Claude le verra dans chaque message jusqu'à ce que vous appuyiez sur effacer.</div> <!-- needs-review -->
       <div class="tip"><strong>Les fichiers mémoire sont en Markdown.</strong> Lorsque vous modifiez des enregistrements directement avec <code style="font-family:monospace;color:var(--green)">/edit</code>, les en-têtes utilisent <code style="font-family:monospace;color:var(--green);">##</code>, les puces utilisent <code style="font-family:monospace;color:var(--green);">-</code>, et le gras utilise <code style="font-family:monospace;color:var(--green);">**texte**</code>. Vous n'êtes pas sûr de la syntaxe ? <a href="https://www.markdownguide.org/basic-syntax/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">Syntaxe Markdown de base →</a></div> <!-- needs-review -->
       <div class="tip"><strong>Installez sur votre écran d'accueil pour une expérience d'app native.</strong> L'app fonctionne comme une app installée en plein écran sur les deux plateformes — sans App Store requis.<br><br>
         <strong>Chrome, Edge ou Samsung Internet :</strong> après connexion, repérez une bannière <em>Installer</em> en un tap au-dessus du champ de message — appuyez dessus, c'est fait. N'apparaît pas si l'app est déjà installée. Sur iPhone, la même bannière affiche les étapes Partager → <em>Sur l'écran d'accueil</em> au lieu d'un bouton Installer (voir ci-dessous).<br><br> <!-- needs-review -->

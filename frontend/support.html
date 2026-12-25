@@ -424,10 +424,10 @@
           <div class="kv-row"><span class="kv-key" style="min-width:220px;">archive_loops.md</span><span class="kv-val">Archive tier — closed loops</span></div>
           <div class="kv-row"><span class="kv-key" style="min-width:220px;">archive_reflections.md</span><span class="kv-val">Archive tier</span></div>
           <div class="kv-row"><span class="kv-key" style="min-width:220px;">archive_fragments.md</span><span class="kv-val">Archive tier</span></div>
-          <div class="kv-row"><span class="kv-key" style="min-width:220px;">deeparchive_people.md</span><span class="kv-val">Cold storage — searched via /recall only</span></div>
-          <div class="kv-row"><span class="kv-key" style="min-width:220px;">deeparchive_loops.md</span><span class="kv-val">Cold storage</span></div>
-          <div class="kv-row"><span class="kv-key" style="min-width:220px;">deeparchive_reflections.md</span><span class="kv-val">Cold storage</span></div>
-          <div class="kv-row"><span class="kv-key" style="min-width:220px;">deeparchive_fragments.md</span><span class="kv-val">Cold storage</span></div>
+          <div class="kv-row"><span class="kv-key" style="min-width:220px;">deeparchive_people.md</span><span class="kv-val">Vault — searched via /recall only</span></div>
+          <div class="kv-row"><span class="kv-key" style="min-width:220px;">deeparchive_loops.md</span><span class="kv-val">Vault</span></div>
+          <div class="kv-row"><span class="kv-key" style="min-width:220px;">deeparchive_reflections.md</span><span class="kv-val">Vault</span></div>
+          <div class="kv-row"><span class="kv-key" style="min-width:220px;">deeparchive_fragments.md</span><span class="kv-val">Vault</span></div>
         </div>
       </div>
     </div>
@@ -557,7 +557,7 @@ Hasn't been in touch since 2022.</pre>
             <span class="kv-val">The 4 <code style="font-family:monospace;font-size:12px;color:var(--green)">archive_*.md</code> files. Loaded only when the 📦 Archive toggle is ON. Older records that aren't current but might be relevant.</span>
           </div>
           <div class="kv-row">
-            <span class="kv-key" style="min-width:130px;">Cold storage</span>
+            <span class="kv-key" style="min-width:130px;">Vault</span>
             <span class="kv-val">The 4 <code style="font-family:monospace;font-size:12px;color:var(--green)">deeparchive_*.md</code> files. Never auto-loaded. Searchable via <code style="font-family:monospace;font-size:12px;color:var(--green)">/recall</code>. Unlimited size — records here never count against Claude's context window.</span>
           </div>
         </div>
@@ -566,7 +566,7 @@ Hasn't been in touch since 2022.</pre>
 
     <!-- Move records down -->
     <div class="card" style="margin-top:14px;">
-      <div class="card-title">Move records down the ladder (active → archive → cold)</div>
+      <div class="card-title">Move records down the ladder (active → archive → vault)</div>
       <div class="card-desc">
         <div class="kv-list" style="margin-top:8px;">
           <div class="kv-row">
@@ -579,15 +579,15 @@ Hasn't been in touch since 2022.</pre>
           </div>
           <div class="kv-row">
             <span class="kv-key" style="min-width:200px;"><code style="font-family:monospace;font-size:12px;color:var(--green)">/deep [name]</code></span>
-            <span class="kv-val">Manual move to cold storage</span>
+            <span class="kv-val">Manual move to the vault</span>
           </div>
           <div class="kv-row">
             <span class="kv-key" style="min-width:200px;"><code style="font-family:monospace;font-size:12px;color:var(--green)">/deep-review</code></span>
-            <span class="kv-val">AI surfaces candidates from archive → cold storage</span>
+            <span class="kv-val">AI surfaces candidates from archive → vault</span>
           </div>
           <div class="kv-row">
             <span class="kv-key" style="min-width:200px;">Edit modal buttons</span>
-            <span class="kv-val">Open any record with <code style="font-family:monospace;font-size:12px;color:var(--green)">/edit [name]</code> — tap <strong>→ Archive</strong> or <strong>→ Cold</strong> to move in one tap</span>
+            <span class="kv-val">Open any record with <code style="font-family:monospace;font-size:12px;color:var(--green)">/edit [name]</code> — tap <strong>→ Archive</strong> or <strong>→ Vault</strong> to move in one tap</span>
           </div>
         </div>
       </div>
@@ -595,12 +595,12 @@ Hasn't been in touch since 2022.</pre>
 
     <!-- Move records up -->
     <div class="card" style="margin-top:14px;">
-      <div class="card-title">Move records up the ladder (cold → archive → active)</div>
+      <div class="card-title">Move records up the ladder (vault → archive → active)</div>
       <div class="card-desc">
         <div class="kv-list" style="margin-top:8px;">
           <div class="kv-row">
             <span class="kv-key" style="min-width:200px;"><code style="font-family:monospace;font-size:12px;color:var(--green)">/restore [name]</code></span>
-            <span class="kv-val">Restore a record from archive or cold storage back to active — works from any tier</span>
+            <span class="kv-val">Restore a record from archive or the vault back to active — works from any tier</span>
           </div>
         </div>
       </div>
@@ -621,7 +621,7 @@ Hasn't been in touch since 2022.</pre>
           </div>
           <div class="kv-row">
             <span class="kv-key" style="min-width:200px;"><code style="font-family:monospace;font-size:12px;color:var(--green)">/recall [name or topic]</code></span>
-            <span class="kv-val">Search cold storage by heading. Bare <code style="font-family:monospace;font-size:12px;color:var(--green)">/recall</code> browses all cold records grouped by file.</span>
+            <span class="kv-val">Search the vault by heading. Bare <code style="font-family:monospace;font-size:12px;color:var(--green)">/recall</code> browses all vault records grouped by file.</span>
           </div>
         </div>
       </div>
@@ -656,7 +656,7 @@ Hasn't been in touch since 2022.</pre>
           </div>
           <div class="kv-row">
             <span class="kv-key" style="min-width:80px;">85%</span>
-            <span class="kv-val">Stronger nudge. If archive is large, suggests cold storage commands alongside archive tools.</span>
+            <span class="kv-val">Stronger nudge. If archive is large, suggests vault commands alongside archive tools.</span>
           </div>
           <div class="kv-row">
             <span class="kv-key" style="min-width:80px;">95%</span>
@@ -683,11 +683,11 @@ Hasn't been in touch since 2022.</pre>
           </div>
           <div class="step">
             <span class="step-num">3</span>
-            <span><strong>When 85%+ hits with a substantial archive:</strong> time for cold storage. Run <code>/deep-review</code> or tap → Cold in the edit modal.</span>
+            <span><strong>When 85%+ hits with a substantial archive:</strong> time for the vault. Run <code>/deep-review</code> or tap → Vault in the edit modal.</span>
           </div>
           <div class="step">
             <span class="step-num">4</span>
-            <span><strong>Don't worry about losing records.</strong> <code>/recall</code> finds anything in cold storage. <code>/restore</code> brings it back in one command.</span>
+            <span><strong>Don't worry about losing records.</strong> <code>/recall</code> finds anything in the vault. <code>/restore</code> brings it back in one command.</span>
           </div>
         </div>
       </div>

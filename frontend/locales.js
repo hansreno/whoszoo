@@ -68,8 +68,8 @@ const LOCALES = {
     "settings.opt-on":          "On",
     "settings.opt-off":         "Off",
     "settings.label-cap":       "Daily spend cap",
-    "settings.label-token-saver":  "Token Saver",
-    "settings.hint-token-saver":   "Clears conversation history when you exit voice mode.",
+    "settings.label-token-saver":  "Forget voice chats",
+    "settings.hint-token-saver":   "Starts a fresh conversation each time you leave voice mode, which keeps replies cheaper. Your memory is not affected.",
     "settings.label-language":  "Language",
     "settings.toggle-advanced": "Advanced",
     "settings.toggle-apikeys":  "API Keys",
@@ -124,7 +124,7 @@ const LOCALES = {
     "loading.text": "Loading your memories...",
 
     // ---- Chat UI ----
-    "chat.cold-storage-cleared": "Cold storage record cleared from context.",
+    "chat.cold-storage-cleared": "Vault record cleared from context.",
     "chat.cleared":              "Chat cleared. Memory still loaded.",
     "chat.biometric-offer":      "Enable fingerprint unlock to sign in without typing your passphrase next time.",
     "chat.input-placeholder":    "Ask your memory...",
@@ -172,10 +172,10 @@ const LOCALES = {
     "modal.btn-archive-cancel": "Cancel",
     "modal.btn-archive-confirm": "Archive Selected ({n})",
 
-    // ---- Modals — Cold Storage Review ----
-    "modal.deep-title":      "Cold Storage Review",
+    // ---- Modals — Vault Review ----
+    "modal.deep-title":      "Vault Review",
     "modal.btn-deep-cancel": "Cancel",
-    "modal.btn-deep-confirm": "Move to Cold Storage ({n})",
+    "modal.btn-deep-confirm": "Move to the Vault ({n})",
 
     // ---- Modals — Compact Review ----
     "modal.compact-title":      "Compact Review",
@@ -254,7 +254,7 @@ const LOCALES = {
     "error.network": "Couldn't reach your memory. Check your connection and try again.",
     "error.busy": "Claude is busy right now. Try again in a moment.",
     "error.cap": "You've reached today's spend limit. You can raise it in Settings.",
-    "error.memory-full": "Your memory is too big to send in one go. Turn 📦 Archive off, or move older records to cold storage with /deep-review.",
+    "error.memory-full": "Your memory is too big to send in one go. Turn 📦 Archive off, or move older records to the vault with /deep-review.",
     "error.session-ended": "Your session ended — unlock to continue.",
     "error.generic": "Something went wrong — your message wasn't sent.",
     "error.btn-retry": "Try again",
@@ -278,7 +278,7 @@ const LOCALES = {
     "toast.nothing-to-copy":          "Nothing to copy.",
     "toast.conversation-copied":      "Conversation copied.",
     "toast.copy-failed":              "Copy failed — try selecting manually.",
-    "toast.context-reset":            "Context reset — memory still loaded.",
+    "toast.context-reset":            "Fresh start — memory still loaded.",
     "toast.mic-denied":               "Microphone access denied.",
     "toast.transcription-failed":     "Transcription failed — try again, or type your message instead.",
     "toast.max-attachments":          "Max {n} attachments per message.",
@@ -290,21 +290,21 @@ const LOCALES = {
     "toast.cap-disabled":             "Daily spend cap disabled.",
     "toast.cap-set":                  "Daily spend cap set to ${n}/day.",
     "toast.cap-save-failed":          "Couldn't save cap: {error}",
-    "toast.model-sonnet":             "Switched to Sonnet (higher quality)",
-    "toast.model-haiku":              "Switched to Haiku (lower cost)",
+    "toast.model-sonnet":             "Switched to Thorough (smarter, costs more)",
+    "toast.model-haiku":              "Switched to Quick (lower cost)",
     "toast.voice-switched":           "Voice: {name}",
     "toast.voice-input-set":          "Voice input: {label}",
     "toast.photo-delete-failed":      "Could not delete photo: {error}",
     "cmd.desc.archive":                    "move a record to archive (fuzzy search)",
     "cmd.desc.archive-review":             "AI suggests archive candidates · add [file] [deep] [context]",
     "cmd.desc.archive-review-ignored":     "view and un-ignore dismissed archive suggestions",
-    "cmd.desc.deep":                       "move a record to cold storage (rarely accessed tier)",
-    "cmd.desc.deep-review":                "AI suggests cold storage candidates from long-term tier",
+    "cmd.desc.deep":                       "move a record to the vault (rarely accessed tier)",
+    "cmd.desc.deep-review":                "AI suggests vault candidates from long-term tier",
     "cmd.desc.deep-review-ignored":        "view and un-ignore dismissed deep-review suggestions",
     "cmd.desc.audit":                      "scan memory for integrity issues (quick scan, free)",
-    "cmd.desc.audit-deep":                 "+ Haiku-assisted near-duplicate and name-mismatch detection (~3¢)",
+    "cmd.desc.audit-deep":                 "+ AI-assisted near-duplicate and name-mismatch detection (~3¢)",
     "cmd.desc.audit-ignored":              "view and un-ignore dismissed audit findings",
-    "cmd.desc.restore":                    "restore a record from archive or cold storage back to active",
+    "cmd.desc.restore":                    "restore a record from archive or the vault back to active",
     "cmd.desc.cls":                        "clear visible chat AND reset Claude's context (drops conversation history)",
     "cmd.desc.compact":                    "compact a specific record — choose Normal/Medium/High in the preview",
     "cmd.desc.compact-review":             "surface verbose records across all four files",
@@ -320,10 +320,10 @@ const LOCALES = {
     "cmd.desc.browse-archive-loops":       "list archived loops sorted by size",
     "cmd.desc.browse-archive-fragments":   "list archived fragments sorted by size",
     "cmd.desc.browse-archive-reflections": "list archived reflections sorted by size",
-    "cmd.desc.browse-cold-people":         "list cold-storage people sorted by size",
-    "cmd.desc.browse-cold-loops":          "list cold-storage loops sorted by size",
-    "cmd.desc.browse-cold-fragments":      "list cold-storage fragments sorted by size",
-    "cmd.desc.browse-cold-reflections":    "list cold-storage reflections sorted by size",
+    "cmd.desc.browse-cold-people":         "list vault people sorted by size",
+    "cmd.desc.browse-cold-loops":          "list vault loops sorted by size",
+    "cmd.desc.browse-cold-fragments":      "list vault fragments sorted by size",
+    "cmd.desc.browse-cold-reflections":    "list vault reflections sorted by size",
     "cmd.desc.costs":                      "show today's and weekly Claude API cost estimate",
     "cmd.desc.delete":                     "permanently delete a record (requires typing delete)",
     "cmd.desc.diagnostics":                "system health: memory sizes, cost log, voice allowance, errors",
@@ -339,14 +339,14 @@ const LOCALES = {
     "cmd.desc.mnemonic":                   "[name] to generate · [name: your text] to save your own",
     "cmd.desc.l":                          "lock the app immediately",
     "cmd.desc.r":                          "drop conversation history (chat scroll stays · memory files stay loaded)",
-    "cmd.desc.recall":                     "browse cold storage headings · ¢ with a search term",
+    "cmd.desc.recall":                     "browse vault headings · ¢ with a search term",
     "cmd.desc.references":                 "find all records that mention a name or topic",
     "cmd.desc.import-contacts":             "import contacts from a .vcf (vCard) or .csv file — creates people.md records",
     "cmd.desc.reset":                      "wipe all memory files to blank templates (requires Access Key)",
     "cmd.desc.transfer":                   "send this conversation to your other device (picked up within 12 hours)",
     "transfer.sent":                       "📲 Sent. Open WhosWhoZoo on your other device to pick it up (kept for 12 hours).",
     "transfer.nothing":                    "Nothing to transfer yet — this conversation is empty.",
-    "transfer.too-large":                  "This conversation is too long to transfer. Try again after a context reset (/r).",
+    "transfer.too-large":                  "This conversation is too long to transfer. Try again after a fresh start (/r).",
     "transfer.failed":                     "Couldn't send the conversation — check your connection and try again.",
     "transfer.photo-note":                 "📷 Photo attached on the other device",
     "transfer.card":                       "📲 Conversation from your {device} · {age}",
@@ -363,8 +363,8 @@ const LOCALES = {
     "transfer.age.h":                      "{n} h ago",
     "tooltip.apikey-save":     "Write-only — once saved the value cannot be read back",
     "tooltip.apikey-clear":    "Removes your saved key and reverts to the key set during installation",
-    "tooltip.deep-badge":      "Cold storage — tap to browse",
-    "tooltip.cls-btn":         "Tap: clear chat (/cls) · Long-press: reset context (/r)",
+    "tooltip.deep-badge":      "Vault — tap to browse",
+    "tooltip.cls-btn":         "Tap: clear chat (/cls) · Long-press: fresh start (/r)",
     "tooltip.copy-chat":       "Copy conversation",
     "tooltip.settings":        "Settings",
     "tooltip.model-btn":       "Tap to switch model",
@@ -372,12 +372,12 @@ const LOCALES = {
     "archive.label.off":       "📦 Archive: OFF",
     "archive.label.on":        "📦 Archive: ON",
     "archive.tip.off":         "Archive OFF — active memory only. Tap to include older archived records in chat and search.",
-    "archive.tip.on":          "Archive ON — older records included in chat. Uses more tokens. Tap to turn off.",
-    "header.context-reset":    "↺ Context Reset",
-    "tooltip.vault-clear":     "Remove cold storage record from context",
+    "archive.tip.on":          "Archive ON — older records included in chat. Each message costs a little more. Tap to turn off.",
+    "header.context-reset":    "↺ Fresh start",
+    "tooltip.vault-clear":     "Remove vault record from context",
     "tooltip.attach-btn":      "Attach file",
     "tooltip.conv-btn":        "Conversation Mode",
-    "tooltip.conv-reset-ctx":  "Clear conversation history — memory stays loaded",
+    "tooltip.conv-reset-ctx":  "Start a fresh conversation — your memory stays loaded",
     "tooltip.conv-voice":      "Tap to cycle voices",
     "tooltip.conv-archive":    "Tap to include archive files in chat",
     "tooltip.conv-transfer":   "Send this conversation to your other device",
@@ -418,8 +418,8 @@ const LOCALES = {
     "tooltip.voice-unsupported":"Voice not supported in this browser",
     "tooltip.sort-name":       "Sort by name",
     "tooltip.sort-size":       "Sort by size",
-    "tooltip.cache-hit":       "Prompt cache hit — your memory was already cached, this message used ~90% fewer tokens",
-    "tooltip.cache-miss":      "New session — memory was re-read and cached. Future messages this session will cost much less",
+    "tooltip.cache-hit":       "Your memory was already loaded, so this reply cost about 90% less",
+    "tooltip.cache-miss":      "First reply of this session — your memory was loaded, so the next replies will cost much less",
     "tooltip.dismiss":         "Dismiss",
     "install.banner":          "Add WhosWhoZoo to your home screen for quicker access.",
     "install.btn":             "Install",
@@ -433,14 +433,14 @@ const LOCALES = {
     "tooltip.show-passphrase": "Show passphrase",
     "tooltip.stop-btn":          "Stop generating",
     "tooltip.send":              "Send",
-    "tooltip.model-sonnet":      "Sonnet — smarter, more nuanced answers. ~5× higher cost per message. Tap to switch to Haiku.",
-    "tooltip.model-haiku":       "Haiku — fast and low cost. Best for everyday questions. Tap to switch to Sonnet for complex tasks.",
-    "tooltip.badge-memory-only": "~{totalK}K tokens · {pct} of memory budget (no chat history yet)",
-    "tooltip.badge-breakdown":   "~{totalK}K tokens · {pct} of budget ({parts})",
-    "tooltip.badge-part-memory": "{n}K memory",
-    "tooltip.badge-part-vault":  "{n}K vault",
-    "tooltip.badge-part-history":"{n}K history",
-    "tooltip.conv-ctx-suffix":   " — tap ↺ to clear history if responses feel slow or incomplete",
+    "tooltip.model-sonnet":      "Thorough — smarter, more careful answers (Claude Sonnet). About 5× the cost per message. Tap for Quick.",
+    "tooltip.model-haiku":       "Quick — fast and low cost (Claude Haiku). Best for everyday questions. Tap for Thorough on harder ones.",
+    "tooltip.badge-memory-only": "{pct} full — your memory takes up {pct} of what Claude can read in one message",
+    "tooltip.badge-breakdown":   "{pct} full — of what Claude can read in one message: {parts}",
+    "tooltip.badge-part-memory": "memory {n}%",
+    "tooltip.badge-part-vault":  "vault record {n}%",
+    "tooltip.badge-part-history":"this chat {n}%",
+    "tooltip.conv-ctx-suffix":   " — tap ↺ Fresh start if replies feel slow or incomplete",
 
     // ---- Daily brief (open loops at session start) ----
     "brief.header":              "📋 Open loops — {summary}",
@@ -483,8 +483,8 @@ const LOCALES = {
     "everyday.conflict-reload": "Reload record",
     "everyday.conflict-dismiss": "Dismiss",
     "everyday.context-reset-btn": "Reset (/r)",
-    "everyday.context-warning": "{n} exchanges in · consider resetting to reduce token usage and costs.",
-    "everyday.divider-label": "✓ Context Reset",
+    "everyday.context-warning": "{n} exchanges in · a fresh start would make replies cheaper and faster.",
+    "everyday.divider-label": "✓ Fresh start",
     "everyday.divider-text": "Claude only sees messages below this point.",
     "everyday.welcome-title": "Who's in your zoo?",
     "everyday.welcome-sub": "Tell me about the people in your life — then ask me anything about them.",
@@ -533,7 +533,7 @@ const LOCALES = {
     "everyday.polish-failed": "Couldn't polish entry: {error}",
     "everyday.journal-not-saved": "Journal entry wasn't saved — Claude didn't generate a write proposal. Try /journal to start a new entry, or type more detail into the chat and ask it to save.",
     "everyday.hint-archive": "📦 Search archive?",
-    "everyday.hint-cold": "🔐 Search cold storage?",
+    "everyday.hint-cold": "🔐 Search the vault?",
     "everyday.write-cut-off": "⚠ A memory update was proposed but the response was cut off before it could be parsed. Nothing was saved. Try asking again.",
     "everyday.write-parse-skipped": "⚠ {n} of {total} proposed update(s) could not be parsed and were skipped.",
     "everyday.settings-advanced": "Advanced",
@@ -570,11 +570,11 @@ const LOCALES = {
     "everyday.import-type-html": "Type <strong>overwrite</strong> to confirm",
     "everyday.import-confirm-ph": "Type \"overwrite\" to confirm",
     "everyday.delete-warn-archive": "⚠ Archived record — no restore path if deleted",
-    "everyday.delete-warn-cold": "⚠ Cold storage record — no restore path if deleted",
+    "everyday.delete-warn-cold": "⚠ Vault record — no restore path if deleted",
     "everyday.loop-closed": "Loop closed ✓",
     "everyday.loop-reopened": "Loop reopened",
     "tidy.archive-ignored-title": "Archive ignored",
-    "tidy.deep-ignored-title": "Cold storage ignored",
+    "tidy.deep-ignored-title": "Vault ignored",
     "tidy.audit-ignored-title": "Audit ignored",
     "tidy.archive-ignored-empty": "Nothing dismissed yet. Use /archive-review and tap Skip on any candidate to add it here.",
     "tidy.deep-ignored-empty": "Nothing dismissed yet. Use /deep-review and tap Skip on any candidate to add it here.",
@@ -591,14 +591,14 @@ const LOCALES = {
     "tidy.pruned": "Pruned {n} ghost entries.",
     "tidy.prune-failed": "Prune failed: {error}",
     "tidy.analyzing": "Analyzing {label}...",
-    "tidy.analyzing-cold": "Analyzing {label} for cold storage candidates...",
+    "tidy.analyzing-cold": "Analyzing {label} for vault candidates...",
     "tidy.label-all-files": "all memory files",
     "tidy.label-all-archive": "all archive files",
     "tidy.label-deep": "deep",
     "tidy.no-archive-candidates": "No archive candidates found.",
-    "tidy.no-cold-candidates": "No cold storage candidates found.",
+    "tidy.no-cold-candidates": "No vault candidates found.",
     "tidy.archive-review-failed": "Archive review failed: {error}",
-    "tidy.deep-review-failed": "Cold storage review failed: {error}",
+    "tidy.deep-review-failed": "Vault review failed: {error}",
     "tidy.candidates-found-one": "1 candidate found — scroll to review all before selecting",
     "tidy.candidates-found-many": "{n} candidates found — scroll to review all before selecting",
     "tidy.candidates-left-one": "1 candidate — scroll to review all before selecting",
@@ -613,14 +613,14 @@ const LOCALES = {
     "tidy.archived-list": "Archived: {list}",
     "tidy.failed-list": "⚠ Failed: {list}",
     "tidy.archive-failed": "Archive failed: {error}",
-    "tidy.moving-cold-one": "Moving 1 item to cold storage...",
-    "tidy.moving-cold-many": "Moving {n} items to cold storage...",
-    "tidy.moved-cold-list": "Moved to cold storage: {list}.",
-    "tidy.cold-tutorial-one": " Use /recall to find it or /restore to bring it back. The 🔐 badge in the header shows your cold storage count and browses all records when tapped.",
-    "tidy.cold-tutorial-many": " Use /recall to find them or /restore to bring any back. The 🔐 badge in the header shows your cold storage count and browses all records when tapped.",
+    "tidy.moving-cold-one": "Moving 1 item to the vault...",
+    "tidy.moving-cold-many": "Moving {n} items to the vault...",
+    "tidy.moved-cold-list": "Moved to the vault: {list}.",
+    "tidy.cold-tutorial-one": " Use /recall to find it or /restore to bring it back. The 🔐 badge in the header shows your vault count and browses all records when tapped.",
+    "tidy.cold-tutorial-many": " Use /recall to find them or /restore to bring any back. The 🔐 badge in the header shows your vault count and browses all records when tapped.",
     "tidy.cold-move-hiccup": "⚠ {names} was not moved — nothing was changed or lost. This is a temporary storage hiccup (Cloudflare KV occasionally lags on a write verify). Run /deep again and select it — it will go through.",
     "tidy.error-detail": " Error detail: {detail}",
-    "tidy.cold-move-failed": "Cold storage move failed: {error}",
+    "tidy.cold-move-failed": "Vault move failed: {error}",
     "tidy.searching": "Searching for \"{query}\"...",
     "tidy.searching-incl-archive": "Searching for \"{query}\" (including archive)...",
     "tidy.searching-archived": "Searching all archived tiers for \"{query}\"...",
@@ -629,24 +629,24 @@ const LOCALES = {
     "tidy.no-heading": "No record heading matches \"{query}\". Try /references {query} to search content.",
     "tidy.no-heading-archive": "No record heading matches \"{query}\". For content search try /references {query} · for criteria-based review try /archive-review fragments deep {query}",
     "tidy.no-heading-content": "No record heading matches \"{query}\". Try /references {query} to search record content.{hint}",
-    "tidy.archive-hint": " · enable 📦 Archive to include older records, or use /recall to search cold storage",
+    "tidy.archive-hint": " · enable 📦 Archive to include older records, or use /recall to search the vault",
     "tidy.fallback-note": " (no heading match — showing content matches)",
     "tidy.found-restore-one": "Found 1 match for \"{query}\". Tap it to restore to active memory:",
     "tidy.found-restore-many": "Found {n} matches for \"{query}\". Tap one to restore to active memory:",
     "tidy.found-archive-one": "Found 1 match for \"{query}\"{note}. Tap it to archive:",
     "tidy.found-archive-many": "Found {n} matches for \"{query}\"{note}. Tap one to archive:",
-    "tidy.found-cold-one": "Found 1 match for \"{query}\". Tap it to move to cold storage:",
-    "tidy.found-cold-many": "Found {n} matches for \"{query}\". Tap one to move to cold storage:",
+    "tidy.found-cold-one": "Found 1 match for \"{query}\". Tap it to move to the vault:",
+    "tidy.found-cold-many": "Found {n} matches for \"{query}\". Tap one to move to the vault:",
     "tidy.found-compact": "Found {n} matches for \"{query}\"{note}. Tap one to compact:",
     "tidy.found-edit": "Found {n} matches for \"{query}\"{note}. Tap one to edit:",
     "tidy.found-delete": "Found {n} matches for \"{query}\"{note}. Tap one to delete:",
     "tidy.tier-active": "ACTIVE",
     "tidy.tier-archive": "ARCHIVE",
-    "tidy.tier-cold": "COLD",
-    "tidy.tier-cold-storage": "COLD STORAGE",
+    "tidy.tier-cold": "VAULT",
+    "tidy.tier-cold-storage": "VAULT",
     "tidy.restore-to-file": "Restore to {file}?",
     "tidy.restore": "Restore",
-    "tidy.from-cold": "cold storage",
+    "tidy.from-cold": "the vault",
     "tidy.from-archive": "archive",
     "tidy.restored-from": "Restored \"{section}\" from {from} → {to}. It is now in your active memory and will be included in all chats.",
     "tidy.restore-failed": "Restore failed: {error}",
@@ -655,9 +655,9 @@ const LOCALES = {
     "tidy.move-to-file": "Move to {file}?",
     "tidy.archive-btn": "Archive",
     "tidy.archived-from": "Archived \"{section}\" from {file}.",
-    "tidy.move-to-cold-q": "Move to cold storage?",
-    "tidy.move-to-cold-btn": "Move to Cold Storage",
-    "tidy.moved-to-cold": "Moved \"{section}\" to cold storage.{tutorial}",
+    "tidy.move-to-cold-q": "Move to the vault?",
+    "tidy.move-to-cold-btn": "Move to the Vault",
+    "tidy.moved-to-cold": "Moved \"{section}\" to the vault.{tutorial}",
     "tidy.move-failed": "Move failed: {error}",
     "tidy.searching-refs": "Searching all records for references to \"{query}\"...",
     "tidy.searching-refs-archive": "Searching all records for references to \"{query}\" (including archive)...",
@@ -674,7 +674,7 @@ const LOCALES = {
     "tidy.restore-q": "Restore \"{section}\" to {file}?",
     "tidy.to-active": "→ Active",
     "tidy.to-archive": "→ Archive",
-    "tidy.to-cold": "→ Cold",
+    "tidy.to-cold": "→ Vault",
     "tidy.restored-to-active-arrow": "Restored \"{section}\" → active memory.",
     "tidy.restored-to-archive-arrow": "Restored \"{section}\" → archive.",
     "tidy.col-name": "Name",
@@ -692,25 +692,25 @@ const LOCALES = {
     "tidy.save-empty": "Save failed: record cannot be empty.",
     "tidy.saved-short": "Saved",
     "tidy.save-failed": "Save failed: {error}",
-    "tidy.loaded-from-cold": "🔐 \"{section}\" loaded from cold storage — stays in chat until you tap clear.",
-    "tidy.cold-file-label": "[cold storage]",
-    "tidy.loading-cold": "Loading cold storage contents...",
-    "tidy.cold-empty": "Cold storage is empty. Use /deep or /deep-review to move records here.",
-    "tidy.cold-total-one": "Cold Storage — 1 record",
-    "tidy.cold-total-many": "Cold Storage — {n} records",
+    "tidy.loaded-from-cold": "🔐 \"{section}\" loaded from the vault — stays in chat until you tap clear.",
+    "tidy.cold-file-label": "[vault]",
+    "tidy.loading-cold": "Loading vault contents...",
+    "tidy.cold-empty": "The vault is empty. Use /deep or /deep-review to move records here.",
+    "tidy.cold-total-one": "Vault — 1 record",
+    "tidy.cold-total-many": "Vault — {n} records",
     "tidy.group-people": "People",
     "tidy.group-loops": "Loops",
     "tidy.group-reflections": "Reflections",
     "tidy.group-fragments": "Fragments",
     "tidy.group-count-one": "{label} — 1 record",
     "tidy.group-count-many": "{label} — {n} records",
-    "tidy.recall-tip": "Tip: type /recall [name] to search cold storage by content",
-    "tidy.cold-browse-failed": "Cold storage browse failed: {error}",
-    "tidy.searching-cold": "Searching cold storage for \"{query}\"...",
-    "tidy.no-cold-match": "No cold storage records match \"{query}\". Try /references {query} to search active and archive memory.",
-    "tidy.found-cold-records-one": "Found 1 cold storage record matching \"{query}\". Tap it to preview:",
-    "tidy.found-cold-records-many": "Found {n} cold storage records matching \"{query}\". Tap one to preview:",
-    "tidy.cold-search-failed": "Cold storage search failed: {error}",
+    "tidy.recall-tip": "Tip: type /recall [name] to search the vault by content",
+    "tidy.cold-browse-failed": "Vault browse failed: {error}",
+    "tidy.searching-cold": "Searching the vault for \"{query}\"...",
+    "tidy.no-cold-match": "No vault records match \"{query}\". Try /references {query} to search active and archive memory.",
+    "tidy.found-cold-records-one": "Found 1 vault record matching \"{query}\". Tap it to preview:",
+    "tidy.found-cold-records-many": "Found {n} vault records matching \"{query}\". Tap one to preview:",
+    "tidy.cold-search-failed": "Vault search failed: {error}",
     "tidy.flush-none": "No journal entries older than {days} days found in reflections.md.",
     "tidy.flush-moving-one": "Moving 1 entry to archive_reflections.md...",
     "tidy.flush-moving-many": "Moving {n} entries to archive_reflections.md...",
@@ -727,7 +727,7 @@ const LOCALES = {
     "tidy.audit-failed": "Audit failed: {error}",
     "tidy.audit-estimate-failed": "Could not estimate cost: {error}",
     "tidy.audit-deep-confirm": "⚡ Run Deep scan?\n\nScope: {scope} · {records} records across {files} files\nEstimated cost: {cost} (cap: {cap})\n\nAdds Near-duplicates (Haiku-judged) and Name Mismatches (free, deterministic) on top of the Quick scan findings.",
-    "tidy.audit-large": "⚠ This is a large audit. Consider running /audit deep archived first to clean active+archive before scanning cold storage with /audit deep all.",
+    "tidy.audit-large": "⚠ This is a large audit. Consider running /audit deep archived first to clean active+archive before scanning the vault with /audit deep all.",
     "tidy.audit-deep-cancelled": "Deep scan cancelled — no API call made.",
     "tidy.audit-run-deep": "Run Deep scan",
     "tidy.audit-run-deep-estimate": "Run Deep scan (estimate cost)",
@@ -791,7 +791,7 @@ const LOCALES = {
     "tidy.val-too-short": "Content looks too short — may have been accidentally cleared",
     "tidy.tier-label-active": "Active",
     "tidy.tier-label-archive": "Archive",
-    "tidy.tier-label-cold": "Cold Storage",
+    "tidy.tier-label-cold": "Vault",
     "tidy.move-to-tier": "Move to {tier}?",
     "tidy.save-failed-short": "Save failed.",
     "tidy.save-before-move-failed": "Save failed before move.",
@@ -804,13 +804,13 @@ const LOCALES = {
     "tidy.find-none": "No matches",
     "tidy.find-pos": "{i} of {n} · \"{word}\"",
     "tidy.health-stat": "**{active}K active + {archive}K archive · {pct}% of Claude's budget combined.**",
-    "tidy.health-intro-a": "📦 Your memory is starting to fill up — {stat}\n\nWhosWhoZoo's memory has three tiers — now's a good moment to meet the second one.\n\n  • Active — what's loaded into every chat\n  • Archive — older records, loaded only when 📦 Archive is ON\n  • Cold storage — searchable forever, never auto-loaded (we'll come back to this when you need it)\n\nWhen active fills up, you have a few ways to free space:\n\n  • /archive-review — AI suggests records to move into archive\n  • /compact-review — AI suggests verbose records you can tighten in place\n  • /browse people (or any file) — see all records sorted by size\n  • Open any record with /edit [name] and tap → Archive to move it manually\n\nNo rush. Run any of these when you have five minutes.",
-    "tidy.health-intro-ab": "📦 Your memory is filling up — {stat}\n\nYou've started archiving (good — that's the second tier). Now's a good moment to meet the third:\n\n  • Active + Archive — what you already know\n  • **Cold storage** — kept forever, searchable via /recall, never auto-loaded. Unlimited size.\n\nTwo paths from here:\n\n  • /archive-review — move more active records into archive\n  • /deep-review — move older archive records into cold storage\n\nTo inspect what you have: /browse archive people shows archived people sorted by size. From any /edit [name] modal, the → Cold button moves a record directly. They stay yours — /recall [name or topic] finds anything in cold storage instantly.",
-    "tidy.health-intro-b": "📦 You've got a substantial archive — {stat}\n\nYou've been archiving regularly. The third tier is what unblocks long-term growth:\n\n**Cold storage** — records you keep but never auto-load. Searchable via /recall [name or topic]. **Unlimited.**\n\nThree ways to start:\n\n  • /deep-review — AI surfaces archive records to move\n  • /browse archive people — see archived records sorted by size; pick the heaviest\n  • /edit [name] → tap → Cold to move one directly\n\nNothing is deleted. /recall brings it back; /restore [name] undoes a move.",
+    "tidy.health-intro-a": "📦 Your memory is starting to fill up — {stat}\n\nWhosWhoZoo's memory has three tiers — now's a good moment to meet the second one.\n\n  • Active — what's loaded into every chat\n  • Archive — older records, loaded only when 📦 Archive is ON\n  • Vault — searchable forever, never auto-loaded (we'll come back to this when you need it)\n\nWhen active fills up, you have a few ways to free space:\n\n  • /archive-review — AI suggests records to move into archive\n  • /compact-review — AI suggests verbose records you can tighten in place\n  • /browse people (or any file) — see all records sorted by size\n  • Open any record with /edit [name] and tap → Archive to move it manually\n\nNo rush. Run any of these when you have five minutes.",
+    "tidy.health-intro-ab": "📦 Your memory is filling up — {stat}\n\nYou've started archiving (good — that's the second tier). Now's a good moment to meet the third:\n\n  • Active + Archive — what you already know\n  • **The vault** — kept forever, searchable via /recall, never auto-loaded. Unlimited size.\n\nTwo paths from here:\n\n  • /archive-review — move more active records into archive\n  • /deep-review — move older archive records into the vault\n\nTo inspect what you have: /browse archive people shows archived people sorted by size. From any /edit [name] modal, the → Vault button moves a record directly. They stay yours — /recall [name or topic] finds anything in the vault instantly.",
+    "tidy.health-intro-b": "📦 You've got a substantial archive — {stat}\n\nYou've been archiving regularly. The third tier is what unblocks long-term growth:\n\n**The vault** — records you keep but never auto-load. Searchable via /recall [name or topic]. **Unlimited.**\n\nThree ways to start:\n\n  • /deep-review — AI surfaces archive records to move\n  • /browse archive people — see archived records sorted by size; pick the heaviest\n  • /edit [name] → tap → Vault to move one directly\n\nNothing is deleted. /recall brings it back; /restore [name] undoes a move.",
     "tidy.nudge-stat": "{pct}% combined ({active}K active + {archive}K archive)",
     "tidy.nudge-info-a": "📦 Memory at {stat}. /archive-review to surface candidates, or /browse to see records by size.",
-    "tidy.nudge-info-ab": "📦 Memory at {stat}. /archive-review for active → archive, or /deep-review to start moving archive → cold storage.",
-    "tidy.nudge-info-b": "📦 Memory at {stat}. /deep-review to move older archive items to cold storage. /browse archive to see them by size.",
+    "tidy.nudge-info-ab": "📦 Memory at {stat}. /archive-review for active → archive, or /deep-review to start moving archive → vault.",
+    "tidy.nudge-info-b": "📦 Memory at {stat}. /deep-review to move older archive items to the vault. /browse archive to see them by size.",
     "tidy.nudge-warn-a": "⚠ Memory at {stat}. Active is filling up — /archive-review or /compact-review to free space.",
     "tidy.nudge-warn-ab": "⚠ Memory at {stat}. /archive-review and /deep-review both help. /restore [name] if you move something by mistake.",
     "tidy.nudge-warn-b": "⚠ Memory at {stat}. Run /deep-review soon — combined is close to Claude's limit. /browse archive shows what's biggest.",
@@ -822,7 +822,7 @@ const LOCALES = {
     "help.line-edit": "/edit [query]       — browse & edit records (free)",
     "help.line-references": "/references [topic] — search across all memory",
     "help.line-archive": "/archive [query]    — move a record to the filing cabinet",
-    "help.line-recall": "/recall [query]     — browse or search cold storage",
+    "help.line-recall": "/recall [query]     — browse or search the vault",
     "help.line-costs": "/costs              — see your API spend",
     "help.line-cls": "/cls                — clear chat",
     "help.no-internet": "Claude only answers from your memory files — no internet access.",
@@ -884,6 +884,14 @@ const LOCALES = {
     "everyday.cmd-partial": "Looks like you started typing a command. Type more characters and use ↑/↓ to pick from the menu, or /help for the full list.",
     "everyday.cmd-unknown": "Unknown command: {cmd}\n\nType / and use ↑/↓ arrows to pick from the menu, or /help for the full list. If you meant to send \"{cmd}\" as text, remove the leading slash.",
     "everyday.cache-new": "⚡ new session",
+    "model.quick": "Quick",
+    "model.thorough": "Thorough",
+    "everyday.badge-full": "{pct} full",
+    "header.vault": "Vault",
+    "everyday.vault-in-context": "vault record in context",
+    "everyday.vault-clear": "clear",
+    "everyday.cache-hit": "💾 cheaper",
+    "cmd.cost-legend": "¢ costs a few cents at most · $ costs about as much as a chat message",
     "everyday.analyzing-verbosity": "Analyzing \"{section}\" for verbosity...",
     "everyday.updates-ready-many": "{n} memory updates ready — reviewing 1 of {n}. Tap Save or tell me what to change.",
     "everyday.update-ready": "Memory update ready — tap Save or tell me what to change.",
@@ -949,8 +957,8 @@ const LOCALES = {
     "settings.opt-on":          "Activado", // needs-review
     "settings.opt-off":         "Desactivado", // needs-review
     "settings.label-cap":       "Límite de gasto diario",
-    "settings.label-token-saver":  "Token Saver", // needs-review
-    "settings.hint-token-saver":   "Borra el historial de conversación al salir del modo de voz.", // needs-review
+    "settings.label-token-saver":  "Olvidar chats de voz", // needs-review
+    "settings.hint-token-saver":   "Empieza una conversación nueva cada vez que sales del modo de voz, así las respuestas salen más baratas. Tu memoria no cambia.", // needs-review
     "settings.label-language":  "Idioma",
     "settings.toggle-advanced": "Avanzado",
     "settings.toggle-apikeys":  "Claves API",
@@ -1005,7 +1013,7 @@ const LOCALES = {
     "loading.text": "Cargando tus memorias...",
 
     // ---- Chat UI ----
-    "chat.cold-storage-cleared": "Registro de almacenamiento frío eliminado del contexto.",
+    "chat.cold-storage-cleared": "Registro de la bóveda eliminado del contexto.",
     "chat.cleared":              "Chat borrado. La memoria sigue cargada.",
     "chat.biometric-offer":      "Activa el desbloqueo por huella digital para iniciar sesión sin escribir tu frase la próxima vez.", // needs-review
     "chat.input-placeholder":    "Pregunta a tu memoria...", // needs-review
@@ -1053,10 +1061,10 @@ const LOCALES = {
     "modal.btn-archive-cancel":  "Cancelar",
     "modal.btn-archive-confirm": "Archivar seleccionados ({n})",
 
-    // ---- Modals — Cold Storage Review ----
-    "modal.deep-title":       "Revisión de almacenamiento frío",
+    // ---- Modals — Vault Review ----
+    "modal.deep-title":       "Revisión de la bóveda",
     "modal.btn-deep-cancel":  "Cancelar",
-    "modal.btn-deep-confirm": "Mover a almacenamiento frío ({n})",
+    "modal.btn-deep-confirm": "Mover a la bóveda ({n})",
 
     // ---- Modals — Compact Review ----
     "modal.compact-title":       "Revisión de compactación",
@@ -1135,7 +1143,7 @@ const LOCALES = {
     "error.network": "No se pudo conectar con tu memoria. Revisa tu conexión e inténtalo de nuevo.", // needs-review
     "error.busy": "Claude está ocupado ahora mismo. Inténtalo de nuevo en un momento.", // needs-review
     "error.cap": "Has alcanzado el límite de gasto de hoy. Puedes subirlo en Configuración.", // needs-review
-    "error.memory-full": "Tu memoria es demasiado grande para enviarla de una vez. Desactiva 📦 Archivo o mueve registros antiguos al almacenamiento en frío con /deep-review.", // needs-review
+    "error.memory-full": "Tu memoria es demasiado grande para enviarla de una vez. Desactiva 📦 Archivo o mueve registros antiguos a la bóveda con /deep-review.", // needs-review
     "error.session-ended": "Tu sesión terminó — desbloquea para continuar.", // needs-review
     "error.generic": "Algo salió mal — tu mensaje no se envió.", // needs-review
     "error.btn-retry": "Reintentar", // needs-review
@@ -1159,7 +1167,7 @@ const LOCALES = {
     "toast.nothing-to-copy":          "Nada que copiar.",
     "toast.conversation-copied":      "Conversación copiada.",
     "toast.copy-failed":              "Error al copiar — intenta seleccionar manualmente.",
-    "toast.context-reset":            "Contexto restablecido — la memoria sigue cargada.",
+    "toast.context-reset":            "Empezaste de cero — la memoria sigue cargada.", // needs-review
     "toast.mic-denied":               "Acceso al micrófono denegado.",
     "toast.transcription-failed":     "Error de transcripción — inténtalo de nuevo o escribe tu mensaje.", // needs-review
     "toast.max-attachments":          "Máximo {n} archivos adjuntos por mensaje.",
@@ -1171,21 +1179,21 @@ const LOCALES = {
     "toast.cap-disabled":             "Límite de gasto diario desactivado.",
     "toast.cap-set":                  "Límite de gasto diario establecido en ${n}/día.",
     "toast.cap-save-failed":          "No se pudo guardar el límite: {error}",
-    "toast.model-sonnet":             "Cambiado a Sonnet (mayor calidad)",
-    "toast.model-haiku":              "Cambiado a Haiku (menor costo)",
+    "toast.model-sonnet":             "Cambiado a A fondo (más inteligente, cuesta más)", // needs-review
+    "toast.model-haiku":              "Cambiado a Rápido (cuesta menos)", // needs-review
     "toast.voice-switched":           "Voz: {name}",
     "toast.voice-input-set":          "Entrada de voz: {label}",
     "toast.photo-delete-failed":      "No se pudo eliminar la foto: {error}", // needs-review
     "cmd.desc.archive":                    "mover un registro al archivo (búsqueda aproximada)", // needs-review
     "cmd.desc.archive-review":             "la IA sugiere candidatos para archivar · añade [archivo] [deep] [contexto]", // needs-review
     "cmd.desc.archive-review-ignored":     "ver y restaurar sugerencias de archivo ignoradas", // needs-review
-    "cmd.desc.deep":                       "mover un registro a almacenamiento en frío (nivel de acceso infrecuente)", // needs-review
-    "cmd.desc.deep-review":                "la IA sugiere candidatos para almacenamiento en frío desde el nivel a largo plazo", // needs-review
+    "cmd.desc.deep":                       "mover un registro a la bóveda (nivel de acceso infrecuente)", // needs-review
+    "cmd.desc.deep-review":                "la IA sugiere candidatos para la bóveda desde el nivel a largo plazo", // needs-review
     "cmd.desc.deep-review-ignored":        "ver y restaurar sugerencias de revisión profunda ignoradas", // needs-review
     "cmd.desc.audit":                      "analizar la memoria en busca de problemas de integridad (análisis rápido, gratuito)", // needs-review
-    "cmd.desc.audit-deep":                 "+ detección asistida por Haiku de casi-duplicados y discrepancias de nombres (~3¢)", // needs-review
+    "cmd.desc.audit-deep":                 "+ detección asistida por IA de casi-duplicados y discrepancias de nombres (~3¢)", // needs-review
     "cmd.desc.audit-ignored":              "ver y restaurar hallazgos de auditoría ignorados", // needs-review
-    "cmd.desc.restore":                    "restaurar un registro del archivo o almacenamiento en frío a activo", // needs-review
+    "cmd.desc.restore":                    "restaurar un registro del archivo o la bóveda a activo", // needs-review
     "cmd.desc.cls":                        "limpiar el chat visible Y restablecer el contexto de Claude (elimina el historial de conversación)", // needs-review
     "cmd.desc.compact":                    "compactar un registro específico — elige Normal/Medio/Alto en la vista previa", // needs-review
     "cmd.desc.compact-review":             "mostrar registros extensos en los cuatro archivos", // needs-review
@@ -1201,10 +1209,10 @@ const LOCALES = {
     "cmd.desc.browse-archive-loops":       "listar bucles archivados ordenados por tamaño", // needs-review
     "cmd.desc.browse-archive-fragments":   "listar fragmentos archivados ordenados por tamaño", // needs-review
     "cmd.desc.browse-archive-reflections": "listar reflexiones archivadas ordenadas por tamaño", // needs-review
-    "cmd.desc.browse-cold-people":         "listar personas en almacenamiento en frío ordenadas por tamaño", // needs-review
-    "cmd.desc.browse-cold-loops":          "listar bucles en almacenamiento en frío ordenados por tamaño", // needs-review
-    "cmd.desc.browse-cold-fragments":      "listar fragmentos en almacenamiento en frío ordenados por tamaño", // needs-review
-    "cmd.desc.browse-cold-reflections":    "listar reflexiones en almacenamiento en frío ordenadas por tamaño", // needs-review
+    "cmd.desc.browse-cold-people":         "listar personas en la bóveda ordenadas por tamaño", // needs-review
+    "cmd.desc.browse-cold-loops":          "listar bucles en la bóveda ordenados por tamaño", // needs-review
+    "cmd.desc.browse-cold-fragments":      "listar fragmentos en la bóveda ordenados por tamaño", // needs-review
+    "cmd.desc.browse-cold-reflections":    "listar reflexiones en la bóveda ordenadas por tamaño", // needs-review
     "cmd.desc.costs":                      "mostrar el costo estimado de la API de Claude hoy y esta semana", // needs-review
     "cmd.desc.delete":                     "eliminar permanentemente un registro (requiere escribir delete)", // needs-review
     "cmd.desc.diagnostics":                "salud del sistema: tamaños de memoria, registro de costos, cuota de voz, errores", // needs-review
@@ -1220,14 +1228,14 @@ const LOCALES = {
     "cmd.desc.mnemonic":                   "[nombre] para generar · [nombre: tu texto] para guardar el tuyo", // needs-review
     "cmd.desc.l":                          "bloquear la aplicación de inmediato", // needs-review
     "cmd.desc.r":                          "eliminar el historial de conversación (el scroll del chat permanece · los archivos de memoria siguen cargados)", // needs-review
-    "cmd.desc.recall":                     "explorar encabezados de almacenamiento en frío · ¢ con un término de búsqueda", // needs-review
+    "cmd.desc.recall":                     "explorar encabezados de la bóveda · ¢ con un término de búsqueda", // needs-review
     "cmd.desc.references":                 "encontrar todos los registros que mencionan un nombre o tema", // needs-review
     "cmd.desc.import-contacts":             "importar contactos desde un archivo .vcf (vCard) o .csv — crea registros en people.md", // needs-review
     "cmd.desc.reset":                      "borrar todos los archivos de memoria a plantillas en blanco (requiere Clave de Acceso)", // needs-review
     "cmd.desc.transfer":                   "enviar esta conversación a tu otro dispositivo (disponible durante 12 horas)", // needs-review
     "transfer.sent":                       "📲 Enviada. Abre WhosWhoZoo en tu otro dispositivo para continuarla (se guarda 12 horas).", // needs-review
     "transfer.nothing":                    "Aún no hay nada que transferir — esta conversación está vacía.", // needs-review
-    "transfer.too-large":                  "Esta conversación es demasiado larga para transferirla. Inténtalo de nuevo después de reiniciar el contexto (/r).", // needs-review
+    "transfer.too-large":                  "Esta conversación es demasiado larga para transferirla. Inténtalo de nuevo después de empezar de cero (/r).", // needs-review
     "transfer.failed":                     "No se pudo enviar la conversación — revisa tu conexión e inténtalo de nuevo.", // needs-review
     "transfer.photo-note":                 "📷 Foto adjunta en el otro dispositivo", // needs-review
     "transfer.card":                       "📲 Conversación de tu {device} · {age}", // needs-review
@@ -1244,8 +1252,8 @@ const LOCALES = {
     "transfer.age.h":                      "hace {n} h", // needs-review
     "tooltip.apikey-save":     "Solo escritura — una vez guardado el valor no puede leerse", // needs-review
     "tooltip.apikey-clear":    "Elimina tu clave guardada y revierte a la clave establecida durante la instalación", // needs-review
-    "tooltip.deep-badge":      "Almacenamiento en frío — toca para explorar", // needs-review
-    "tooltip.cls-btn":         "Toca: limpiar chat (/cls) · Mantén: restablecer contexto (/r)", // needs-review
+    "tooltip.deep-badge":      "Bóveda — toca para explorar", // needs-review
+    "tooltip.cls-btn":         "Toca: limpiar chat (/cls) · Mantén: empezar de cero (/r)", // needs-review
     "tooltip.copy-chat":       "Copiar conversación", // needs-review
     "tooltip.settings":        "Configuración", // needs-review
     "tooltip.model-btn":       "Toca para cambiar modelo", // needs-review
@@ -1253,12 +1261,12 @@ const LOCALES = {
     "archive.label.off":       "📦 Archivo: OFF", // needs-review
     "archive.label.on":        "📦 Archivo: ON", // needs-review
     "archive.tip.off":         "Archivo DESACTIVADO — solo memoria activa. Toca para incluir registros más antiguos.", // needs-review
-    "archive.tip.on":          "Archivo ACTIVADO — registros antiguos incluidos. Usa más tokens. Toca para desactivar.", // needs-review
-    "header.context-reset":    "↺ Restablecer contexto", // needs-review
-    "tooltip.vault-clear":     "Eliminar registro de almacenamiento en frío del contexto", // needs-review
+    "archive.tip.on":          "Archivo ACTIVADO — registros antiguos incluidos. Cada mensaje cuesta un poco más. Toca para desactivar.", // needs-review
+    "header.context-reset":    "↺ Empezar de cero", // needs-review
+    "tooltip.vault-clear":     "Eliminar registro de la bóveda del contexto", // needs-review
     "tooltip.attach-btn":      "Adjuntar archivo", // needs-review
     "tooltip.conv-btn":        "Modo conversación", // needs-review
-    "tooltip.conv-reset-ctx":  "Limpiar historial de conversación — la memoria permanece cargada", // needs-review
+    "tooltip.conv-reset-ctx":  "Empezar una conversación nueva — tu memoria sigue cargada", // needs-review
     "tooltip.conv-voice":      "Toca para cambiar voz", // needs-review
     "tooltip.conv-archive":    "Toca para incluir archivos del archivo en el chat", // needs-review
     "tooltip.conv-transfer":   "Enviar esta conversación a tu otro dispositivo", // needs-review
@@ -1299,8 +1307,8 @@ const LOCALES = {
     "tooltip.voice-unsupported":"Voz no compatible con este navegador", // needs-review
     "tooltip.sort-name":       "Ordenar por nombre", // needs-review
     "tooltip.sort-size":       "Ordenar por tamaño", // needs-review
-    "tooltip.cache-hit":       "Caché de prompt activo — tu memoria ya estaba en caché, este mensaje usó ~90% menos tokens", // needs-review
-    "tooltip.cache-miss":      "Nueva sesión — la memoria fue releída y cacheada. Los mensajes futuros costarán mucho menos", // needs-review
+    "tooltip.cache-hit":       "Tu memoria ya estaba cargada, así que esta respuesta costó un 90% menos", // needs-review
+    "tooltip.cache-miss":      "Primera respuesta de esta sesión — se cargó tu memoria, así que las siguientes costarán mucho menos", // needs-review
     "tooltip.dismiss":         "Descartar", // needs-review
     "install.banner":          "Añade WhosWhoZoo a tu pantalla de inicio para acceder más rápido.", // needs-review
     "install.btn":             "Instalar", // needs-review
@@ -1314,14 +1322,14 @@ const LOCALES = {
     "tooltip.show-passphrase": "Mostrar frase de contraseña", // needs-review
     "tooltip.stop-btn":          "Detener generación", // needs-review
     "tooltip.send":              "Enviar", // needs-review
-    "tooltip.model-sonnet":    "Sonnet — respuestas más inteligentes y matizadas. ~5× mayor costo por mensaje. Toca para cambiar a Haiku.", // needs-review
-    "tooltip.model-haiku":       "Haiku — rápido y económico. Ideal para preguntas cotidianas. Toca para cambiar a Sonnet en tareas complejas.", // needs-review
-    "tooltip.badge-memory-only": "~{totalK}K tokens · {pct} del presupuesto de memoria (sin historial de chat aún)", // needs-review
-    "tooltip.badge-breakdown":   "~{totalK}K tokens · {pct} del presupuesto ({parts})", // needs-review
-    "tooltip.badge-part-memory": "{n}K memoria", // needs-review
-    "tooltip.badge-part-vault":  "{n}K bóveda", // needs-review
-    "tooltip.badge-part-history":"{n}K historial", // needs-review
-    "tooltip.conv-ctx-suffix":   " — toca ↺ para limpiar el historial si las respuestas se sienten lentas o incompletas", // needs-review
+    "tooltip.model-sonnet":    "A fondo — respuestas más inteligentes y cuidadosas (Claude Sonnet). Unas 5× más caro por mensaje. Toca para Rápido.", // needs-review
+    "tooltip.model-haiku":       "Rápido — rápido y barato (Claude Haiku). Ideal para preguntas cotidianas. Toca para A fondo en las difíciles.", // needs-review
+    "tooltip.badge-memory-only": "{pct} lleno — tu memoria ocupa el {pct} de lo que Claude puede leer en un mensaje", // needs-review
+    "tooltip.badge-breakdown":   "{pct} lleno — de lo que Claude puede leer en un mensaje: {parts}", // needs-review
+    "tooltip.badge-part-memory": "memoria {n}%", // needs-review
+    "tooltip.badge-part-vault":  "registro de la bóveda {n}%", // needs-review
+    "tooltip.badge-part-history":"este chat {n}%", // needs-review
+    "tooltip.conv-ctx-suffix":   " — toca ↺ Empezar de cero si las respuestas van lentas o incompletas", // needs-review
 
     // ---- Daily brief (open loops at session start) ----
     "brief.header":              "📋 Tareas pendientes — {summary}", // needs-review
@@ -1364,8 +1372,8 @@ const LOCALES = {
     "everyday.conflict-reload": "Recargar registro", // needs-review
     "everyday.conflict-dismiss": "Descartar", // needs-review
     "everyday.context-reset-btn": "Restablecer (/r)", // needs-review
-    "everyday.context-warning": "{n} intercambios · considera restablecer el contexto para reducir el uso de tokens y el costo.", // needs-review
-    "everyday.divider-label": "✓ Contexto restablecido", // needs-review
+    "everyday.context-warning": "{n} intercambios · empezar de cero haría las respuestas más baratas y rápidas.", // needs-review
+    "everyday.divider-label": "✓ Empezar de cero", // needs-review
     "everyday.divider-text": "Claude solo ve los mensajes debajo de este punto.", // needs-review
     "everyday.welcome-title": "¿Quién hay en tu zoo?", // needs-review
     "everyday.welcome-sub": "Cuéntame sobre las personas de tu vida — luego pregúntame lo que quieras sobre ellas.", // needs-review
@@ -1414,7 +1422,7 @@ const LOCALES = {
     "everyday.polish-failed": "No se pudo pulir la entrada: {error}", // needs-review
     "everyday.journal-not-saved": "La entrada del diario no se guardó — Claude no generó una propuesta de guardado. Prueba /journal para empezar una nueva entrada, o escribe más detalles en el chat y pide que la guarde.", // needs-review
     "everyday.hint-archive": "📦 ¿Buscar en el archivo?", // needs-review
-    "everyday.hint-cold": "🔐 ¿Buscar en el almacenamiento en frío?", // needs-review
+    "everyday.hint-cold": "🔐 ¿Buscar en la bóveda?", // needs-review
     "everyday.write-cut-off": "⚠ Se propuso una actualización de memoria, pero la respuesta se cortó antes de poder leerla. No se guardó nada. Vuelve a pedirlo.", // needs-review
     "everyday.write-parse-skipped": "⚠ {n} de {total} actualizaciones propuestas no se pudieron leer y se omitieron.", // needs-review
     "everyday.settings-advanced": "Avanzado", // needs-review
@@ -1451,11 +1459,11 @@ const LOCALES = {
     "everyday.import-type-html": "Escribe <strong>overwrite</strong> para confirmar", // needs-review
     "everyday.import-confirm-ph": "Escribe \"overwrite\" para confirmar", // needs-review
     "everyday.delete-warn-archive": "⚠ Registro archivado — si lo eliminas, no se puede restaurar", // needs-review
-    "everyday.delete-warn-cold": "⚠ Registro en almacenamiento en frío — si lo eliminas, no se puede restaurar", // needs-review
+    "everyday.delete-warn-cold": "⚠ Registro en la bóveda — si lo eliminas, no se puede restaurar", // needs-review
     "everyday.loop-closed": "Tarea cerrada ✓", // needs-review
     "everyday.loop-reopened": "Tarea reabierta", // needs-review
     "tidy.archive-ignored-title": "Ignorados del archivo", // needs-review
-    "tidy.deep-ignored-title": "Ignorados del almacenamiento en frío", // needs-review
+    "tidy.deep-ignored-title": "Ignorados de la bóveda", // needs-review
     "tidy.audit-ignored-title": "Ignorados de la auditoría", // needs-review
     "tidy.archive-ignored-empty": "Todavía no has descartado nada. Usa /archive-review y toca Omitir en cualquier sugerencia para añadirla aquí.", // needs-review
     "tidy.deep-ignored-empty": "Todavía no has descartado nada. Usa /deep-review y toca Omitir en cualquier sugerencia para añadirla aquí.", // needs-review
@@ -1472,14 +1480,14 @@ const LOCALES = {
     "tidy.pruned": "Se limpiaron {n} entradas huérfanas.", // needs-review
     "tidy.prune-failed": "No se pudo limpiar: {error}", // needs-review
     "tidy.analyzing": "Analizando {label}...", // needs-review
-    "tidy.analyzing-cold": "Analizando {label} en busca de registros para el almacenamiento en frío...", // needs-review
+    "tidy.analyzing-cold": "Analizando {label} en busca de registros para la bóveda...", // needs-review
     "tidy.label-all-files": "todos los archivos de memoria", // needs-review
     "tidy.label-all-archive": "todos los archivos archivados", // needs-review
     "tidy.label-deep": "a fondo", // needs-review
     "tidy.no-archive-candidates": "No se encontraron registros para archivar.", // needs-review
-    "tidy.no-cold-candidates": "No se encontraron registros para el almacenamiento en frío.", // needs-review
+    "tidy.no-cold-candidates": "No se encontraron registros para la bóveda.", // needs-review
     "tidy.archive-review-failed": "La revisión del archivo falló: {error}", // needs-review
-    "tidy.deep-review-failed": "La revisión del almacenamiento en frío falló: {error}", // needs-review
+    "tidy.deep-review-failed": "La revisión de la bóveda falló: {error}", // needs-review
     "tidy.candidates-found-one": "1 sugerencia encontrada — desplázate para revisarlas todas antes de elegir", // needs-review
     "tidy.candidates-found-many": "{n} sugerencias encontradas — desplázate para revisarlas todas antes de elegir", // needs-review
     "tidy.candidates-left-one": "1 sugerencia — desplázate para revisarlas todas antes de elegir", // needs-review
@@ -1494,40 +1502,40 @@ const LOCALES = {
     "tidy.archived-list": "Archivados: {list}", // needs-review
     "tidy.failed-list": "⚠ Fallaron: {list}", // needs-review
     "tidy.archive-failed": "No se pudo archivar: {error}", // needs-review
-    "tidy.moving-cold-one": "Moviendo 1 elemento al almacenamiento en frío...", // needs-review
-    "tidy.moving-cold-many": "Moviendo {n} elementos al almacenamiento en frío...", // needs-review
-    "tidy.moved-cold-list": "Movidos al almacenamiento en frío: {list}.", // needs-review
-    "tidy.cold-tutorial-one": " Usa /recall para encontrarlo o /restore para recuperarlo. La insignia 🔐 de la cabecera muestra cuántos registros tienes en el almacenamiento en frío y, al tocarla, los muestra todos.", // needs-review
-    "tidy.cold-tutorial-many": " Usa /recall para encontrarlos o /restore para recuperar alguno. La insignia 🔐 de la cabecera muestra cuántos registros tienes en el almacenamiento en frío y, al tocarla, los muestra todos.", // needs-review
+    "tidy.moving-cold-one": "Moviendo 1 elemento a la bóveda...", // needs-review
+    "tidy.moving-cold-many": "Moviendo {n} elementos a la bóveda...", // needs-review
+    "tidy.moved-cold-list": "Movidos a la bóveda: {list}.", // needs-review
+    "tidy.cold-tutorial-one": " Usa /recall para encontrarlo o /restore para recuperarlo. La insignia 🔐 de la cabecera muestra cuántos registros tienes en la bóveda y, al tocarla, los muestra todos.", // needs-review
+    "tidy.cold-tutorial-many": " Usa /recall para encontrarlos o /restore para recuperar alguno. La insignia 🔐 de la cabecera muestra cuántos registros tienes en la bóveda y, al tocarla, los muestra todos.", // needs-review
     "tidy.cold-move-hiccup": "⚠ {names} no se movió — no se cambió ni se perdió nada. Es un fallo temporal del almacenamiento (Cloudflare KV a veces tarda en confirmar una escritura). Vuelve a ejecutar /deep y selecciónalo: esta vez funcionará.", // needs-review
     "tidy.error-detail": " Detalle del error: {detail}", // needs-review
-    "tidy.cold-move-failed": "No se pudo mover al almacenamiento en frío: {error}", // needs-review
+    "tidy.cold-move-failed": "No se pudo mover a la bóveda: {error}", // needs-review
     "tidy.searching": "Buscando «{query}»...", // needs-review
     "tidy.searching-incl-archive": "Buscando «{query}» (incluido el archivo)...", // needs-review
-    "tidy.searching-archived": "Buscando «{query}» en el archivo y el almacenamiento en frío...", // needs-review
+    "tidy.searching-archived": "Buscando «{query}» en el archivo y la bóveda...", // needs-review
     "tidy.searching-all-tiers": "Buscando «{query}» en todos los niveles...", // needs-review
     "tidy.no-archived-match": "Ningún título archivado coincide con «{query}». Prueba /references {query} para buscar en el contenido.", // needs-review
     "tidy.no-heading": "Ningún título de registro coincide con «{query}». Prueba /references {query} para buscar en el contenido.", // needs-review
     "tidy.no-heading-archive": "Ningún título de registro coincide con «{query}». Para buscar en el contenido prueba /references {query} · para una revisión por criterios prueba /archive-review fragments deep {query}", // needs-review
     "tidy.no-heading-content": "Ningún título de registro coincide con «{query}». Prueba /references {query} para buscar en el contenido de los registros.{hint}", // needs-review
-    "tidy.archive-hint": " · activa 📦 Archivo para incluir registros antiguos, o usa /recall para buscar en el almacenamiento en frío", // needs-review
+    "tidy.archive-hint": " · activa 📦 Archivo para incluir registros antiguos, o usa /recall para buscar en la bóveda", // needs-review
     "tidy.fallback-note": " (ningún título coincide — se muestran coincidencias en el contenido)", // needs-review
     "tidy.found-restore-one": "1 coincidencia para «{query}». Tócala para devolverla a la memoria activa:", // needs-review
     "tidy.found-restore-many": "{n} coincidencias para «{query}». Toca una para devolverla a la memoria activa:", // needs-review
     "tidy.found-archive-one": "1 coincidencia para «{query}»{note}. Tócala para archivarla:", // needs-review
     "tidy.found-archive-many": "{n} coincidencias para «{query}»{note}. Toca una para archivarla:", // needs-review
-    "tidy.found-cold-one": "1 coincidencia para «{query}». Tócala para moverla al almacenamiento en frío:", // needs-review
-    "tidy.found-cold-many": "{n} coincidencias para «{query}». Toca una para moverla al almacenamiento en frío:", // needs-review
+    "tidy.found-cold-one": "1 coincidencia para «{query}». Tócala para moverla a la bóveda:", // needs-review
+    "tidy.found-cold-many": "{n} coincidencias para «{query}». Toca una para moverla a la bóveda:", // needs-review
     "tidy.found-compact": "{n} coincidencias para «{query}»{note}. Toca una para compactarla:", // needs-review
     "tidy.found-edit": "{n} coincidencias para «{query}»{note}. Toca una para editarla:", // needs-review
     "tidy.found-delete": "{n} coincidencias para «{query}»{note}. Toca una para eliminarla:", // needs-review
     "tidy.tier-active": "ACTIVO", // needs-review
     "tidy.tier-archive": "ARCHIVO", // needs-review
-    "tidy.tier-cold": "FRÍO", // needs-review
-    "tidy.tier-cold-storage": "ALMACENAMIENTO EN FRÍO", // needs-review
+    "tidy.tier-cold": "BÓVEDA", // needs-review
+    "tidy.tier-cold-storage": "BÓVEDA", // needs-review
     "tidy.restore-to-file": "¿Restaurar en {file}?", // needs-review
     "tidy.restore": "Restaurar", // needs-review
-    "tidy.from-cold": "el almacenamiento en frío", // needs-review
+    "tidy.from-cold": "la bóveda", // needs-review
     "tidy.from-archive": "el archivo", // needs-review
     "tidy.restored-from": "«{section}» se restauró desde {from} → {to}. Ya está en tu memoria activa y se incluirá en todos los chats.", // needs-review
     "tidy.restore-failed": "No se pudo restaurar: {error}", // needs-review
@@ -1536,9 +1544,9 @@ const LOCALES = {
     "tidy.move-to-file": "¿Mover a {file}?", // needs-review
     "tidy.archive-btn": "Archivar", // needs-review
     "tidy.archived-from": "«{section}» se archivó desde {file}.", // needs-review
-    "tidy.move-to-cold-q": "¿Mover al almacenamiento en frío?", // needs-review
-    "tidy.move-to-cold-btn": "Mover al almacenamiento en frío", // needs-review
-    "tidy.moved-to-cold": "«{section}» se movió al almacenamiento en frío.{tutorial}", // needs-review
+    "tidy.move-to-cold-q": "¿Mover a la bóveda?", // needs-review
+    "tidy.move-to-cold-btn": "Mover a la bóveda", // needs-review
+    "tidy.moved-to-cold": "«{section}» se movió a la bóveda.{tutorial}", // needs-review
     "tidy.move-failed": "No se pudo mover: {error}", // needs-review
     "tidy.searching-refs": "Buscando menciones de «{query}» en todos los registros...", // needs-review
     "tidy.searching-refs-archive": "Buscando menciones de «{query}» en todos los registros (incluido el archivo)...", // needs-review
@@ -1555,7 +1563,7 @@ const LOCALES = {
     "tidy.restore-q": "¿Restaurar «{section}» en {file}?", // needs-review
     "tidy.to-active": "→ Activa", // needs-review
     "tidy.to-archive": "→ Archivo", // needs-review
-    "tidy.to-cold": "→ Frío", // needs-review
+    "tidy.to-cold": "→ Bóveda", // needs-review
     "tidy.restored-to-active-arrow": "«{section}» restaurado → memoria activa.", // needs-review
     "tidy.restored-to-archive-arrow": "«{section}» restaurado → archivo.", // needs-review
     "tidy.col-name": "Nombre", // needs-review
@@ -1573,25 +1581,25 @@ const LOCALES = {
     "tidy.save-empty": "No se pudo guardar: el registro no puede estar vacío.", // needs-review
     "tidy.saved-short": "Guardado", // needs-review
     "tidy.save-failed": "No se pudo guardar: {error}", // needs-review
-    "tidy.loaded-from-cold": "🔐 «{section}» se cargó desde el almacenamiento en frío — se queda en el chat hasta que toques borrar.", // needs-review
-    "tidy.cold-file-label": "[almacenamiento en frío]", // needs-review
-    "tidy.loading-cold": "Cargando el almacenamiento en frío...", // needs-review
-    "tidy.cold-empty": "El almacenamiento en frío está vacío. Usa /deep o /deep-review para mover registros aquí.", // needs-review
-    "tidy.cold-total-one": "Almacenamiento en frío — 1 registro", // needs-review
-    "tidy.cold-total-many": "Almacenamiento en frío — {n} registros", // needs-review
+    "tidy.loaded-from-cold": "🔐 «{section}» se cargó desde la bóveda — se queda en el chat hasta que toques borrar.", // needs-review
+    "tidy.cold-file-label": "[bóveda]", // needs-review
+    "tidy.loading-cold": "Cargando la bóveda...", // needs-review
+    "tidy.cold-empty": "La bóveda está vacía. Usa /deep o /deep-review para mover registros aquí.", // needs-review
+    "tidy.cold-total-one": "Bóveda — 1 registro", // needs-review
+    "tidy.cold-total-many": "Bóveda — {n} registros", // needs-review
     "tidy.group-people": "Personas", // needs-review
     "tidy.group-loops": "Tareas", // needs-review
     "tidy.group-reflections": "Reflexiones", // needs-review
     "tidy.group-fragments": "Fragmentos", // needs-review
     "tidy.group-count-one": "{label} — 1 registro", // needs-review
     "tidy.group-count-many": "{label} — {n} registros", // needs-review
-    "tidy.recall-tip": "Consejo: escribe /recall [nombre] para buscar por contenido en el almacenamiento en frío", // needs-review
-    "tidy.cold-browse-failed": "No se pudo explorar el almacenamiento en frío: {error}", // needs-review
-    "tidy.searching-cold": "Buscando «{query}» en el almacenamiento en frío...", // needs-review
-    "tidy.no-cold-match": "Ningún registro del almacenamiento en frío coincide con «{query}». Prueba /references {query} para buscar en la memoria activa y el archivo.", // needs-review
-    "tidy.found-cold-records-one": "1 registro del almacenamiento en frío coincide con «{query}». Tócalo para verlo:", // needs-review
-    "tidy.found-cold-records-many": "{n} registros del almacenamiento en frío coinciden con «{query}». Toca uno para verlo:", // needs-review
-    "tidy.cold-search-failed": "La búsqueda en el almacenamiento en frío falló: {error}", // needs-review
+    "tidy.recall-tip": "Consejo: escribe /recall [nombre] para buscar por contenido en la bóveda", // needs-review
+    "tidy.cold-browse-failed": "No se pudo explorar la bóveda: {error}", // needs-review
+    "tidy.searching-cold": "Buscando «{query}» en la bóveda...", // needs-review
+    "tidy.no-cold-match": "Ningún registro de la bóveda coincide con «{query}». Prueba /references {query} para buscar en la memoria activa y el archivo.", // needs-review
+    "tidy.found-cold-records-one": "1 registro de la bóveda coincide con «{query}». Tócalo para verlo:", // needs-review
+    "tidy.found-cold-records-many": "{n} registros de la bóveda coinciden con «{query}». Toca uno para verlo:", // needs-review
+    "tidy.cold-search-failed": "La búsqueda en la bóveda falló: {error}", // needs-review
     "tidy.flush-none": "No hay entradas de diario de más de {days} días en reflections.md.", // needs-review
     "tidy.flush-moving-one": "Moviendo 1 entrada a archive_reflections.md...", // needs-review
     "tidy.flush-moving-many": "Moviendo {n} entradas a archive_reflections.md...", // needs-review
@@ -1608,7 +1616,7 @@ const LOCALES = {
     "tidy.audit-failed": "La auditoría falló: {error}", // needs-review
     "tidy.audit-estimate-failed": "No se pudo estimar el coste: {error}", // needs-review
     "tidy.audit-deep-confirm": "⚡ ¿Ejecutar el análisis a fondo?\n\nAlcance: {scope} · {records} registros en {files} archivos\nCoste estimado: {cost} (límite: {cap})\n\nAñade Casi duplicados (evaluados por Haiku) y Nombres que no coinciden (gratis, sin IA) a lo que encuentra el análisis rápido.", // needs-review
-    "tidy.audit-large": "⚠ Es una auditoría grande. Plantéate ejecutar primero /audit deep archived para limpiar la memoria activa y el archivo antes de revisar el almacenamiento en frío con /audit deep all.", // needs-review
+    "tidy.audit-large": "⚠ Es una auditoría grande. Plantéate ejecutar primero /audit deep archived para limpiar la memoria activa y el archivo antes de revisar la bóveda con /audit deep all.", // needs-review
     "tidy.audit-deep-cancelled": "Análisis a fondo cancelado — no se hizo ninguna llamada a la API.", // needs-review
     "tidy.audit-run-deep": "Ejecutar análisis a fondo", // needs-review
     "tidy.audit-run-deep-estimate": "Ejecutar análisis a fondo (estimar coste)", // needs-review
@@ -1672,7 +1680,7 @@ const LOCALES = {
     "tidy.val-too-short": "El contenido parece demasiado corto — puede que se haya borrado sin querer", // needs-review
     "tidy.tier-label-active": "Activa", // needs-review
     "tidy.tier-label-archive": "Archivo", // needs-review
-    "tidy.tier-label-cold": "Almacenamiento en frío", // needs-review
+    "tidy.tier-label-cold": "Bóveda", // needs-review
     "tidy.move-to-tier": "¿Mover a {tier}?", // needs-review
     "tidy.save-failed-short": "No se pudo guardar.", // needs-review
     "tidy.save-before-move-failed": "No se pudo guardar antes de mover.", // needs-review
@@ -1685,13 +1693,13 @@ const LOCALES = {
     "tidy.find-none": "Sin coincidencias", // needs-review
     "tidy.find-pos": "{i} de {n} · «{word}»", // needs-review
     "tidy.health-stat": "**{active}K activa + {archive}K archivo · {pct}% del presupuesto de Claude en total.**", // needs-review
-    "tidy.health-intro-a": "📦 Tu memoria empieza a llenarse — {stat}\n\nLa memoria de WhosWhoZoo tiene tres niveles — es buen momento para conocer el segundo.\n\n  • Activa — lo que se carga en cada chat\n  • Archivo — registros antiguos, que solo se cargan con 📦 Archivo activado\n  • Almacenamiento en frío — se puede buscar siempre, nunca se carga solo (volveremos a esto cuando lo necesites)\n\nCuando la memoria activa se llena, tienes varias formas de hacer sitio:\n\n  • /archive-review — la IA sugiere registros para pasar al archivo\n  • /compact-review — la IA sugiere registros extensos que puedes acortar\n  • /browse people (o cualquier archivo) — ve todos los registros ordenados por tamaño\n  • Abre cualquier registro con /edit [nombre] y toca → Archivo para moverlo a mano\n\nSin prisa. Hazlo cuando tengas cinco minutos.", // needs-review
-    "tidy.health-intro-ab": "📦 Tu memoria se está llenando — {stat}\n\nYa has empezado a archivar (bien — ese es el segundo nivel). Es buen momento para conocer el tercero:\n\n  • Activa + Archivo — lo que ya conoces\n  • **Almacenamiento en frío** — se guarda para siempre, se busca con /recall, nunca se carga solo. Sin límite de tamaño.\n\nDos caminos desde aquí:\n\n  • /archive-review — pasa más registros activos al archivo\n  • /deep-review — pasa registros antiguos del archivo al almacenamiento en frío\n\nPara ver lo que tienes: /browse archive people muestra las personas archivadas ordenadas por tamaño. Desde cualquier ventana de /edit [nombre], el botón → Frío mueve un registro directamente. Siguen siendo tuyos — /recall [nombre o tema] encuentra al instante cualquier cosa en el almacenamiento en frío.", // needs-review
-    "tidy.health-intro-b": "📦 Ya tienes un archivo considerable — {stat}\n\nHas ido archivando con regularidad. El tercer nivel es lo que permite seguir creciendo a largo plazo:\n\n**Almacenamiento en frío** — registros que conservas pero que nunca se cargan solos. Se buscan con /recall [nombre o tema]. **Sin límite.**\n\nTres formas de empezar:\n\n  • /deep-review — la IA señala registros del archivo para mover\n  • /browse archive people — ve los registros archivados ordenados por tamaño y elige los más grandes\n  • /edit [nombre] → toca → Frío para mover uno directamente\n\nNo se borra nada. /recall lo recupera; /restore [nombre] deshace un movimiento.", // needs-review
+    "tidy.health-intro-a": "📦 Tu memoria empieza a llenarse — {stat}\n\nLa memoria de WhosWhoZoo tiene tres niveles — es buen momento para conocer el segundo.\n\n  • Activa — lo que se carga en cada chat\n  • Archivo — registros antiguos, que solo se cargan con 📦 Archivo activado\n  • Bóveda — se puede buscar siempre, nunca se carga solo (volveremos a esto cuando lo necesites)\n\nCuando la memoria activa se llena, tienes varias formas de hacer sitio:\n\n  • /archive-review — la IA sugiere registros para pasar al archivo\n  • /compact-review — la IA sugiere registros extensos que puedes acortar\n  • /browse people (o cualquier archivo) — ve todos los registros ordenados por tamaño\n  • Abre cualquier registro con /edit [nombre] y toca → Archivo para moverlo a mano\n\nSin prisa. Hazlo cuando tengas cinco minutos.", // needs-review
+    "tidy.health-intro-ab": "📦 Tu memoria se está llenando — {stat}\n\nYa has empezado a archivar (bien — ese es el segundo nivel). Es buen momento para conocer el tercero:\n\n  • Activa + Archivo — lo que ya conoces\n  • **Bóveda** — se guarda para siempre, se busca con /recall, nunca se carga solo. Sin límite de tamaño.\n\nDos caminos desde aquí:\n\n  • /archive-review — pasa más registros activos al archivo\n  • /deep-review — pasa registros antiguos del archivo a la bóveda\n\nPara ver lo que tienes: /browse archive people muestra las personas archivadas ordenadas por tamaño. Desde cualquier ventana de /edit [nombre], el botón → Bóveda mueve un registro directamente. Siguen siendo tuyos — /recall [nombre o tema] encuentra al instante cualquier cosa en la bóveda.", // needs-review
+    "tidy.health-intro-b": "📦 Ya tienes un archivo considerable — {stat}\n\nHas ido archivando con regularidad. El tercer nivel es lo que permite seguir creciendo a largo plazo:\n\n**Bóveda** — registros que conservas pero que nunca se cargan solos. Se buscan con /recall [nombre o tema]. **Sin límite.**\n\nTres formas de empezar:\n\n  • /deep-review — la IA señala registros del archivo para mover\n  • /browse archive people — ve los registros archivados ordenados por tamaño y elige los más grandes\n  • /edit [nombre] → toca → Bóveda para mover uno directamente\n\nNo se borra nada. /recall lo recupera; /restore [nombre] deshace un movimiento.", // needs-review
     "tidy.nudge-stat": "{pct}% en total ({active}K activa + {archive}K archivo)", // needs-review
     "tidy.nudge-info-a": "📦 Memoria al {stat}. Usa /archive-review para ver sugerencias, o /browse para ver los registros por tamaño.", // needs-review
-    "tidy.nudge-info-ab": "📦 Memoria al {stat}. /archive-review para pasar de activa → archivo, o /deep-review para empezar a pasar del archivo → almacenamiento en frío.", // needs-review
-    "tidy.nudge-info-b": "📦 Memoria al {stat}. /deep-review para pasar lo más antiguo del archivo al almacenamiento en frío. /browse archive para verlo por tamaño.", // needs-review
+    "tidy.nudge-info-ab": "📦 Memoria al {stat}. /archive-review para pasar de activa → archivo, o /deep-review para empezar a pasar del archivo → bóveda.", // needs-review
+    "tidy.nudge-info-b": "📦 Memoria al {stat}. /deep-review para pasar lo más antiguo del archivo a la bóveda. /browse archive para verlo por tamaño.", // needs-review
     "tidy.nudge-warn-a": "⚠ Memoria al {stat}. La memoria activa se está llenando — usa /archive-review o /compact-review para hacer sitio.", // needs-review
     "tidy.nudge-warn-ab": "⚠ Memoria al {stat}. /archive-review y /deep-review ayudan. Usa /restore [nombre] si mueves algo por error.", // needs-review
     "tidy.nudge-warn-b": "⚠ Memoria al {stat}. Ejecuta /deep-review pronto — el total está cerca del límite de Claude. /browse archive muestra lo más grande.", // needs-review
@@ -1703,7 +1711,7 @@ const LOCALES = {
     "help.line-edit": "/edit [búsqueda]    — ver y editar registros (gratis)", // needs-review
     "help.line-references": "/references [tema]  — buscar en toda la memoria", // needs-review
     "help.line-archive": "/archive [búsqueda] — mover un registro al archivador", // needs-review
-    "help.line-recall": "/recall [búsqueda]  — ver o buscar en el almacenamiento en frío", // needs-review
+    "help.line-recall": "/recall [búsqueda]  — ver o buscar en la bóveda", // needs-review
     "help.line-costs": "/costs              — ver tu gasto en la API", // needs-review
     "help.line-cls": "/cls                — borrar el chat", // needs-review
     "help.no-internet": "Claude solo responde a partir de tus archivos de memoria; no tiene acceso a internet.", // needs-review
@@ -1765,6 +1773,14 @@ const LOCALES = {
     "everyday.cmd-partial": "Parece que empezaste a escribir un comando. Escribe algunas letras más y usa ↑/↓ para elegir del menú, o /help para ver la lista completa.", // needs-review
     "everyday.cmd-unknown": "Comando desconocido: {cmd}\n\nEscribe / y usa las flechas ↑/↓ para elegir del menú, o /help para ver la lista completa. Si querías enviar «{cmd}» como texto, quita la barra del principio.", // needs-review
     "everyday.cache-new": "⚡ sesión nueva", // needs-review
+    "model.quick": "Rápido", // needs-review
+    "model.thorough": "A fondo", // needs-review
+    "everyday.badge-full": "{pct} lleno", // needs-review
+    "header.vault": "Bóveda", // needs-review
+    "everyday.vault-in-context": "registro de la bóveda en el chat", // needs-review
+    "everyday.vault-clear": "quitar", // needs-review
+    "everyday.cache-hit": "💾 más barato", // needs-review
+    "cmd.cost-legend": "¢ cuesta unos pocos céntimos como máximo · $ cuesta más o menos lo que un mensaje del chat", // needs-review
     "everyday.analyzing-verbosity": "Analizando si «{section}» es demasiado extenso...", // needs-review
     "everyday.updates-ready-many": "{n} cambios de memoria listos — revisando 1 de {n}. Toca Guardar o dime qué cambiar.", // needs-review
     "everyday.update-ready": "Cambio de memoria listo — toca Guardar o dime qué cambiar.", // needs-review
@@ -1830,8 +1846,8 @@ const LOCALES = {
     "settings.opt-on":          "Activé", // needs-review
     "settings.opt-off":         "Désactivé", // needs-review
     "settings.label-cap":       "Plafond de dépenses quotidien",
-    "settings.label-token-saver":  "Token Saver", // needs-review
-    "settings.hint-token-saver":   "Efface l'historique de conversation en quittant le mode vocal.", // needs-review
+    "settings.label-token-saver":  "Oublier les échanges vocaux", // needs-review
+    "settings.hint-token-saver":   "Repart d'une conversation neuve chaque fois que vous quittez le mode vocal, ce qui rend les réponses moins chères. Votre mémoire ne change pas.", // needs-review
     "settings.label-language":  "Langue",
     "settings.toggle-advanced": "Avancé",
     "settings.toggle-apikeys":  "Clés API",
@@ -1886,7 +1902,7 @@ const LOCALES = {
     "loading.text": "Chargement de vos souvenirs...",
 
     // ---- Chat UI ----
-    "chat.cold-storage-cleared": "Enregistrement du stockage froid supprimé du contexte.",
+    "chat.cold-storage-cleared": "Enregistrement du coffre-fort supprimé du contexte.",
     "chat.cleared":              "Chat effacé. La mémoire est toujours chargée.",
     "chat.biometric-offer":      "Activez le déverrouillage par empreinte pour vous connecter sans saisir votre phrase la prochaine fois.", // needs-review
     "chat.input-placeholder":    "Interrogez votre mémoire...", // needs-review
@@ -1934,10 +1950,10 @@ const LOCALES = {
     "modal.btn-archive-cancel":  "Annuler",
     "modal.btn-archive-confirm": "Archiver la sélection ({n})",
 
-    // ---- Modals — Cold Storage Review ----
-    "modal.deep-title":       "Révision du stockage froid",
+    // ---- Modals — Vault Review ----
+    "modal.deep-title":       "Révision du coffre-fort",
     "modal.btn-deep-cancel":  "Annuler",
-    "modal.btn-deep-confirm": "Déplacer vers le stockage froid ({n})",
+    "modal.btn-deep-confirm": "Déplacer vers le coffre-fort ({n})",
 
     // ---- Modals — Compact Review ----
     "modal.compact-title":       "Révision de la compaction",
@@ -2016,7 +2032,7 @@ const LOCALES = {
     "error.network": "Impossible de joindre votre mémoire. Vérifiez votre connexion et réessayez.", // needs-review
     "error.busy": "Claude est occupé pour le moment. Réessayez dans un instant.", // needs-review
     "error.cap": "Vous avez atteint la limite de dépenses du jour. Vous pouvez l'augmenter dans les Paramètres.", // needs-review
-    "error.memory-full": "Votre mémoire est trop volumineuse pour être envoyée d'un coup. Désactivez 📦 Archive ou déplacez les anciens enregistrements vers le stockage à froid avec /deep-review.", // needs-review
+    "error.memory-full": "Votre mémoire est trop volumineuse pour être envoyée d'un coup. Désactivez 📦 Archive ou déplacez les anciens enregistrements vers le coffre-fort avec /deep-review.", // needs-review
     "error.session-ended": "Votre session a pris fin — déverrouillez pour continuer.", // needs-review
     "error.generic": "Un problème est survenu — votre message n'a pas été envoyé.", // needs-review
     "error.btn-retry": "Réessayer", // needs-review
@@ -2040,7 +2056,7 @@ const LOCALES = {
     "toast.nothing-to-copy":          "Rien à copier.",
     "toast.conversation-copied":      "Conversation copiée.",
     "toast.copy-failed":              "Échec de la copie — essayez de sélectionner manuellement.",
-    "toast.context-reset":            "Contexte réinitialisé — la mémoire est toujours chargée.",
+    "toast.context-reset":            "Reparti à zéro — la mémoire reste chargée.", // needs-review
     "toast.mic-denied":               "Accès au microphone refusé.",
     "toast.transcription-failed":     "Échec de la transcription — réessayez ou saisissez votre message.", // needs-review
     "toast.max-attachments":          "Maximum {n} pièces jointes par message.",
@@ -2052,21 +2068,21 @@ const LOCALES = {
     "toast.cap-disabled":             "Plafond de dépenses quotidien désactivé.",
     "toast.cap-set":                  "Plafond de dépenses quotidien réglé à ${n}/jour.",
     "toast.cap-save-failed":          "Impossible d'enregistrer le plafond : {error}",
-    "toast.model-sonnet":             "Passé à Sonnet (meilleure qualité)",
-    "toast.model-haiku":              "Passé à Haiku (coût réduit)",
+    "toast.model-sonnet":             "Passé en Approfondi (plus intelligent, coûte plus)", // needs-review
+    "toast.model-haiku":              "Passé en Rapide (coûte moins)", // needs-review
     "toast.voice-switched":           "Voix : {name}",
     "toast.voice-input-set":          "Saisie vocale : {label}",
     "toast.photo-delete-failed":      "Impossible de supprimer la photo : {error}", // needs-review
     "cmd.desc.archive":                    "déplacer un enregistrement vers l'archive (recherche approximative)", // needs-review
     "cmd.desc.archive-review":             "l'IA suggère des candidats à archiver · ajoutez [fichier] [deep] [contexte]", // needs-review
     "cmd.desc.archive-review-ignored":     "voir et restaurer les suggestions d'archive ignorées", // needs-review
-    "cmd.desc.deep":                       "déplacer un enregistrement vers le stockage froid (niveau rarement consulté)", // needs-review
-    "cmd.desc.deep-review":                "l'IA suggère des candidats au stockage froid depuis le niveau long terme", // needs-review
+    "cmd.desc.deep":                       "déplacer un enregistrement vers le coffre-fort (niveau rarement consulté)", // needs-review
+    "cmd.desc.deep-review":                "l'IA suggère des candidats au coffre-fort depuis le niveau long terme", // needs-review
     "cmd.desc.deep-review-ignored":        "voir et restaurer les suggestions de révision approfondie ignorées", // needs-review
     "cmd.desc.audit":                      "analyser la mémoire pour détecter des problèmes d'intégrité (analyse rapide, gratuite)", // needs-review
-    "cmd.desc.audit-deep":                 "+ détection assistée par Haiku des quasi-doublons et divergences de noms (~3¢)", // needs-review
+    "cmd.desc.audit-deep":                 "+ détection assistée par IA des quasi-doublons et divergences de noms (~3¢)", // needs-review
     "cmd.desc.audit-ignored":              "voir et restaurer les résultats d'audit ignorés", // needs-review
-    "cmd.desc.restore":                    "restaurer un enregistrement de l'archive ou du stockage froid vers l'actif", // needs-review
+    "cmd.desc.restore":                    "restaurer un enregistrement de l'archive ou du coffre-fort vers l'actif", // needs-review
     "cmd.desc.cls":                        "effacer le chat visible ET réinitialiser le contexte de Claude (supprime l'historique de conversation)", // needs-review
     "cmd.desc.compact":                    "compacter un enregistrement — choisissez Normal/Moyen/Élevé dans l'aperçu", // needs-review
     "cmd.desc.compact-review":             "faire remonter les enregistrements verbeux dans les quatre fichiers", // needs-review
@@ -2082,10 +2098,10 @@ const LOCALES = {
     "cmd.desc.browse-archive-loops":       "lister les boucles archivées triées par taille", // needs-review
     "cmd.desc.browse-archive-fragments":   "lister les fragments archivés triés par taille", // needs-review
     "cmd.desc.browse-archive-reflections": "lister les réflexions archivées triées par taille", // needs-review
-    "cmd.desc.browse-cold-people":         "lister les personnes en stockage froid triées par taille", // needs-review
-    "cmd.desc.browse-cold-loops":          "lister les boucles en stockage froid triées par taille", // needs-review
-    "cmd.desc.browse-cold-fragments":      "lister les fragments en stockage froid triés par taille", // needs-review
-    "cmd.desc.browse-cold-reflections":    "lister les réflexions en stockage froid triées par taille", // needs-review
+    "cmd.desc.browse-cold-people":         "lister les personnes dans le coffre-fort triées par taille", // needs-review
+    "cmd.desc.browse-cold-loops":          "lister les boucles dans le coffre-fort triées par taille", // needs-review
+    "cmd.desc.browse-cold-fragments":      "lister les fragments dans le coffre-fort triés par taille", // needs-review
+    "cmd.desc.browse-cold-reflections":    "lister les réflexions dans le coffre-fort triées par taille", // needs-review
     "cmd.desc.costs":                      "afficher l'estimation du coût de l'API Claude aujourd'hui et cette semaine", // needs-review
     "cmd.desc.delete":                     "supprimer définitivement un enregistrement (nécessite de saisir delete)", // needs-review
     "cmd.desc.diagnostics":                "santé du système : tailles mémoire, journal des coûts, quota vocal, erreurs", // needs-review
@@ -2101,14 +2117,14 @@ const LOCALES = {
     "cmd.desc.mnemonic":                   "[nom] pour générer · [nom : votre texte] pour enregistrer le vôtre", // needs-review
     "cmd.desc.l":                          "verrouiller l'application immédiatement", // needs-review
     "cmd.desc.r":                          "supprimer l'historique de conversation (défilement du chat conservé · fichiers mémoire restent chargés)", // needs-review
-    "cmd.desc.recall":                     "parcourir les titres du stockage froid · ¢ avec un terme de recherche", // needs-review
+    "cmd.desc.recall":                     "parcourir les titres du coffre-fort · ¢ avec un terme de recherche", // needs-review
     "cmd.desc.references":                 "trouver tous les enregistrements mentionnant un nom ou un sujet", // needs-review
     "cmd.desc.import-contacts":             "importer des contacts depuis un fichier .vcf (vCard) ou .csv — crée des enregistrements dans people.md", // needs-review
     "cmd.desc.reset":                      "réinitialiser tous les fichiers mémoire à des modèles vierges (nécessite la Clé d'Accès)", // needs-review
     "cmd.desc.transfer":                   "envoyer cette conversation vers votre autre appareil (à récupérer dans les 12 heures)", // needs-review
     "transfer.sent":                       "📲 Envoyée. Ouvrez WhosWhoZoo sur votre autre appareil pour la récupérer (conservée 12 heures).", // needs-review
     "transfer.nothing":                    "Rien à transférer pour l'instant — cette conversation est vide.", // needs-review
-    "transfer.too-large":                  "Cette conversation est trop longue pour être transférée. Réessayez après une réinitialisation du contexte (/r).", // needs-review
+    "transfer.too-large":                  "Cette conversation est trop longue pour être transférée. Réessayez après être reparti à zéro (/r).", // needs-review
     "transfer.failed":                     "Impossible d'envoyer la conversation — vérifiez votre connexion et réessayez.", // needs-review
     "transfer.photo-note":                 "📷 Photo jointe sur l'autre appareil", // needs-review
     "transfer.card":                       "📲 Conversation de votre {device} · {age}", // needs-review
@@ -2125,8 +2141,8 @@ const LOCALES = {
     "transfer.age.h":                      "il y a {n} h", // needs-review
     "tooltip.apikey-save":     "Écriture seule — une fois enregistrée, la valeur ne peut pas être relue", // needs-review
     "tooltip.apikey-clear":    "Supprime votre clé enregistrée et revient à la clé définie lors de l'installation", // needs-review
-    "tooltip.deep-badge":      "Stockage froid — appuyez pour parcourir", // needs-review
-    "tooltip.cls-btn":         "Appuyer : effacer le chat (/cls) · Maintenir : réinitialiser le contexte (/r)", // needs-review
+    "tooltip.deep-badge":      "Coffre-fort — appuyez pour parcourir", // needs-review
+    "tooltip.cls-btn":         "Appuyer : effacer le chat (/cls) · Maintenir : repartir à zéro (/r)", // needs-review
     "tooltip.copy-chat":       "Copier la conversation", // needs-review
     "tooltip.settings":        "Paramètres", // needs-review
     "tooltip.model-btn":       "Appuyez pour changer de modèle", // needs-review
@@ -2134,12 +2150,12 @@ const LOCALES = {
     "archive.label.off":       "📦 Archive : OFF", // needs-review
     "archive.label.on":        "📦 Archive : ON", // needs-review
     "archive.tip.off":         "Archive DÉSACTIVÉE — mémoire active uniquement. Appuyez pour inclure les anciens enregistrements.", // needs-review
-    "archive.tip.on":          "Archive ACTIVÉE — anciens enregistrements inclus. Utilise plus de tokens. Appuyez pour désactiver.", // needs-review
-    "header.context-reset":    "↺ Réinitialiser le contexte", // needs-review
-    "tooltip.vault-clear":     "Retirer l'enregistrement du stockage froid du contexte", // needs-review
+    "archive.tip.on":          "Archive ACTIVÉE — anciens enregistrements inclus. Chaque message coûte un peu plus. Appuyez pour désactiver.", // needs-review
+    "header.context-reset":    "↺ Repartir à zéro", // needs-review
+    "tooltip.vault-clear":     "Retirer l'enregistrement du coffre-fort du contexte", // needs-review
     "tooltip.attach-btn":      "Joindre un fichier", // needs-review
     "tooltip.conv-btn":        "Mode conversation", // needs-review
-    "tooltip.conv-reset-ctx":  "Effacer l'historique de conversation — la mémoire reste chargée", // needs-review
+    "tooltip.conv-reset-ctx":  "Commencer une conversation neuve — votre mémoire reste chargée", // needs-review
     "tooltip.conv-voice":      "Appuyez pour changer de voix", // needs-review
     "tooltip.conv-archive":    "Appuyez pour inclure les fichiers d'archive dans le chat", // needs-review
     "tooltip.conv-transfer":   "Envoyer cette conversation vers votre autre appareil", // needs-review
@@ -2180,8 +2196,8 @@ const LOCALES = {
     "tooltip.voice-unsupported":"Voix non prise en charge par ce navigateur", // needs-review
     "tooltip.sort-name":       "Trier par nom", // needs-review
     "tooltip.sort-size":       "Trier par taille", // needs-review
-    "tooltip.cache-hit":       "Cache de prompt actif — votre mémoire était déjà en cache, ce message a utilisé ~90% moins de tokens", // needs-review
-    "tooltip.cache-miss":      "Nouvelle session — la mémoire a été relue et mise en cache. Les futurs messages coûteront beaucoup moins", // needs-review
+    "tooltip.cache-hit":       "Votre mémoire était déjà chargée, cette réponse a donc coûté environ 90 % de moins", // needs-review
+    "tooltip.cache-miss":      "Première réponse de cette session — votre mémoire a été chargée, les suivantes coûteront beaucoup moins", // needs-review
     "tooltip.dismiss":         "Ignorer", // needs-review
     "install.banner":          "Ajoutez WhosWhoZoo à votre écran d'accueil pour y accéder plus vite.", // needs-review
     "install.btn":             "Installer", // needs-review
@@ -2195,14 +2211,14 @@ const LOCALES = {
     "tooltip.show-passphrase": "Afficher la phrase secrète", // needs-review
     "tooltip.stop-btn":        "Arrêter la génération", // needs-review
     "tooltip.send":            "Envoyer", // needs-review
-    "tooltip.model-sonnet":    "Sonnet — réponses plus intelligentes et nuancées. ~5× coût plus élevé par message. Appuyez pour passer à Haiku.", // needs-review
-    "tooltip.model-haiku":       "Haiku — rapide et économique. Idéal pour les questions quotidiennes. Appuyez pour passer à Sonnet pour les tâches complexes.", // needs-review
-    "tooltip.badge-memory-only": "~{totalK}K tokens · {pct} du budget mémoire (pas encore d'historique)", // needs-review
-    "tooltip.badge-breakdown":   "~{totalK}K tokens · {pct} du budget ({parts})", // needs-review
-    "tooltip.badge-part-memory": "{n}K mémoire", // needs-review
-    "tooltip.badge-part-vault":  "{n}K coffre", // needs-review
-    "tooltip.badge-part-history":"{n}K historique", // needs-review
-    "tooltip.conv-ctx-suffix":   " — appuyez sur ↺ pour effacer l'historique si les réponses semblent lentes ou incomplètes", // needs-review
+    "tooltip.model-sonnet":    "Approfondi — réponses plus intelligentes et soignées (Claude Sonnet). Environ 5× plus cher par message. Appuyez pour Rapide.", // needs-review
+    "tooltip.model-haiku":       "Rapide — rapide et peu coûteux (Claude Haiku). Idéal pour les questions du quotidien. Appuyez pour Approfondi sur les plus difficiles.", // needs-review
+    "tooltip.badge-memory-only": "plein à {pct} — votre mémoire occupe {pct} de ce que Claude peut lire en un message", // needs-review
+    "tooltip.badge-breakdown":   "plein à {pct} — de ce que Claude peut lire en un message : {parts}", // needs-review
+    "tooltip.badge-part-memory": "mémoire {n} %", // needs-review
+    "tooltip.badge-part-vault":  "enregistrement du coffre-fort {n} %", // needs-review
+    "tooltip.badge-part-history":"cette discussion {n} %", // needs-review
+    "tooltip.conv-ctx-suffix":   " — appuyez sur ↺ Repartir à zéro si les réponses semblent lentes ou incomplètes", // needs-review
 
     // ---- Daily brief (open loops at session start) ----
     "brief.header":              "📋 Boucles ouvertes — {summary}", // needs-review
@@ -2245,8 +2261,8 @@ const LOCALES = {
     "everyday.conflict-reload": "Recharger l'enregistrement", // needs-review
     "everyday.conflict-dismiss": "Ignorer", // needs-review
     "everyday.context-reset-btn": "Réinitialiser (/r)", // needs-review
-    "everyday.context-warning": "{n} échanges · pensez à réinitialiser le contexte pour réduire les jetons utilisés et le coût.", // needs-review
-    "everyday.divider-label": "✓ Contexte réinitialisé", // needs-review
+    "everyday.context-warning": "{n} échanges · repartir à zéro rendrait les réponses moins chères et plus rapides.", // needs-review
+    "everyday.divider-label": "✓ Reparti à zéro", // needs-review
     "everyday.divider-text": "Claude ne voit que les messages sous ce point.", // needs-review
     "everyday.welcome-title": "Qui vit dans votre zoo ?", // needs-review
     "everyday.welcome-sub": "Parlez-moi des personnes de votre vie — puis posez-moi n'importe quelle question à leur sujet.", // needs-review
@@ -2295,7 +2311,7 @@ const LOCALES = {
     "everyday.polish-failed": "Impossible de peaufiner l'entrée : {error}", // needs-review
     "everyday.journal-not-saved": "L'entrée de journal n'a pas été enregistrée — Claude n'a pas proposé d'enregistrement. Essayez /journal pour commencer une nouvelle entrée, ou écrivez plus de détails dans le chat et demandez-lui de l'enregistrer.", // needs-review
     "everyday.hint-archive": "📦 Chercher dans l'archive ?", // needs-review
-    "everyday.hint-cold": "🔐 Chercher dans le stockage à froid ?", // needs-review
+    "everyday.hint-cold": "🔐 Chercher dans le coffre-fort ?", // needs-review
     "everyday.write-cut-off": "⚠ Une mise à jour de mémoire a été proposée, mais la réponse a été coupée avant de pouvoir être lue. Rien n'a été enregistré. Redemandez.", // needs-review
     "everyday.write-parse-skipped": "⚠ {n} mise(s) à jour proposée(s) sur {total} n'ont pas pu être lues et ont été ignorées.", // needs-review
     "everyday.settings-advanced": "Avancé", // needs-review
@@ -2332,11 +2348,11 @@ const LOCALES = {
     "everyday.import-type-html": "Tapez <strong>overwrite</strong> pour confirmer", // needs-review
     "everyday.import-confirm-ph": "Tapez \"overwrite\" pour confirmer", // needs-review
     "everyday.delete-warn-archive": "⚠ Enregistrement archivé — impossible de le restaurer s'il est supprimé", // needs-review
-    "everyday.delete-warn-cold": "⚠ Enregistrement du stockage à froid — impossible de le restaurer s'il est supprimé", // needs-review
+    "everyday.delete-warn-cold": "⚠ Enregistrement du coffre-fort — impossible de le restaurer s'il est supprimé", // needs-review
     "everyday.loop-closed": "Boucle fermée ✓", // needs-review
     "everyday.loop-reopened": "Boucle rouverte", // needs-review
     "tidy.archive-ignored-title": "Ignorés de l'archive", // needs-review
-    "tidy.deep-ignored-title": "Ignorés du stockage à froid", // needs-review
+    "tidy.deep-ignored-title": "Ignorés du coffre-fort", // needs-review
     "tidy.audit-ignored-title": "Ignorés de l'audit", // needs-review
     "tidy.archive-ignored-empty": "Rien d'écarté pour l'instant. Utilisez /archive-review et touchez Passer sur une suggestion pour l'ajouter ici.", // needs-review
     "tidy.deep-ignored-empty": "Rien d'écarté pour l'instant. Utilisez /deep-review et touchez Passer sur une suggestion pour l'ajouter ici.", // needs-review
@@ -2353,14 +2369,14 @@ const LOCALES = {
     "tidy.pruned": "{n} entrées orphelines nettoyées.", // needs-review
     "tidy.prune-failed": "Échec du nettoyage : {error}", // needs-review
     "tidy.analyzing": "Analyse de {label}...", // needs-review
-    "tidy.analyzing-cold": "Analyse de {label} pour trouver des enregistrements à passer au stockage à froid...", // needs-review
+    "tidy.analyzing-cold": "Analyse de {label} pour trouver des enregistrements à passer au coffre-fort...", // needs-review
     "tidy.label-all-files": "tous les fichiers de mémoire", // needs-review
     "tidy.label-all-archive": "tous les fichiers d'archive", // needs-review
     "tidy.label-deep": "approfondi", // needs-review
     "tidy.no-archive-candidates": "Aucun enregistrement à archiver.", // needs-review
-    "tidy.no-cold-candidates": "Aucun enregistrement à passer au stockage à froid.", // needs-review
+    "tidy.no-cold-candidates": "Aucun enregistrement à passer au coffre-fort.", // needs-review
     "tidy.archive-review-failed": "La révision de l'archive a échoué : {error}", // needs-review
-    "tidy.deep-review-failed": "La révision du stockage à froid a échoué : {error}", // needs-review
+    "tidy.deep-review-failed": "La révision du coffre-fort a échoué : {error}", // needs-review
     "tidy.candidates-found-one": "1 suggestion trouvée — faites défiler pour tout revoir avant de choisir", // needs-review
     "tidy.candidates-found-many": "{n} suggestions trouvées — faites défiler pour tout revoir avant de choisir", // needs-review
     "tidy.candidates-left-one": "1 suggestion — faites défiler pour tout revoir avant de choisir", // needs-review
@@ -2375,40 +2391,40 @@ const LOCALES = {
     "tidy.archived-list": "Archivés : {list}", // needs-review
     "tidy.failed-list": "⚠ Échecs : {list}", // needs-review
     "tidy.archive-failed": "Échec de l'archivage : {error}", // needs-review
-    "tidy.moving-cold-one": "Déplacement d'1 élément vers le stockage à froid...", // needs-review
-    "tidy.moving-cold-many": "Déplacement de {n} éléments vers le stockage à froid...", // needs-review
-    "tidy.moved-cold-list": "Déplacés vers le stockage à froid : {list}.", // needs-review
-    "tidy.cold-tutorial-one": " Utilisez /recall pour le retrouver ou /restore pour le récupérer. Le badge 🔐 en haut indique combien d'enregistrements sont au stockage à froid et les affiche tous quand vous le touchez.", // needs-review
-    "tidy.cold-tutorial-many": " Utilisez /recall pour les retrouver ou /restore pour en récupérer un. Le badge 🔐 en haut indique combien d'enregistrements sont au stockage à froid et les affiche tous quand vous le touchez.", // needs-review
+    "tidy.moving-cold-one": "Déplacement d'1 élément vers le coffre-fort...", // needs-review
+    "tidy.moving-cold-many": "Déplacement de {n} éléments vers le coffre-fort...", // needs-review
+    "tidy.moved-cold-list": "Déplacés vers le coffre-fort : {list}.", // needs-review
+    "tidy.cold-tutorial-one": " Utilisez /recall pour le retrouver ou /restore pour le récupérer. Le badge 🔐 en haut indique combien d'enregistrements sont au coffre-fort et les affiche tous quand vous le touchez.", // needs-review
+    "tidy.cold-tutorial-many": " Utilisez /recall pour les retrouver ou /restore pour en récupérer un. Le badge 🔐 en haut indique combien d'enregistrements sont au coffre-fort et les affiche tous quand vous le touchez.", // needs-review
     "tidy.cold-move-hiccup": "⚠ {names} n'a pas été déplacé — rien n'a été modifié ni perdu. C'est un raté temporaire du stockage (Cloudflare KV met parfois du temps à confirmer une écriture). Relancez /deep et sélectionnez-le : cela fonctionnera.", // needs-review
     "tidy.error-detail": " Détail de l'erreur : {detail}", // needs-review
-    "tidy.cold-move-failed": "Échec du déplacement vers le stockage à froid : {error}", // needs-review
+    "tidy.cold-move-failed": "Échec du déplacement vers le coffre-fort : {error}", // needs-review
     "tidy.searching": "Recherche de « {query} »...", // needs-review
     "tidy.searching-incl-archive": "Recherche de « {query} » (archive comprise)...", // needs-review
-    "tidy.searching-archived": "Recherche de « {query} » dans l'archive et le stockage à froid...", // needs-review
+    "tidy.searching-archived": "Recherche de « {query} » dans l'archive et le coffre-fort...", // needs-review
     "tidy.searching-all-tiers": "Recherche de « {query} » dans tous les niveaux...", // needs-review
     "tidy.no-archived-match": "Aucun titre archivé ne correspond à « {query} ». Essayez /references {query} pour chercher dans le contenu.", // needs-review
     "tidy.no-heading": "Aucun titre d'enregistrement ne correspond à « {query} ». Essayez /references {query} pour chercher dans le contenu.", // needs-review
     "tidy.no-heading-archive": "Aucun titre d'enregistrement ne correspond à « {query} ». Pour chercher dans le contenu, essayez /references {query} · pour une révision par critère, essayez /archive-review fragments deep {query}", // needs-review
     "tidy.no-heading-content": "Aucun titre d'enregistrement ne correspond à « {query} ». Essayez /references {query} pour chercher dans le contenu des enregistrements.{hint}", // needs-review
-    "tidy.archive-hint": " · activez 📦 Archive pour inclure les anciens enregistrements, ou utilisez /recall pour chercher dans le stockage à froid", // needs-review
+    "tidy.archive-hint": " · activez 📦 Archive pour inclure les anciens enregistrements, ou utilisez /recall pour chercher dans le coffre-fort", // needs-review
     "tidy.fallback-note": " (aucun titre ne correspond — résultats trouvés dans le contenu)", // needs-review
     "tidy.found-restore-one": "1 résultat pour « {query} ». Touchez-le pour le remettre en mémoire active :", // needs-review
     "tidy.found-restore-many": "{n} résultats pour « {query} ». Touchez-en un pour le remettre en mémoire active :", // needs-review
     "tidy.found-archive-one": "1 résultat pour « {query} »{note}. Touchez-le pour l'archiver :", // needs-review
     "tidy.found-archive-many": "{n} résultats pour « {query} »{note}. Touchez-en un pour l'archiver :", // needs-review
-    "tidy.found-cold-one": "1 résultat pour « {query} ». Touchez-le pour le déplacer vers le stockage à froid :", // needs-review
-    "tidy.found-cold-many": "{n} résultats pour « {query} ». Touchez-en un pour le déplacer vers le stockage à froid :", // needs-review
+    "tidy.found-cold-one": "1 résultat pour « {query} ». Touchez-le pour le déplacer vers le coffre-fort :", // needs-review
+    "tidy.found-cold-many": "{n} résultats pour « {query} ». Touchez-en un pour le déplacer vers le coffre-fort :", // needs-review
     "tidy.found-compact": "{n} résultats pour « {query} »{note}. Touchez-en un pour le compacter :", // needs-review
     "tidy.found-edit": "{n} résultats pour « {query} »{note}. Touchez-en un pour le modifier :", // needs-review
     "tidy.found-delete": "{n} résultats pour « {query} »{note}. Touchez-en un pour le supprimer :", // needs-review
     "tidy.tier-active": "ACTIF", // needs-review
     "tidy.tier-archive": "ARCHIVE", // needs-review
-    "tidy.tier-cold": "FROID", // needs-review
-    "tidy.tier-cold-storage": "STOCKAGE À FROID", // needs-review
+    "tidy.tier-cold": "COFFRE-FORT", // needs-review
+    "tidy.tier-cold-storage": "COFFRE-FORT", // needs-review
     "tidy.restore-to-file": "Restaurer dans {file} ?", // needs-review
     "tidy.restore": "Restaurer", // needs-review
-    "tidy.from-cold": "le stockage à froid", // needs-review
+    "tidy.from-cold": "le coffre-fort", // needs-review
     "tidy.from-archive": "l'archive", // needs-review
     "tidy.restored-from": "« {section} » a été restauré depuis {from} → {to}. Il est de nouveau en mémoire active et sera inclus dans toutes les discussions.", // needs-review
     "tidy.restore-failed": "Échec de la restauration : {error}", // needs-review
@@ -2417,9 +2433,9 @@ const LOCALES = {
     "tidy.move-to-file": "Déplacer vers {file} ?", // needs-review
     "tidy.archive-btn": "Archiver", // needs-review
     "tidy.archived-from": "« {section} » a été archivé depuis {file}.", // needs-review
-    "tidy.move-to-cold-q": "Déplacer vers le stockage à froid ?", // needs-review
-    "tidy.move-to-cold-btn": "Déplacer vers le stockage à froid", // needs-review
-    "tidy.moved-to-cold": "« {section} » a été déplacé vers le stockage à froid.{tutorial}", // needs-review
+    "tidy.move-to-cold-q": "Déplacer vers le coffre-fort ?", // needs-review
+    "tidy.move-to-cold-btn": "Déplacer vers le coffre-fort", // needs-review
+    "tidy.moved-to-cold": "« {section} » a été déplacé vers le coffre-fort.{tutorial}", // needs-review
     "tidy.move-failed": "Échec du déplacement : {error}", // needs-review
     "tidy.searching-refs": "Recherche des mentions de « {query} » dans tous les enregistrements...", // needs-review
     "tidy.searching-refs-archive": "Recherche des mentions de « {query} » dans tous les enregistrements (archive comprise)...", // needs-review
@@ -2436,7 +2452,7 @@ const LOCALES = {
     "tidy.restore-q": "Restaurer « {section} » dans {file} ?", // needs-review
     "tidy.to-active": "→ Active", // needs-review
     "tidy.to-archive": "→ Archive", // needs-review
-    "tidy.to-cold": "→ Froid", // needs-review
+    "tidy.to-cold": "→ Coffre-fort", // needs-review
     "tidy.restored-to-active-arrow": "« {section} » restauré → mémoire active.", // needs-review
     "tidy.restored-to-archive-arrow": "« {section} » restauré → archive.", // needs-review
     "tidy.col-name": "Nom", // needs-review
@@ -2454,25 +2470,25 @@ const LOCALES = {
     "tidy.save-empty": "Échec de l'enregistrement : l'enregistrement ne peut pas être vide.", // needs-review
     "tidy.saved-short": "Enregistré", // needs-review
     "tidy.save-failed": "Échec de l'enregistrement : {error}", // needs-review
-    "tidy.loaded-from-cold": "🔐 « {section} » a été chargé depuis le stockage à froid — il reste dans la discussion jusqu'à ce que vous touchiez effacer.", // needs-review
-    "tidy.cold-file-label": "[stockage à froid]", // needs-review
-    "tidy.loading-cold": "Chargement du stockage à froid...", // needs-review
-    "tidy.cold-empty": "Le stockage à froid est vide. Utilisez /deep ou /deep-review pour y déplacer des enregistrements.", // needs-review
-    "tidy.cold-total-one": "Stockage à froid — 1 enregistrement", // needs-review
-    "tidy.cold-total-many": "Stockage à froid — {n} enregistrements", // needs-review
+    "tidy.loaded-from-cold": "🔐 « {section} » a été chargé depuis le coffre-fort — il reste dans la discussion jusqu'à ce que vous touchiez effacer.", // needs-review
+    "tidy.cold-file-label": "[coffre-fort]", // needs-review
+    "tidy.loading-cold": "Chargement du coffre-fort...", // needs-review
+    "tidy.cold-empty": "Le coffre-fort est vide. Utilisez /deep ou /deep-review pour y déplacer des enregistrements.", // needs-review
+    "tidy.cold-total-one": "Coffre-fort — 1 enregistrement", // needs-review
+    "tidy.cold-total-many": "Coffre-fort — {n} enregistrements", // needs-review
     "tidy.group-people": "Personnes", // needs-review
     "tidy.group-loops": "Boucles", // needs-review
     "tidy.group-reflections": "Réflexions", // needs-review
     "tidy.group-fragments": "Fragments", // needs-review
     "tidy.group-count-one": "{label} — 1 enregistrement", // needs-review
     "tidy.group-count-many": "{label} — {n} enregistrements", // needs-review
-    "tidy.recall-tip": "Astuce : tapez /recall [nom] pour chercher par contenu dans le stockage à froid", // needs-review
-    "tidy.cold-browse-failed": "Impossible de parcourir le stockage à froid : {error}", // needs-review
-    "tidy.searching-cold": "Recherche de « {query} » dans le stockage à froid...", // needs-review
-    "tidy.no-cold-match": "Aucun enregistrement du stockage à froid ne correspond à « {query} ». Essayez /references {query} pour chercher dans la mémoire active et l'archive.", // needs-review
-    "tidy.found-cold-records-one": "1 enregistrement du stockage à froid correspond à « {query} ». Touchez-le pour l'afficher :", // needs-review
-    "tidy.found-cold-records-many": "{n} enregistrements du stockage à froid correspondent à « {query} ». Touchez-en un pour l'afficher :", // needs-review
-    "tidy.cold-search-failed": "La recherche dans le stockage à froid a échoué : {error}", // needs-review
+    "tidy.recall-tip": "Astuce : tapez /recall [nom] pour chercher par contenu dans le coffre-fort", // needs-review
+    "tidy.cold-browse-failed": "Impossible de parcourir le coffre-fort : {error}", // needs-review
+    "tidy.searching-cold": "Recherche de « {query} » dans le coffre-fort...", // needs-review
+    "tidy.no-cold-match": "Aucun enregistrement du coffre-fort ne correspond à « {query} ». Essayez /references {query} pour chercher dans la mémoire active et l'archive.", // needs-review
+    "tidy.found-cold-records-one": "1 enregistrement du coffre-fort correspond à « {query} ». Touchez-le pour l'afficher :", // needs-review
+    "tidy.found-cold-records-many": "{n} enregistrements du coffre-fort correspondent à « {query} ». Touchez-en un pour l'afficher :", // needs-review
+    "tidy.cold-search-failed": "La recherche dans le coffre-fort a échoué : {error}", // needs-review
     "tidy.flush-none": "Aucune entrée de journal de plus de {days} jours dans reflections.md.", // needs-review
     "tidy.flush-moving-one": "Déplacement d'1 entrée vers archive_reflections.md...", // needs-review
     "tidy.flush-moving-many": "Déplacement de {n} entrées vers archive_reflections.md...", // needs-review
@@ -2489,7 +2505,7 @@ const LOCALES = {
     "tidy.audit-failed": "L'audit a échoué : {error}", // needs-review
     "tidy.audit-estimate-failed": "Impossible d'estimer le coût : {error}", // needs-review
     "tidy.audit-deep-confirm": "⚡ Lancer l'analyse approfondie ?\n\nPortée : {scope} · {records} enregistrements dans {files} fichiers\nCoût estimé : {cost} (plafond : {cap})\n\nAjoute les Quasi-doublons (jugés par Haiku) et les Noms discordants (gratuit, sans IA) aux résultats de l'analyse rapide.", // needs-review
-    "tidy.audit-large": "⚠ C'est un gros audit. Pensez à lancer d'abord /audit deep archived pour nettoyer la mémoire active et l'archive avant d'analyser le stockage à froid avec /audit deep all.", // needs-review
+    "tidy.audit-large": "⚠ C'est un gros audit. Pensez à lancer d'abord /audit deep archived pour nettoyer la mémoire active et l'archive avant d'analyser le coffre-fort avec /audit deep all.", // needs-review
     "tidy.audit-deep-cancelled": "Analyse approfondie annulée — aucun appel à l'API.", // needs-review
     "tidy.audit-run-deep": "Lancer l'analyse approfondie", // needs-review
     "tidy.audit-run-deep-estimate": "Lancer l'analyse approfondie (estimer le coût)", // needs-review
@@ -2553,7 +2569,7 @@ const LOCALES = {
     "tidy.val-too-short": "Le contenu semble trop court — il a peut-être été effacé par erreur", // needs-review
     "tidy.tier-label-active": "Active", // needs-review
     "tidy.tier-label-archive": "Archive", // needs-review
-    "tidy.tier-label-cold": "Stockage à froid", // needs-review
+    "tidy.tier-label-cold": "Coffre-fort", // needs-review
     "tidy.move-to-tier": "Déplacer vers {tier} ?", // needs-review
     "tidy.save-failed-short": "Échec de l'enregistrement.", // needs-review
     "tidy.save-before-move-failed": "Échec de l'enregistrement avant le déplacement.", // needs-review
@@ -2566,13 +2582,13 @@ const LOCALES = {
     "tidy.find-none": "Aucun résultat", // needs-review
     "tidy.find-pos": "{i} sur {n} · « {word} »", // needs-review
     "tidy.health-stat": "**{active}K actif + {archive}K archive · {pct} % du budget de Claude au total.**", // needs-review
-    "tidy.health-intro-a": "📦 Votre mémoire commence à se remplir — {stat}\n\nLa mémoire de WhosWhoZoo a trois niveaux — c'est le bon moment pour découvrir le deuxième.\n\n  • Active — ce qui est chargé dans chaque discussion\n  • Archive — les anciens enregistrements, chargés seulement quand 📦 Archive est activé\n  • Stockage à froid — consultable pour toujours, jamais chargé automatiquement (on y reviendra quand vous en aurez besoin)\n\nQuand la mémoire active se remplit, vous pouvez faire de la place de plusieurs façons :\n\n  • /archive-review — l'IA suggère des enregistrements à archiver\n  • /compact-review — l'IA suggère des enregistrements verbeux à resserrer\n  • /browse people (ou tout autre fichier) — voir tous les enregistrements triés par taille\n  • Ouvrez un enregistrement avec /edit [nom] et touchez → Archive pour le déplacer vous-même\n\nRien ne presse. Faites-le quand vous aurez cinq minutes.", // needs-review
-    "tidy.health-intro-ab": "📦 Votre mémoire se remplit — {stat}\n\nVous avez commencé à archiver (bien — c'est le deuxième niveau). C'est le bon moment pour découvrir le troisième :\n\n  • Active + Archive — ce que vous connaissez déjà\n  • **Stockage à froid** — conservé pour toujours, consultable avec /recall, jamais chargé automatiquement. Taille illimitée.\n\nDeux options à partir d'ici :\n\n  • /archive-review — archiver davantage d'enregistrements actifs\n  • /deep-review — passer les anciens enregistrements archivés au stockage à froid\n\nPour voir ce que vous avez : /browse archive people affiche les personnes archivées triées par taille. Depuis n'importe quelle fenêtre /edit [nom], le bouton → Froid déplace directement un enregistrement. Ils restent les vôtres —/recall [nom ou sujet] retrouve instantanément tout ce qui est au stockage à froid.", // needs-review
-    "tidy.health-intro-b": "📦 Vous avez une archive importante — {stat}\n\nVous archivez régulièrement. Le troisième niveau est ce qui permet de continuer à grandir sur le long terme :\n\n**Stockage à froid** — des enregistrements que vous gardez mais qui ne sont jamais chargés automatiquement. Consultables avec /recall [nom ou sujet]. **Illimité.**\n\nTrois façons de commencer :\n\n  • /deep-review — l'IA repère les enregistrements archivés à déplacer\n  • /browse archive people — voir les enregistrements archivés triés par taille et choisir les plus lourds\n  • /edit [nom] → touchez → Froid pour en déplacer un directement\n\nRien n'est supprimé. /recall le retrouve ; /restore [nom] annule un déplacement.", // needs-review
+    "tidy.health-intro-a": "📦 Votre mémoire commence à se remplir — {stat}\n\nLa mémoire de WhosWhoZoo a trois niveaux — c'est le bon moment pour découvrir le deuxième.\n\n  • Active — ce qui est chargé dans chaque discussion\n  • Archive — les anciens enregistrements, chargés seulement quand 📦 Archive est activé\n  • Coffre-fort — consultable pour toujours, jamais chargé automatiquement (on y reviendra quand vous en aurez besoin)\n\nQuand la mémoire active se remplit, vous pouvez faire de la place de plusieurs façons :\n\n  • /archive-review — l'IA suggère des enregistrements à archiver\n  • /compact-review — l'IA suggère des enregistrements verbeux à resserrer\n  • /browse people (ou tout autre fichier) — voir tous les enregistrements triés par taille\n  • Ouvrez un enregistrement avec /edit [nom] et touchez → Archive pour le déplacer vous-même\n\nRien ne presse. Faites-le quand vous aurez cinq minutes.", // needs-review
+    "tidy.health-intro-ab": "📦 Votre mémoire se remplit — {stat}\n\nVous avez commencé à archiver (bien — c'est le deuxième niveau). C'est le bon moment pour découvrir le troisième :\n\n  • Active + Archive — ce que vous connaissez déjà\n  • **Coffre-fort** — conservé pour toujours, consultable avec /recall, jamais chargé automatiquement. Taille illimitée.\n\nDeux options à partir d'ici :\n\n  • /archive-review — archiver davantage d'enregistrements actifs\n  • /deep-review — passer les anciens enregistrements archivés au coffre-fort\n\nPour voir ce que vous avez : /browse archive people affiche les personnes archivées triées par taille. Depuis n'importe quelle fenêtre /edit [nom], le bouton → Coffre-fort déplace directement un enregistrement. Ils restent les vôtres — /recall [nom ou sujet] retrouve instantanément tout ce qui est au coffre-fort.", // needs-review
+    "tidy.health-intro-b": "📦 Vous avez une archive importante — {stat}\n\nVous archivez régulièrement. Le troisième niveau est ce qui permet de continuer à grandir sur le long terme :\n\n**Coffre-fort** — des enregistrements que vous gardez mais qui ne sont jamais chargés automatiquement. Consultables avec /recall [nom ou sujet]. **Illimité.**\n\nTrois façons de commencer :\n\n  • /deep-review — l'IA repère les enregistrements archivés à déplacer\n  • /browse archive people — voir les enregistrements archivés triés par taille et choisir les plus lourds\n  • /edit [nom] → touchez → Coffre-fort pour en déplacer un directement\n\nRien n'est supprimé. /recall le retrouve ; /restore [nom] annule un déplacement.", // needs-review
     "tidy.nudge-stat": "{pct} % au total ({active}K actif + {archive}K archive)", // needs-review
     "tidy.nudge-info-a": "📦 Mémoire à {stat}. /archive-review pour voir des suggestions, ou /browse pour voir les enregistrements par taille.", // needs-review
-    "tidy.nudge-info-ab": "📦 Mémoire à {stat}. /archive-review pour passer d'active → archive, ou /deep-review pour commencer à passer de l'archive → stockage à froid.", // needs-review
-    "tidy.nudge-info-b": "📦 Mémoire à {stat}. /deep-review pour passer les anciens éléments archivés au stockage à froid. /browse archive pour les voir par taille.", // needs-review
+    "tidy.nudge-info-ab": "📦 Mémoire à {stat}. /archive-review pour passer d'active → archive, ou /deep-review pour commencer à passer de l'archive → coffre-fort.", // needs-review
+    "tidy.nudge-info-b": "📦 Mémoire à {stat}. /deep-review pour passer les anciens éléments archivés au coffre-fort. /browse archive pour les voir par taille.", // needs-review
     "tidy.nudge-warn-a": "⚠ Mémoire à {stat}. La mémoire active se remplit — /archive-review ou /compact-review pour faire de la place.", // needs-review
     "tidy.nudge-warn-ab": "⚠ Mémoire à {stat}. /archive-review et /deep-review aident tous les deux. /restore [nom] si vous déplacez quelque chose par erreur.", // needs-review
     "tidy.nudge-warn-b": "⚠ Mémoire à {stat}. Lancez /deep-review bientôt — le total approche la limite de Claude. /browse archive montre ce qui pèse le plus.", // needs-review
@@ -2584,7 +2600,7 @@ const LOCALES = {
     "help.line-edit": "/edit [recherche]   — parcourir et modifier les enregistrements (gratuit)", // needs-review
     "help.line-references": "/references [sujet] — chercher dans toute la mémoire", // needs-review
     "help.line-archive": "/archive [recherche] — ranger un enregistrement dans le classeur", // needs-review
-    "help.line-recall": "/recall [recherche] — parcourir ou chercher dans le stockage froid", // needs-review
+    "help.line-recall": "/recall [recherche] — parcourir ou chercher dans le coffre-fort", // needs-review
     "help.line-costs": "/costs              — voir vos dépenses d'API", // needs-review
     "help.line-cls": "/cls                — effacer la conversation", // needs-review
     "help.no-internet": "Claude répond uniquement à partir de vos fichiers de mémoire — sans accès à Internet.", // needs-review
@@ -2646,6 +2662,14 @@ const LOCALES = {
     "everyday.cmd-partial": "On dirait que vous avez commencé à taper une commande. Tapez quelques lettres de plus et utilisez ↑/↓ pour choisir dans le menu, ou /help pour la liste complète.", // needs-review
     "everyday.cmd-unknown": "Commande inconnue : {cmd}\n\nTapez / et utilisez les flèches ↑/↓ pour choisir dans le menu, ou /help pour la liste complète. Si vous vouliez envoyer « {cmd} » comme texte, retirez la barre oblique du début.", // needs-review
     "everyday.cache-new": "⚡ nouvelle session", // needs-review
+    "model.quick": "Rapide", // needs-review
+    "model.thorough": "Approfondi", // needs-review
+    "everyday.badge-full": "plein à {pct}", // needs-review
+    "header.vault": "Coffre-fort", // needs-review
+    "everyday.vault-in-context": "enregistrement du coffre-fort dans la discussion", // needs-review
+    "everyday.vault-clear": "retirer", // needs-review
+    "everyday.cache-hit": "💾 moins cher", // needs-review
+    "cmd.cost-legend": "¢ coûte quelques centimes au plus · $ coûte à peu près un message de discussion", // needs-review
     "everyday.analyzing-verbosity": "Analyse de la longueur de « {section} »...", // needs-review
     "everyday.updates-ready-many": "{n} modifications de mémoire prêtes — 1 sur {n} en cours de relecture. Touchez Enregistrer ou dites-moi quoi changer.", // needs-review
     "everyday.update-ready": "Modification de mémoire prête — touchez Enregistrer ou dites-moi quoi changer.", // needs-review
@@ -2711,8 +2735,8 @@ const LOCALES = {
     "settings.opt-on":          "चालू", // needs-review
     "settings.opt-off":         "बंद", // needs-review
     "settings.label-cap":       "दैनिक खर्च सीमा", // needs-review
-    "settings.label-token-saver":  "Token Saver", // needs-review
-    "settings.hint-token-saver":   "वॉइस मोड से बाहर निकलने पर बातचीत का इतिहास हटाता है।", // needs-review
+    "settings.label-token-saver":  "वॉइस चैट भूलें", // needs-review
+    "settings.hint-token-saver":   "हर बार वॉइस मोड छोड़ने पर नई बातचीत शुरू होती है, जिससे जवाब सस्ते रहते हैं। आपकी मेमोरी पर कोई असर नहीं पड़ता।", // needs-review
     "settings.label-language":  "भाषा", // needs-review
     "settings.toggle-advanced": "उन्नत", // needs-review
     "settings.toggle-apikeys":  "API Keys",
@@ -2767,7 +2791,7 @@ const LOCALES = {
     "loading.text": "आपकी यादें लोड हो रही हैं...", // needs-review
 
     // ---- Chat UI ----
-    "chat.cold-storage-cleared": "Cold storage रिकॉर्ड संदर्भ से हटा दिया गया।", // needs-review
+    "chat.cold-storage-cleared": "तिजोरी रिकॉर्ड संदर्भ से हटा दिया गया।", // needs-review
     "chat.cleared":              "Chat साफ हो गया। मेमोरी अभी भी लोड है।", // needs-review
     "chat.biometric-offer":      "अगली बार फ्रेज़ टाइप किए बिना साइन इन करने के लिए फिंगरप्रिंट अनलॉक चालू करें।", // needs-review
     "chat.input-placeholder":    "अपनी मेमोरी से पूछें...", // needs-review
@@ -2815,10 +2839,10 @@ const LOCALES = {
     "modal.btn-archive-cancel": "रद्द करें", // needs-review
     "modal.btn-archive-confirm": "चुने हुए आर्काइव करें ({n})", // needs-review
 
-    // ---- Modals — Cold Storage Review ----
-    "modal.deep-title":      "Cold Storage समीक्षा", // needs-review
+    // ---- Modals — Vault Review ----
+    "modal.deep-title":      "तिजोरी समीक्षा", // needs-review
     "modal.btn-deep-cancel": "रद्द करें", // needs-review
-    "modal.btn-deep-confirm": "Cold Storage में ले जाएँ ({n})", // needs-review
+    "modal.btn-deep-confirm": "तिजोरी में ले जाएँ ({n})", // needs-review
 
     // ---- Modals — Compact Review ----
     "modal.compact-title":      "कॉम्पैक्ट समीक्षा", // needs-review
@@ -2897,7 +2921,7 @@ const LOCALES = {
     "error.network": "आपकी मेमोरी तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।", // needs-review
     "error.busy": "Claude अभी व्यस्त है। थोड़ी देर में फिर से कोशिश करें।", // needs-review
     "error.cap": "आज की खर्च सीमा पूरी हो गई है। आप इसे सेटिंग्स में बढ़ा सकते हैं।", // needs-review
-    "error.memory-full": "आपकी मेमोरी एक बार में भेजने के लिए बहुत बड़ी है। 📦 आर्काइव बंद करें, या /deep-review से पुराने रिकॉर्ड cold storage में भेजें।", // needs-review
+    "error.memory-full": "आपकी मेमोरी एक बार में भेजने के लिए बहुत बड़ी है। 📦 आर्काइव बंद करें, या /deep-review से पुराने रिकॉर्ड तिजोरी में भेजें।", // needs-review
     "error.session-ended": "आपका सत्र समाप्त हो गया — जारी रखने के लिए अनलॉक करें।", // needs-review
     "error.generic": "कुछ गलत हो गया — आपका संदेश नहीं भेजा गया।", // needs-review
     "error.btn-retry": "फिर से कोशिश करें", // needs-review
@@ -2921,7 +2945,7 @@ const LOCALES = {
     "toast.nothing-to-copy":          "कॉपी करने के लिए कुछ नहीं है।", // needs-review
     "toast.conversation-copied":      "बातचीत कॉपी हो गई।", // needs-review
     "toast.copy-failed":              "कॉपी विफल हुई — मैन्युअल रूप से चुनें।", // needs-review
-    "toast.context-reset":            "संदर्भ रीसेट हो गया — मेमोरी अभी भी लोड है।", // needs-review
+    "toast.context-reset":            "नई शुरुआत — मेमोरी अब भी लोड है।", // needs-review
     "toast.mic-denied":               "माइक्रोफ़ोन का एक्सेस नकारा गया।", // needs-review
     "toast.transcription-failed":     "ट्रांसक्रिप्शन विफल हुआ — फिर से कोशिश करें, या अपना संदेश टाइप करें।", // needs-review
     "toast.max-attachments":          "प्रति संदेश अधिकतम {n} अटैचमेंट।", // needs-review
@@ -2933,21 +2957,21 @@ const LOCALES = {
     "toast.cap-disabled":             "दैनिक खर्च सीमा बंद हो गई।", // needs-review
     "toast.cap-set":                  "दैनिक खर्च सीमा ${n}/दिन सेट हो गई।", // needs-review
     "toast.cap-save-failed":          "सीमा सेव नहीं हो पाई: {error}", // needs-review
-    "toast.model-sonnet":             "Sonnet पर स्विच किया (बेहतर गुणवत्ता)", // needs-review
-    "toast.model-haiku":              "Haiku पर स्विच किया (कम लागत)", // needs-review
+    "toast.model-sonnet":             "गहन पर बदला (ज़्यादा समझदार, ज़्यादा खर्च)", // needs-review
+    "toast.model-haiku":              "तेज़ पर बदला (कम खर्च)", // needs-review
     "toast.voice-switched":           "आवाज़: {name}", // needs-review
     "toast.voice-input-set":          "वॉयस इनपुट: {label}", // needs-review
     "toast.photo-delete-failed":      "फ़ोटो नहीं हटाई जा सकी: {error}", // needs-review
     "cmd.desc.archive":                    "एक रिकॉर्ड को आर्काइव में ले जाएँ (फ़ज़ी सर्च)", // needs-review
     "cmd.desc.archive-review":             "AI आर्काइव उम्मीदवार सुझाता है · [file] [deep] [context] जोड़ें", // needs-review
     "cmd.desc.archive-review-ignored":     "नज़रअंदाज़ की गई आर्काइव सुझावें देखें और पुनः चालू करें", // needs-review
-    "cmd.desc.deep":                       "एक रिकॉर्ड को cold storage में ले जाएँ (कम एक्सेस वाला स्तर)", // needs-review
-    "cmd.desc.deep-review":                "AI long-term स्तर से cold storage उम्मीदवार सुझाता है", // needs-review
+    "cmd.desc.deep":                       "एक रिकॉर्ड को तिजोरी में ले जाएँ (कम एक्सेस वाला स्तर)", // needs-review
+    "cmd.desc.deep-review":                "AI long-term स्तर से तिजोरी उम्मीदवार सुझाता है", // needs-review
     "cmd.desc.deep-review-ignored":        "नज़रअंदाज़ की गई deep-review सुझावें देखें और पुनः चालू करें", // needs-review
     "cmd.desc.audit":                      "मेमोरी में अखंडता समस्याएँ जाँचें (त्वरित स्कैन, मुफ़्त)", // needs-review
-    "cmd.desc.audit-deep":                 "+ Haiku-सहायता से नज़दीकी-डुप्लीकेट और नाम-मिसमैच पहचान (~3¢)", // needs-review
+    "cmd.desc.audit-deep":                 "+ AI-सहायता से नज़दीकी-डुप्लीकेट और नाम-मिसमैच पहचान (~3¢)", // needs-review
     "cmd.desc.audit-ignored":              "नज़रअंदाज़ किए गए ऑडिट परिणाम देखें और पुनः चालू करें", // needs-review
-    "cmd.desc.restore":                    "आर्काइव या cold storage से कोई रिकॉर्ड सक्रिय में वापस लाएँ", // needs-review
+    "cmd.desc.restore":                    "आर्काइव या तिजोरी से कोई रिकॉर्ड सक्रिय में वापस लाएँ", // needs-review
     "cmd.desc.cls":                        "दिखाई देने वाला chat साफ करें और Claude का संदर्भ रीसेट करें (बातचीत इतिहास हटता है)", // needs-review
     "cmd.desc.compact":                    "एक विशिष्ट रिकॉर्ड कॉम्पैक्ट करें — प्रीव्यू में Normal/Medium/High चुनें", // needs-review
     "cmd.desc.compact-review":             "सभी चार फ़ाइलों में विस्तृत रिकॉर्ड दिखाएँ", // needs-review
@@ -2963,10 +2987,10 @@ const LOCALES = {
     "cmd.desc.browse-archive-loops":       "आर्काइव किए गए loops को आकार के अनुसार सूचीबद्ध करें", // needs-review
     "cmd.desc.browse-archive-fragments":   "आर्काइव किए गए fragments को आकार के अनुसार सूचीबद्ध करें", // needs-review
     "cmd.desc.browse-archive-reflections": "आर्काइव किए गए reflections को आकार के अनुसार सूचीबद्ध करें", // needs-review
-    "cmd.desc.browse-cold-people":         "cold storage के लोगों को आकार के अनुसार सूचीबद्ध करें", // needs-review
-    "cmd.desc.browse-cold-loops":          "cold storage के loops को आकार के अनुसार सूचीबद्ध करें", // needs-review
-    "cmd.desc.browse-cold-fragments":      "cold storage के fragments को आकार के अनुसार सूचीबद्ध करें", // needs-review
-    "cmd.desc.browse-cold-reflections":    "cold storage के reflections को आकार के अनुसार सूचीबद्ध करें", // needs-review
+    "cmd.desc.browse-cold-people":         "तिजोरी के लोगों को आकार के अनुसार सूचीबद्ध करें", // needs-review
+    "cmd.desc.browse-cold-loops":          "तिजोरी के loops को आकार के अनुसार सूचीबद्ध करें", // needs-review
+    "cmd.desc.browse-cold-fragments":      "तिजोरी के fragments को आकार के अनुसार सूचीबद्ध करें", // needs-review
+    "cmd.desc.browse-cold-reflections":    "तिजोरी के reflections को आकार के अनुसार सूचीबद्ध करें", // needs-review
     "cmd.desc.costs":                      "आज और इस हफ्ते का Claude API लागत अनुमान दिखाएँ", // needs-review
     "cmd.desc.delete":                     "एक रिकॉर्ड स्थायी रूप से हटाएँ (delete टाइप करना ज़रूरी)", // needs-review
     "cmd.desc.diagnostics":                "सिस्टम स्वास्थ्य: मेमोरी आकार, लागत लॉग, वॉइस कोटा, त्रुटियाँ", // needs-review
@@ -2982,14 +3006,14 @@ const LOCALES = {
     "cmd.desc.mnemonic":                   "[नाम] से बनाएँ · [नाम: आपका टेक्स्ट] से अपना सेव करें", // needs-review
     "cmd.desc.l":                          "ऐप को तुरंत लॉक करें", // needs-review
     "cmd.desc.r":                          "बातचीत इतिहास हटाएँ (chat स्क्रॉल रहता है · मेमोरी फ़ाइलें लोड रहती हैं)", // needs-review
-    "cmd.desc.recall":                     "cold storage हेडिंग ब्राउज़ करें · खोज शब्द के साथ ¢ लागत", // needs-review
+    "cmd.desc.recall":                     "तिजोरी हेडिंग ब्राउज़ करें · खोज शब्द के साथ ¢ लागत", // needs-review
     "cmd.desc.references":                 "किसी नाम या विषय का उल्लेख करने वाले सभी रिकॉर्ड खोजें", // needs-review
     "cmd.desc.import-contacts":             ".vcf (vCard) या .csv फ़ाइल से संपर्क इंपोर्ट करें — people.md में रिकॉर्ड बनाता है", // needs-review
     "cmd.desc.reset":                      "सभी मेमोरी फ़ाइलें खाली टेम्पलेट पर रीसेट करें (Access Key ज़रूरी)", // needs-review
     "cmd.desc.transfer":                   "इस बातचीत को अपने दूसरे डिवाइस पर भेजें (12 घंटे तक उपलब्ध रहती है)", // needs-review
     "transfer.sent":                       "📲 भेज दिया गया। इसे पाने के लिए अपने दूसरे डिवाइस पर WhosWhoZoo खोलें (12 घंटे तक सुरक्षित)।", // needs-review
     "transfer.nothing":                    "ट्रांसफ़र करने के लिए अभी कुछ नहीं है — यह बातचीत खाली है।", // needs-review
-    "transfer.too-large":                  "यह बातचीत ट्रांसफ़र करने के लिए बहुत लंबी है। कॉन्टेक्स्ट रीसेट (/r) के बाद फिर कोशिश करें।", // needs-review
+    "transfer.too-large":                  "यह बातचीत ट्रांसफ़र करने के लिए बहुत लंबी है। नई शुरुआत (/r) के बाद फिर कोशिश करें।", // needs-review
     "transfer.failed":                     "बातचीत भेजी नहीं जा सकी — अपना कनेक्शन जाँचें और फिर कोशिश करें।", // needs-review
     "transfer.photo-note":                 "📷 फ़ोटो दूसरे डिवाइस पर संलग्न है", // needs-review
     "transfer.card":                       "📲 आपके {device} से बातचीत · {age}", // needs-review
@@ -3006,8 +3030,8 @@ const LOCALES = {
     "transfer.age.h":                      "{n} घंटे पहले", // needs-review
     "tooltip.apikey-save":     "केवल लिखने के लिए — एक बार सेव होने पर वैल्यू वापस नहीं पढ़ी जा सकती", // needs-review
     "tooltip.apikey-clear":    "आपकी सेव की गई key हटाता है और इंस्टॉलेशन के दौरान सेट key पर वापस जाता है", // needs-review
-    "tooltip.deep-badge":      "Cold storage — ब्राउज़ करने के लिए टैप करें", // needs-review
-    "tooltip.cls-btn":         "टैप: chat साफ करें (/cls) · लंबा दबाएँ: संदर्भ रीसेट करें (/r)", // needs-review
+    "tooltip.deep-badge":      "तिजोरी — ब्राउज़ करने के लिए टैप करें", // needs-review
+    "tooltip.cls-btn":         "टैप: chat साफ करें (/cls) · लंबा दबाएँ: नई शुरुआत (/r)", // needs-review
     "tooltip.copy-chat":       "बातचीत कॉपी करें", // needs-review
     "tooltip.settings":        "सेटिंग्स", // needs-review
     "tooltip.model-btn":       "मॉडल बदलने के लिए टैप करें", // needs-review
@@ -3015,12 +3039,12 @@ const LOCALES = {
     "archive.label.off":       "📦 आर्काइव: बंद", // needs-review
     "archive.label.on":        "📦 आर्काइव: चालू", // needs-review
     "archive.tip.off":         "आर्काइव बंद — केवल सक्रिय मेमोरी। पुराने रिकॉर्ड शामिल करने के लिए टैप करें।", // needs-review
-    "archive.tip.on":          "आर्काइव चालू — पुराने रिकॉर्ड शामिल हैं। अधिक tokens उपयोग होंगे। बंद करने के लिए टैप करें।", // needs-review
-    "header.context-reset":    "↺ संदर्भ रीसेट", // needs-review
-    "tooltip.vault-clear":     "संदर्भ से cold storage रिकॉर्ड हटाएँ", // needs-review
+    "archive.tip.on":          "आर्काइव चालू — पुराने रिकॉर्ड शामिल हैं। हर संदेश थोड़ा महँगा होगा। बंद करने के लिए टैप करें।", // needs-review
+    "header.context-reset":    "↺ नई शुरुआत", // needs-review
+    "tooltip.vault-clear":     "संदर्भ से तिजोरी रिकॉर्ड हटाएँ", // needs-review
     "tooltip.attach-btn":      "फ़ाइल अटैच करें", // needs-review
     "tooltip.conv-btn":        "बातचीत मोड", // needs-review
-    "tooltip.conv-reset-ctx":  "बातचीत इतिहास साफ करें — मेमोरी लोड रहती है", // needs-review
+    "tooltip.conv-reset-ctx":  "नई बातचीत शुरू करें — मेमोरी लोड रहती है", // needs-review
     "tooltip.conv-voice":      "आवाज़ें बदलने के लिए टैप करें", // needs-review
     "tooltip.conv-archive":    "chat में आर्काइव फ़ाइलें शामिल करने के लिए टैप करें", // needs-review
     "tooltip.conv-transfer":   "इस बातचीत को अपने दूसरे डिवाइस पर भेजें", // needs-review
@@ -3061,8 +3085,8 @@ const LOCALES = {
     "tooltip.voice-unsupported":"इस ब्राउज़र में वॉयस समर्थित नहीं है", // needs-review
     "tooltip.sort-name":       "नाम के अनुसार क्रमबद्ध करें", // needs-review
     "tooltip.sort-size":       "आकार के अनुसार क्रमबद्ध करें", // needs-review
-    "tooltip.cache-hit":       "Prompt cache हिट — आपकी मेमोरी पहले से cache में थी, इस संदेश ने ~90% कम tokens उपयोग किए", // needs-review
-    "tooltip.cache-miss":      "नया सत्र — मेमोरी दोबारा पढ़ी और cache की गई। इस सत्र के भविष्य के संदेशों की लागत बहुत कम होगी", // needs-review
+    "tooltip.cache-hit":       "आपकी मेमोरी पहले से लोड थी, इसलिए यह जवाब लगभग 90% सस्ता पड़ा", // needs-review
+    "tooltip.cache-miss":      "इस सत्र का पहला जवाब — आपकी मेमोरी लोड हुई, इसलिए अगले जवाब बहुत सस्ते होंगे", // needs-review
     "tooltip.dismiss":         "खारिज करें", // needs-review
     "install.banner":          "तेज़ पहुंच के लिए WhosWhoZoo को अपनी होम स्क्रीन पर जोड़ें।", // needs-review
     "install.btn":             "इंस्टॉल करें", // needs-review
@@ -3076,14 +3100,14 @@ const LOCALES = {
     "tooltip.show-passphrase": "फ्रेज़ दिखाएँ", // needs-review
     "tooltip.stop-btn":        "जनरेशन रोकें", // needs-review
     "tooltip.send":            "भेजें", // needs-review
-    "tooltip.model-sonnet":    "Sonnet — अधिक स्मार्ट और सूक्ष्म जवाब। प्रति संदेश ~5× अधिक लागत। Haiku पर स्विच करने के लिए टैप करें।", // needs-review
-    "tooltip.model-haiku":       "Haiku — तेज़ और किफ़ायती। रोज़मर्रा के सवालों के लिए बेस्ट। जटिल कामों के लिए Sonnet पर स्विच करने के लिए टैप करें।", // needs-review
-    "tooltip.badge-memory-only": "~{totalK}K टोकन · {pct} मेमोरी बजट का (अभी तक कोई चैट इतिहास नहीं)", // needs-review
-    "tooltip.badge-breakdown":   "~{totalK}K टोकन · {pct} बजट का ({parts})", // needs-review
-    "tooltip.badge-part-memory": "{n}K मेमोरी", // needs-review
-    "tooltip.badge-part-vault":  "{n}K वॉल्ट", // needs-review
-    "tooltip.badge-part-history":"{n}K इतिहास", // needs-review
-    "tooltip.conv-ctx-suffix":   " — इतिहास साफ़ करने के लिए ↺ दबाएं अगर जवाब धीमे या अधूरे लगें", // needs-review
+    "tooltip.model-sonnet":    "गहन — ज़्यादा समझदार और सावधान जवाब (Claude Sonnet)। प्रति संदेश लगभग 5× खर्च। तेज़ के लिए टैप करें।", // needs-review
+    "tooltip.model-haiku":       "तेज़ — तेज़ और किफ़ायती (Claude Haiku)। रोज़मर्रा के सवालों के लिए बेस्ट। कठिन सवालों के लिए गहन पर टैप करें।", // needs-review
+    "tooltip.badge-memory-only": "{pct} भरा — Claude एक संदेश में जितना पढ़ सकता है, उसका {pct} आपकी मेमोरी लेती है", // needs-review
+    "tooltip.badge-breakdown":   "{pct} भरा — Claude एक संदेश में जितना पढ़ सकता है, उसमें: {parts}", // needs-review
+    "tooltip.badge-part-memory": "मेमोरी {n}%", // needs-review
+    "tooltip.badge-part-vault":  "तिजोरी रिकॉर्ड {n}%", // needs-review
+    "tooltip.badge-part-history":"यह चैट {n}%", // needs-review
+    "tooltip.conv-ctx-suffix":   " — जवाब धीमे या अधूरे लगें तो ↺ नई शुरुआत दबाएँ", // needs-review
 
     // ---- Daily brief (open loops at session start) ----
     "brief.header":              "📋 खुले काम — {summary}", // needs-review
@@ -3126,8 +3150,8 @@ const LOCALES = {
     "everyday.conflict-reload": "रिकॉर्ड फिर से लोड करें", // needs-review
     "everyday.conflict-dismiss": "बंद करें", // needs-review
     "everyday.context-reset-btn": "रीसेट (/r)", // needs-review
-    "everyday.context-warning": "{n} बातचीत हो चुकी हैं · टोकन और खर्च कम करने के लिए संदर्भ रीसेट करने पर विचार करें।", // needs-review
-    "everyday.divider-label": "✓ संदर्भ रीसेट", // needs-review
+    "everyday.context-warning": "{n} आदान-प्रदान हो चुके हैं · नई शुरुआत से जवाब सस्ते और तेज़ होंगे।", // needs-review
+    "everyday.divider-label": "✓ नई शुरुआत", // needs-review
     "everyday.divider-text": "Claude सिर्फ़ इसके नीचे वाले संदेश देखता है।", // needs-review
     "everyday.welcome-title": "आपके ज़ू में कौन-कौन है?", // needs-review
     "everyday.welcome-sub": "मुझे अपनी ज़िंदगी के लोगों के बारे में बताइए — फिर उनके बारे में कुछ भी पूछिए।", // needs-review
@@ -3176,7 +3200,7 @@ const LOCALES = {
     "everyday.polish-failed": "एंट्री पॉलिश नहीं हो सकी: {error}", // needs-review
     "everyday.journal-not-saved": "जर्नल एंट्री सेव नहीं हुई — Claude ने सेव करने का प्रस्ताव नहीं बनाया। नई एंट्री शुरू करने के लिए /journal आज़माएँ, या चैट में और जानकारी लिखकर उसे सेव करने को कहें।", // needs-review
     "everyday.hint-archive": "📦 आर्काइव में खोजें?", // needs-review
-    "everyday.hint-cold": "🔐 cold storage में खोजें?", // needs-review
+    "everyday.hint-cold": "🔐 तिजोरी में खोजें?", // needs-review
     "everyday.write-cut-off": "⚠ एक मेमोरी अपडेट का प्रस्ताव आया, पर जवाब पढ़े जाने से पहले ही कट गया। कुछ भी सेव नहीं हुआ। फिर से पूछें।", // needs-review
     "everyday.write-parse-skipped": "⚠ {total} में से {n} प्रस्तावित अपडेट पढ़े नहीं जा सके और छोड़ दिए गए।", // needs-review
     "everyday.settings-advanced": "एडवांस्ड", // needs-review
@@ -3213,11 +3237,11 @@ const LOCALES = {
     "everyday.import-type-html": "पुष्टि के लिए <strong>overwrite</strong> टाइप करें", // needs-review
     "everyday.import-confirm-ph": "पुष्टि के लिए \"overwrite\" टाइप करें", // needs-review
     "everyday.delete-warn-archive": "⚠ आर्काइव किया गया रिकॉर्ड — हटाने के बाद वापस नहीं लाया जा सकता", // needs-review
-    "everyday.delete-warn-cold": "⚠ cold storage रिकॉर्ड — हटाने के बाद वापस नहीं लाया जा सकता", // needs-review
+    "everyday.delete-warn-cold": "⚠ तिजोरी रिकॉर्ड — हटाने के बाद वापस नहीं लाया जा सकता", // needs-review
     "everyday.loop-closed": "काम बंद हो गया ✓", // needs-review
     "everyday.loop-reopened": "काम फिर से खुल गया", // needs-review
     "tidy.archive-ignored-title": "आर्काइव में अनदेखे", // needs-review
-    "tidy.deep-ignored-title": "cold storage में अनदेखे", // needs-review
+    "tidy.deep-ignored-title": "तिजोरी में अनदेखे", // needs-review
     "tidy.audit-ignored-title": "ऑडिट में अनदेखे", // needs-review
     "tidy.archive-ignored-empty": "अभी तक कुछ नहीं हटाया गया। /archive-review चलाएँ और किसी भी सुझाव पर छोड़ें दबाकर उसे यहाँ जोड़ें।", // needs-review
     "tidy.deep-ignored-empty": "अभी तक कुछ नहीं हटाया गया। /deep-review चलाएँ और किसी भी सुझाव पर छोड़ें दबाकर उसे यहाँ जोड़ें।", // needs-review
@@ -3234,14 +3258,14 @@ const LOCALES = {
     "tidy.pruned": "{n} बेकार प्रविष्टियाँ हटाई गईं।", // needs-review
     "tidy.prune-failed": "हटाना नहीं हो सका: {error}", // needs-review
     "tidy.analyzing": "{label} का विश्लेषण हो रहा है...", // needs-review
-    "tidy.analyzing-cold": "{label} में cold storage के लिए रिकॉर्ड खोजे जा रहे हैं...", // needs-review
+    "tidy.analyzing-cold": "{label} में तिजोरी के लिए रिकॉर्ड खोजे जा रहे हैं...", // needs-review
     "tidy.label-all-files": "सभी मेमोरी फ़ाइलें", // needs-review
     "tidy.label-all-archive": "सभी आर्काइव फ़ाइलें", // needs-review
     "tidy.label-deep": "गहराई से", // needs-review
     "tidy.no-archive-candidates": "आर्काइव करने लायक कोई रिकॉर्ड नहीं मिला।", // needs-review
-    "tidy.no-cold-candidates": "cold storage के लायक कोई रिकॉर्ड नहीं मिला।", // needs-review
+    "tidy.no-cold-candidates": "तिजोरी के लायक कोई रिकॉर्ड नहीं मिला।", // needs-review
     "tidy.archive-review-failed": "आर्काइव समीक्षा नहीं हो सकी: {error}", // needs-review
-    "tidy.deep-review-failed": "cold storage समीक्षा नहीं हो सकी: {error}", // needs-review
+    "tidy.deep-review-failed": "तिजोरी समीक्षा नहीं हो सकी: {error}", // needs-review
     "tidy.candidates-found-one": "1 सुझाव मिला — चुनने से पहले नीचे तक सब देख लें", // needs-review
     "tidy.candidates-found-many": "{n} सुझाव मिले — चुनने से पहले नीचे तक सब देख लें", // needs-review
     "tidy.candidates-left-one": "1 सुझाव — चुनने से पहले नीचे तक सब देख लें", // needs-review
@@ -3256,40 +3280,40 @@ const LOCALES = {
     "tidy.archived-list": "आर्काइव हुए: {list}", // needs-review
     "tidy.failed-list": "⚠ नहीं हो सके: {list}", // needs-review
     "tidy.archive-failed": "आर्काइव नहीं हो सका: {error}", // needs-review
-    "tidy.moving-cold-one": "1 आइटम cold storage में भेजा जा रहा है...", // needs-review
-    "tidy.moving-cold-many": "{n} आइटम cold storage में भेजे जा रहे हैं...", // needs-review
-    "tidy.moved-cold-list": "cold storage में भेजे गए: {list}।", // needs-review
-    "tidy.cold-tutorial-one": " इसे ढूँढने के लिए /recall या वापस लाने के लिए /restore चलाएँ। ऊपर का 🔐 बैज बताता है कि cold storage में कितने रिकॉर्ड हैं, और दबाने पर सब दिखाता है।", // needs-review
-    "tidy.cold-tutorial-many": " इन्हें ढूँढने के लिए /recall या किसी को वापस लाने के लिए /restore चलाएँ। ऊपर का 🔐 बैज बताता है कि cold storage में कितने रिकॉर्ड हैं, और दबाने पर सब दिखाता है।", // needs-review
+    "tidy.moving-cold-one": "1 आइटम तिजोरी में भेजा जा रहा है...", // needs-review
+    "tidy.moving-cold-many": "{n} आइटम तिजोरी में भेजे जा रहे हैं...", // needs-review
+    "tidy.moved-cold-list": "तिजोरी में भेजे गए: {list}।", // needs-review
+    "tidy.cold-tutorial-one": " इसे ढूँढने के लिए /recall या वापस लाने के लिए /restore चलाएँ। ऊपर का 🔐 बैज बताता है कि तिजोरी में कितने रिकॉर्ड हैं, और दबाने पर सब दिखाता है।", // needs-review
+    "tidy.cold-tutorial-many": " इन्हें ढूँढने के लिए /recall या किसी को वापस लाने के लिए /restore चलाएँ। ऊपर का 🔐 बैज बताता है कि तिजोरी में कितने रिकॉर्ड हैं, और दबाने पर सब दिखाता है।", // needs-review
     "tidy.cold-move-hiccup": "⚠ {names} नहीं भेजा गया — कुछ भी बदला या खोया नहीं। यह स्टोरेज की अस्थायी गड़बड़ी है (Cloudflare KV कभी-कभी लिखने की पुष्टि में देर करता है)। /deep फिर से चलाएँ और इसे चुनें — इस बार हो जाएगा।", // needs-review
     "tidy.error-detail": " गड़बड़ी का विवरण: {detail}", // needs-review
-    "tidy.cold-move-failed": "cold storage में नहीं भेजा जा सका: {error}", // needs-review
+    "tidy.cold-move-failed": "तिजोरी में नहीं भेजा जा सका: {error}", // needs-review
     "tidy.searching": "\"{query}\" खोजा जा रहा है...", // needs-review
     "tidy.searching-incl-archive": "\"{query}\" खोजा जा रहा है (आर्काइव समेत)...", // needs-review
-    "tidy.searching-archived": "आर्काइव और cold storage में \"{query}\" खोजा जा रहा है...", // needs-review
+    "tidy.searching-archived": "आर्काइव और तिजोरी में \"{query}\" खोजा जा रहा है...", // needs-review
     "tidy.searching-all-tiers": "सभी स्तरों में \"{query}\" खोजा जा रहा है...", // needs-review
     "tidy.no-archived-match": "कोई आर्काइव शीर्षक \"{query}\" से मेल नहीं खाता। सामग्री में खोजने के लिए /references {query} आज़माएँ।", // needs-review
     "tidy.no-heading": "कोई रिकॉर्ड शीर्षक \"{query}\" से मेल नहीं खाता। सामग्री में खोजने के लिए /references {query} आज़माएँ।", // needs-review
     "tidy.no-heading-archive": "कोई रिकॉर्ड शीर्षक \"{query}\" से मेल नहीं खाता। सामग्री में खोजने के लिए /references {query} · शर्तों के हिसाब से समीक्षा के लिए /archive-review fragments deep {query} आज़माएँ", // needs-review
     "tidy.no-heading-content": "कोई रिकॉर्ड शीर्षक \"{query}\" से मेल नहीं खाता। रिकॉर्ड की सामग्री में खोजने के लिए /references {query} आज़माएँ।{hint}", // needs-review
-    "tidy.archive-hint": " · पुराने रिकॉर्ड शामिल करने के लिए 📦 आर्काइव चालू करें, या cold storage में खोजने के लिए /recall चलाएँ", // needs-review
+    "tidy.archive-hint": " · पुराने रिकॉर्ड शामिल करने के लिए 📦 आर्काइव चालू करें, या तिजोरी में खोजने के लिए /recall चलाएँ", // needs-review
     "tidy.fallback-note": " (कोई शीर्षक नहीं मिला — सामग्री में मिले नतीजे दिखाए जा रहे हैं)", // needs-review
     "tidy.found-restore-one": "\"{query}\" के लिए 1 नतीजा मिला। इसे सक्रिय मेमोरी में वापस लाने के लिए दबाएँ:", // needs-review
     "tidy.found-restore-many": "\"{query}\" के लिए {n} नतीजे मिले। किसी एक को सक्रिय मेमोरी में वापस लाने के लिए दबाएँ:", // needs-review
     "tidy.found-archive-one": "\"{query}\" के लिए 1 नतीजा मिला{note}। आर्काइव करने के लिए इसे दबाएँ:", // needs-review
     "tidy.found-archive-many": "\"{query}\" के लिए {n} नतीजे मिले{note}। आर्काइव करने के लिए किसी एक को दबाएँ:", // needs-review
-    "tidy.found-cold-one": "\"{query}\" के लिए 1 नतीजा मिला। cold storage में भेजने के लिए इसे दबाएँ:", // needs-review
-    "tidy.found-cold-many": "\"{query}\" के लिए {n} नतीजे मिले। cold storage में भेजने के लिए किसी एक को दबाएँ:", // needs-review
+    "tidy.found-cold-one": "\"{query}\" के लिए 1 नतीजा मिला। तिजोरी में भेजने के लिए इसे दबाएँ:", // needs-review
+    "tidy.found-cold-many": "\"{query}\" के लिए {n} नतीजे मिले। तिजोरी में भेजने के लिए किसी एक को दबाएँ:", // needs-review
     "tidy.found-compact": "\"{query}\" के लिए {n} नतीजे मिले{note}। कॉम्पैक्ट करने के लिए किसी एक को दबाएँ:", // needs-review
     "tidy.found-edit": "\"{query}\" के लिए {n} नतीजे मिले{note}। बदलने के लिए किसी एक को दबाएँ:", // needs-review
     "tidy.found-delete": "\"{query}\" के लिए {n} नतीजे मिले{note}। हटाने के लिए किसी एक को दबाएँ:", // needs-review
     "tidy.tier-active": "सक्रिय", // needs-review
     "tidy.tier-archive": "आर्काइव", // needs-review
-    "tidy.tier-cold": "COLD", // needs-review
-    "tidy.tier-cold-storage": "COLD STORAGE", // needs-review
+    "tidy.tier-cold": "तिजोरी", // needs-review
+    "tidy.tier-cold-storage": "तिजोरी", // needs-review
     "tidy.restore-to-file": "{file} में वापस लाएँ?", // needs-review
     "tidy.restore": "वापस लाएँ", // needs-review
-    "tidy.from-cold": "cold storage", // needs-review
+    "tidy.from-cold": "तिजोरी", // needs-review
     "tidy.from-archive": "आर्काइव", // needs-review
     "tidy.restored-from": "\"{section}\" को {from} से वापस लाया गया → {to}। अब यह आपकी सक्रिय मेमोरी में है और हर चैट में शामिल होगा।", // needs-review
     "tidy.restore-failed": "वापस नहीं लाया जा सका: {error}", // needs-review
@@ -3298,9 +3322,9 @@ const LOCALES = {
     "tidy.move-to-file": "{file} में ले जाएँ?", // needs-review
     "tidy.archive-btn": "आर्काइव करें", // needs-review
     "tidy.archived-from": "\"{section}\" को {file} से आर्काइव किया गया।", // needs-review
-    "tidy.move-to-cold-q": "cold storage में भेजें?", // needs-review
-    "tidy.move-to-cold-btn": "cold storage में भेजें", // needs-review
-    "tidy.moved-to-cold": "\"{section}\" को cold storage में भेजा गया।{tutorial}", // needs-review
+    "tidy.move-to-cold-q": "तिजोरी में भेजें?", // needs-review
+    "tidy.move-to-cold-btn": "तिजोरी में भेजें", // needs-review
+    "tidy.moved-to-cold": "\"{section}\" को तिजोरी में भेजा गया।{tutorial}", // needs-review
     "tidy.move-failed": "भेजा नहीं जा सका: {error}", // needs-review
     "tidy.searching-refs": "सभी रिकॉर्ड में \"{query}\" के ज़िक्र खोजे जा रहे हैं...", // needs-review
     "tidy.searching-refs-archive": "सभी रिकॉर्ड में \"{query}\" के ज़िक्र खोजे जा रहे हैं (आर्काइव समेत)...", // needs-review
@@ -3317,7 +3341,7 @@ const LOCALES = {
     "tidy.restore-q": "\"{section}\" को {file} में वापस लाएँ?", // needs-review
     "tidy.to-active": "→ सक्रिय", // needs-review
     "tidy.to-archive": "→ आर्काइव", // needs-review
-    "tidy.to-cold": "→ Cold", // needs-review
+    "tidy.to-cold": "→ तिजोरी", // needs-review
     "tidy.restored-to-active-arrow": "\"{section}\" वापस लाया गया → सक्रिय मेमोरी।", // needs-review
     "tidy.restored-to-archive-arrow": "\"{section}\" वापस लाया गया → आर्काइव।", // needs-review
     "tidy.col-name": "नाम", // needs-review
@@ -3335,25 +3359,25 @@ const LOCALES = {
     "tidy.save-empty": "सेव नहीं हो सका: रिकॉर्ड खाली नहीं हो सकता।", // needs-review
     "tidy.saved-short": "सेव हो गया", // needs-review
     "tidy.save-failed": "सेव नहीं हो सका: {error}", // needs-review
-    "tidy.loaded-from-cold": "🔐 \"{section}\" cold storage से लोड हुआ — जब तक आप हटाएँ नहीं दबाते, यह चैट में रहेगा।", // needs-review
-    "tidy.cold-file-label": "[cold storage]", // needs-review
-    "tidy.loading-cold": "cold storage लोड हो रहा है...", // needs-review
-    "tidy.cold-empty": "cold storage खाली है। रिकॉर्ड यहाँ भेजने के लिए /deep या /deep-review चलाएँ।", // needs-review
-    "tidy.cold-total-one": "Cold Storage — 1 रिकॉर्ड", // needs-review
-    "tidy.cold-total-many": "Cold Storage — {n} रिकॉर्ड", // needs-review
+    "tidy.loaded-from-cold": "🔐 \"{section}\" तिजोरी से लोड हुआ — जब तक आप हटाएँ नहीं दबाते, यह चैट में रहेगा।", // needs-review
+    "tidy.cold-file-label": "[तिजोरी]", // needs-review
+    "tidy.loading-cold": "तिजोरी लोड हो रही है...", // needs-review
+    "tidy.cold-empty": "तिजोरी खाली है। रिकॉर्ड यहाँ भेजने के लिए /deep या /deep-review चलाएँ।", // needs-review
+    "tidy.cold-total-one": "तिजोरी — 1 रिकॉर्ड", // needs-review
+    "tidy.cold-total-many": "तिजोरी — {n} रिकॉर्ड", // needs-review
     "tidy.group-people": "लोग", // needs-review
     "tidy.group-loops": "काम", // needs-review
     "tidy.group-reflections": "विचार", // needs-review
     "tidy.group-fragments": "टुकड़े", // needs-review
     "tidy.group-count-one": "{label} — 1 रिकॉर्ड", // needs-review
     "tidy.group-count-many": "{label} — {n} रिकॉर्ड", // needs-review
-    "tidy.recall-tip": "सुझाव: cold storage में सामग्री से खोजने के लिए /recall [नाम] लिखें", // needs-review
-    "tidy.cold-browse-failed": "cold storage देखा नहीं जा सका: {error}", // needs-review
-    "tidy.searching-cold": "cold storage में \"{query}\" खोजा जा रहा है...", // needs-review
-    "tidy.no-cold-match": "cold storage का कोई रिकॉर्ड \"{query}\" से मेल नहीं खाता। सक्रिय मेमोरी और आर्काइव में खोजने के लिए /references {query} आज़माएँ।", // needs-review
-    "tidy.found-cold-records-one": "cold storage में \"{query}\" से मेल खाता 1 रिकॉर्ड मिला। देखने के लिए इसे दबाएँ:", // needs-review
-    "tidy.found-cold-records-many": "cold storage में \"{query}\" से मेल खाते {n} रिकॉर्ड मिले। देखने के लिए किसी एक को दबाएँ:", // needs-review
-    "tidy.cold-search-failed": "cold storage में खोज नहीं हो सकी: {error}", // needs-review
+    "tidy.recall-tip": "सुझाव: तिजोरी में सामग्री से खोजने के लिए /recall [नाम] लिखें", // needs-review
+    "tidy.cold-browse-failed": "तिजोरी देखी नहीं जा सकी: {error}", // needs-review
+    "tidy.searching-cold": "तिजोरी में \"{query}\" खोजा जा रहा है...", // needs-review
+    "tidy.no-cold-match": "तिजोरी का कोई रिकॉर्ड \"{query}\" से मेल नहीं खाता। सक्रिय मेमोरी और आर्काइव में खोजने के लिए /references {query} आज़माएँ।", // needs-review
+    "tidy.found-cold-records-one": "तिजोरी में \"{query}\" से मेल खाता 1 रिकॉर्ड मिला। देखने के लिए इसे दबाएँ:", // needs-review
+    "tidy.found-cold-records-many": "तिजोरी में \"{query}\" से मेल खाते {n} रिकॉर्ड मिले। देखने के लिए किसी एक को दबाएँ:", // needs-review
+    "tidy.cold-search-failed": "तिजोरी में खोज नहीं हो सकी: {error}", // needs-review
     "tidy.flush-none": "reflections.md में {days} दिन से पुरानी कोई डायरी प्रविष्टि नहीं मिली।", // needs-review
     "tidy.flush-moving-one": "1 प्रविष्टि archive_reflections.md में भेजी जा रही है...", // needs-review
     "tidy.flush-moving-many": "{n} प्रविष्टियाँ archive_reflections.md में भेजी जा रही हैं...", // needs-review
@@ -3370,7 +3394,7 @@ const LOCALES = {
     "tidy.audit-failed": "ऑडिट नहीं हो सका: {error}", // needs-review
     "tidy.audit-estimate-failed": "लागत का अनुमान नहीं लग सका: {error}", // needs-review
     "tidy.audit-deep-confirm": "⚡ गहरी जाँच चलाएँ?\n\nदायरा: {scope} · {files} फ़ाइलों में {records} रिकॉर्ड\nअनुमानित लागत: {cost} (सीमा: {cap})\n\nतेज़ जाँच के नतीजों के साथ लगभग-दोहराव (Haiku से जाँचे गए) और नाम में अंतर (मुफ़्त, बिना AI) भी जोड़ता है।", // needs-review
-    "tidy.audit-large": "⚠ यह बड़ा ऑडिट है। cold storage को /audit deep all से जाँचने से पहले, सक्रिय मेमोरी और आर्काइव साफ़ करने के लिए पहले /audit deep archived चलाने पर विचार करें।", // needs-review
+    "tidy.audit-large": "⚠ यह बड़ा ऑडिट है। तिजोरी को /audit deep all से जाँचने से पहले, सक्रिय मेमोरी और आर्काइव साफ़ करने के लिए पहले /audit deep archived चलाने पर विचार करें।", // needs-review
     "tidy.audit-deep-cancelled": "गहरी जाँच रद्द — कोई API कॉल नहीं हुई।", // needs-review
     "tidy.audit-run-deep": "गहरी जाँच चलाएँ", // needs-review
     "tidy.audit-run-deep-estimate": "गहरी जाँच चलाएँ (लागत का अनुमान)", // needs-review
@@ -3434,7 +3458,7 @@ const LOCALES = {
     "tidy.val-too-short": "सामग्री बहुत छोटी लग रही है — शायद गलती से मिट गई", // needs-review
     "tidy.tier-label-active": "सक्रिय", // needs-review
     "tidy.tier-label-archive": "आर्काइव", // needs-review
-    "tidy.tier-label-cold": "Cold Storage", // needs-review
+    "tidy.tier-label-cold": "तिजोरी", // needs-review
     "tidy.move-to-tier": "{tier} में ले जाएँ?", // needs-review
     "tidy.save-failed-short": "सेव नहीं हो सका।", // needs-review
     "tidy.save-before-move-failed": "ले जाने से पहले सेव नहीं हो सका।", // needs-review
@@ -3447,13 +3471,13 @@ const LOCALES = {
     "tidy.find-none": "कोई मेल नहीं", // needs-review
     "tidy.find-pos": "{n} में से {i} · \"{word}\"", // needs-review
     "tidy.health-stat": "**{active}K सक्रिय + {archive}K आर्काइव · कुल मिलाकर Claude के बजट का {pct}%।**", // needs-review
-    "tidy.health-intro-a": "📦 आपकी मेमोरी भरने लगी है — {stat}\n\nWhosWhoZoo की मेमोरी के तीन स्तर हैं — दूसरे स्तर को जानने का यह अच्छा मौका है।\n\n  • सक्रिय — जो हर चैट में लोड होता है\n  • आर्काइव — पुराने रिकॉर्ड, जो सिर्फ़ 📦 आर्काइव चालू होने पर लोड होते हैं\n  • Cold storage — हमेशा खोजे जा सकते हैं, कभी अपने-आप लोड नहीं होते (ज़रूरत पड़ने पर हम इस पर लौटेंगे)\n\nसक्रिय मेमोरी भरने पर जगह बनाने के कुछ तरीके हैं:\n\n  • /archive-review — AI आर्काइव में भेजने लायक रिकॉर्ड सुझाता है\n  • /compact-review — AI लंबे रिकॉर्ड सुझाता है जिन्हें आप छोटा कर सकते हैं\n  • /browse people (या कोई भी फ़ाइल) — सभी रिकॉर्ड आकार के क्रम में देखें\n  • /edit [नाम] से कोई भी रिकॉर्ड खोलें और उसे खुद भेजने के लिए → आर्काइव दबाएँ\n\nकोई जल्दी नहीं। जब पाँच मिनट हों, तब कर लें।", // needs-review
-    "tidy.health-intro-ab": "📦 आपकी मेमोरी भर रही है — {stat}\n\nआपने आर्काइव करना शुरू कर दिया है (बढ़िया — यही दूसरा स्तर है)। अब तीसरे स्तर को जानने का अच्छा मौका है:\n\n  • सक्रिय + आर्काइव — जो आप पहले से जानते हैं\n  • **Cold storage** — हमेशा के लिए रखा जाता है, /recall से खोजा जा सकता है, कभी अपने-आप लोड नहीं होता। आकार की कोई सीमा नहीं।\n\nयहाँ से दो रास्ते:\n\n  • /archive-review — और सक्रिय रिकॉर्ड आर्काइव में भेजें\n  • /deep-review — पुराने आर्काइव रिकॉर्ड cold storage में भेजें\n\nआपके पास क्या है, यह देखने के लिए: /browse archive people आर्काइव किए गए लोगों को आकार के क्रम में दिखाता है। किसी भी /edit [नाम] विंडो में → Cold बटन रिकॉर्ड को सीधे भेज देता है। वे आपके ही रहते हैं — /recall [नाम या विषय] cold storage में कुछ भी तुरंत ढूँढ लेता है।", // needs-review
-    "tidy.health-intro-b": "📦 आपका आर्काइव काफ़ी बड़ा हो गया है — {stat}\n\nआप नियमित रूप से आर्काइव कर रहे हैं। लंबे समय तक बढ़ते रहने के लिए तीसरा स्तर ही रास्ता है:\n\n**Cold storage** — ऐसे रिकॉर्ड जो आप रखते हैं पर कभी अपने-आप लोड नहीं होते। /recall [नाम या विषय] से खोजे जा सकते हैं। **कोई सीमा नहीं।**\n\nशुरू करने के तीन तरीके:\n\n  • /deep-review — AI भेजने लायक आर्काइव रिकॉर्ड दिखाता है\n  • /browse archive people — आर्काइव रिकॉर्ड आकार के क्रम में देखें; सबसे बड़े चुनें\n  • /edit [नाम] → सीधे भेजने के लिए → Cold दबाएँ\n\nकुछ भी हटाया नहीं जाता। /recall उसे वापस लाता है; /restore [नाम] भेजे गए रिकॉर्ड को वापस ला देता है।", // needs-review
+    "tidy.health-intro-a": "📦 आपकी मेमोरी भरने लगी है — {stat}\n\nWhosWhoZoo की मेमोरी के तीन स्तर हैं — दूसरे स्तर को जानने का यह अच्छा मौका है।\n\n  • सक्रिय — जो हर चैट में लोड होता है\n  • आर्काइव — पुराने रिकॉर्ड, जो सिर्फ़ 📦 आर्काइव चालू होने पर लोड होते हैं\n  • तिजोरी — हमेशा खोजे जा सकते हैं, कभी अपने-आप लोड नहीं होते (ज़रूरत पड़ने पर हम इस पर लौटेंगे)\n\nसक्रिय मेमोरी भरने पर जगह बनाने के कुछ तरीके हैं:\n\n  • /archive-review — AI आर्काइव में भेजने लायक रिकॉर्ड सुझाता है\n  • /compact-review — AI लंबे रिकॉर्ड सुझाता है जिन्हें आप छोटा कर सकते हैं\n  • /browse people (या कोई भी फ़ाइल) — सभी रिकॉर्ड आकार के क्रम में देखें\n  • /edit [नाम] से कोई भी रिकॉर्ड खोलें और उसे खुद भेजने के लिए → आर्काइव दबाएँ\n\nकोई जल्दी नहीं। जब पाँच मिनट हों, तब कर लें।", // needs-review
+    "tidy.health-intro-ab": "📦 आपकी मेमोरी भर रही है — {stat}\n\nआपने आर्काइव करना शुरू कर दिया है (बढ़िया — यही दूसरा स्तर है)। अब तीसरे स्तर को जानने का अच्छा मौका है:\n\n  • सक्रिय + आर्काइव — जो आप पहले से जानते हैं\n  • **तिजोरी** — हमेशा के लिए रखा जाता है, /recall से खोजा जा सकता है, कभी अपने-आप लोड नहीं होता। आकार की कोई सीमा नहीं।\n\nयहाँ से दो रास्ते:\n\n  • /archive-review — और सक्रिय रिकॉर्ड आर्काइव में भेजें\n  • /deep-review — पुराने आर्काइव रिकॉर्ड तिजोरी में भेजें\n\nआपके पास क्या है, यह देखने के लिए: /browse archive people आर्काइव किए गए लोगों को आकार के क्रम में दिखाता है। किसी भी /edit [नाम] विंडो में → तिजोरी बटन रिकॉर्ड को सीधे भेज देता है। वे आपके ही रहते हैं — /recall [नाम या विषय] तिजोरी में कुछ भी तुरंत ढूँढ लेता है।", // needs-review
+    "tidy.health-intro-b": "📦 आपका आर्काइव काफ़ी बड़ा हो गया है — {stat}\n\nआप नियमित रूप से आर्काइव कर रहे हैं। लंबे समय तक बढ़ते रहने के लिए तीसरा स्तर ही रास्ता है:\n\n**तिजोरी** — ऐसे रिकॉर्ड जो आप रखते हैं पर कभी अपने-आप लोड नहीं होते। /recall [नाम या विषय] से खोजे जा सकते हैं। **कोई सीमा नहीं।**\n\nशुरू करने के तीन तरीके:\n\n  • /deep-review — AI भेजने लायक आर्काइव रिकॉर्ड दिखाता है\n  • /browse archive people — आर्काइव रिकॉर्ड आकार के क्रम में देखें; सबसे बड़े चुनें\n  • /edit [नाम] → सीधे भेजने के लिए → तिजोरी दबाएँ\n\nकुछ भी हटाया नहीं जाता। /recall उसे वापस लाता है; /restore [नाम] भेजे गए रिकॉर्ड को वापस ला देता है।", // needs-review
     "tidy.nudge-stat": "कुल {pct}% ({active}K सक्रिय + {archive}K आर्काइव)", // needs-review
     "tidy.nudge-info-a": "📦 मेमोरी {stat} पर है। सुझाव देखने के लिए /archive-review, या रिकॉर्ड आकार के क्रम में देखने के लिए /browse चलाएँ।", // needs-review
-    "tidy.nudge-info-ab": "📦 मेमोरी {stat} पर है। सक्रिय → आर्काइव के लिए /archive-review, या आर्काइव → cold storage शुरू करने के लिए /deep-review चलाएँ।", // needs-review
-    "tidy.nudge-info-b": "📦 मेमोरी {stat} पर है। पुराने आर्काइव आइटम cold storage में भेजने के लिए /deep-review चलाएँ। उन्हें आकार के क्रम में देखने के लिए /browse archive।", // needs-review
+    "tidy.nudge-info-ab": "📦 मेमोरी {stat} पर है। सक्रिय → आर्काइव के लिए /archive-review, या आर्काइव → तिजोरी शुरू करने के लिए /deep-review चलाएँ।", // needs-review
+    "tidy.nudge-info-b": "📦 मेमोरी {stat} पर है। पुराने आर्काइव आइटम तिजोरी में भेजने के लिए /deep-review चलाएँ। उन्हें आकार के क्रम में देखने के लिए /browse archive।", // needs-review
     "tidy.nudge-warn-a": "⚠ मेमोरी {stat} पर है। सक्रिय मेमोरी भर रही है — जगह बनाने के लिए /archive-review या /compact-review चलाएँ।", // needs-review
     "tidy.nudge-warn-ab": "⚠ मेमोरी {stat} पर है। /archive-review और /deep-review दोनों मदद करते हैं। गलती से कुछ भेज दें तो /restore [नाम]।", // needs-review
     "tidy.nudge-warn-b": "⚠ मेमोरी {stat} पर है। जल्दी /deep-review चलाएँ — कुल मिलाकर Claude की सीमा के करीब है। सबसे बड़े रिकॉर्ड /browse archive में दिखते हैं।", // needs-review
@@ -3465,7 +3489,7 @@ const LOCALES = {
     "help.line-edit": "/edit [खोज]          — रिकॉर्ड देखें और संपादित करें (मुफ़्त)", // needs-review
     "help.line-references": "/references [विषय]  — पूरी मेमोरी में खोजें", // needs-review
     "help.line-archive": "/archive [खोज]       — किसी रिकॉर्ड को फ़ाइलिंग कैबिनेट में भेजें", // needs-review
-    "help.line-recall": "/recall [खोज]        — cold storage देखें या उसमें खोजें", // needs-review
+    "help.line-recall": "/recall [खोज]        — तिजोरी देखें या उसमें खोजें", // needs-review
     "help.line-costs": "/costs              — अपना API खर्च देखें", // needs-review
     "help.line-cls": "/cls                — चैट साफ़ करें", // needs-review
     "help.no-internet": "Claude सिर्फ़ आपकी मेमोरी फ़ाइलों से जवाब देता है — इंटरनेट तक पहुँच नहीं है।", // needs-review
@@ -3527,6 +3551,14 @@ const LOCALES = {
     "everyday.cmd-partial": "लगता है आपने कमांड लिखना शुरू किया है। कुछ और अक्षर लिखें और मेनू से चुनने के लिए ↑/↓ इस्तेमाल करें, या पूरी सूची के लिए /help।", // needs-review
     "everyday.cmd-unknown": "अनजान कमांड: {cmd}\n\n/ लिखें और मेनू से चुनने के लिए ↑/↓ तीर इस्तेमाल करें, या पूरी सूची के लिए /help। अगर आप \"{cmd}\" को टेक्स्ट की तरह भेजना चाहते थे, तो शुरू का / हटा दें।", // needs-review
     "everyday.cache-new": "⚡ नया सत्र", // needs-review
+    "model.quick": "तेज़", // needs-review
+    "model.thorough": "गहन", // needs-review
+    "everyday.badge-full": "{pct} भरा", // needs-review
+    "header.vault": "तिजोरी", // needs-review
+    "everyday.vault-in-context": "तिजोरी का रिकॉर्ड चैट में है", // needs-review
+    "everyday.vault-clear": "हटाएँ", // needs-review
+    "everyday.cache-hit": "💾 सस्ता", // needs-review
+    "cmd.cost-legend": "¢ ज़्यादा से ज़्यादा कुछ सेंट · $ लगभग एक चैट संदेश जितना", // needs-review
     "everyday.analyzing-verbosity": "\"{section}\" कितना लंबा है, यह जाँचा जा रहा है...", // needs-review
     "everyday.updates-ready-many": "मेमोरी के {n} बदलाव तैयार — {n} में से 1 देखा जा रहा है। सेव करें दबाएँ या बताएँ क्या बदलना है।", // needs-review
     "everyday.update-ready": "मेमोरी का बदलाव तैयार — सेव करें दबाएँ या बताएँ क्या बदलना है।", // needs-review

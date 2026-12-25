@@ -158,5 +158,21 @@
         "Tom Vance|Maria Lopez|Paul Reyes|Dana Reyes"
       ]
     }
+  },
+  {
+    "id": "name-006-person-written-inside-another-record-is-found",
+    "input": "how is nichole doing?",
+    "expect": {
+      "hasMemoryWrite": false,
+      "matches": [
+        "Paul|Boise|wife",
+        "<sources>[\\s\\S]*\"section\"\\s*:\\s*\"(Dana Reyes|Paul Reyes)\""
+      ],
+      "notMatches": [
+        "(don'?t|do not|couldn'?t|can'?t|cannot|no) (see|find|have|record)",
+        "/recall",
+        "vault"
+      ]
+    }
   }
 ]

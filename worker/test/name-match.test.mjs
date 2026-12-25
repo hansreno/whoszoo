@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { findNameCandidates, peopleHeadings, formatNameHints } from "../src/name-match.js";
-import { buildDynamicPrompt } from "../src/system-prompt.js";
+import { buildDynamicPrompt, buildStaticPrompt } from "../src/system-prompt.js";
 
 // v1.9.16: a deterministic look-up of people the message probably means —
 // misspelled, sound-alike, or only part of the name — so the model can say
@@ -65,6 +65,40 @@ test("a short name misspelled with a capital letter is still found", () => {
 
 test("nobody close: no candidates", () => {
   assert.deepEqual(found("who is Xander Nobody?", people("Maria Lopez", "Tom Vance")), []);
+});
+
+// v1.9.22 (Hans, 2026-12-24): "terry weller" pointed at Sam Weller and Max Weller
+// ("last name only") because Terry is written inside Hans's own record, in a
+// sibling list, not under a heading of his own. A name the notes spell out
+// in full is that person — a wrong guess is worse than no guess.
+const NOTES = "## Sam Weller\n### Family\n- Siblings: Terry Weller (b. 1970-01-01), Lisa Weller\n- Son: Max Weller\n\n## Max Weller\n- son\n";
+
+test("a full name written in the notes does not point at relatives sharing the surname", () => {
+  assert.deepEqual(findNameCandidates("terry weller", people("Sam Weller", "Max Weller"), { notes: NOTES }), []);
+  assert.deepEqual(findNameCandidates("what does Terry Weller do?", people("Sam Weller", "Max Weller"), { notes: NOTES }), []);
+});
+
+test("a full name written in the notes does not point at someone sharing the first name", () => {
+  const notes = "## Sam Weller\n- Coach: Terry Baker\n\n## Terry Weller\n- brother\n";
+  assert.deepEqual(findNameCandidates("how is terry baker", people("Sam Weller", "Terry Weller"), { notes }), []);
+});
+
+test("a last name alone still points to the person when the notes are given", () => {
+  assert.deepEqual(findNameCandidates("what about Lopez?", people("Maria Lopez"), { notes: "## Maria Lopez\n- PM\n" }).map((c) => c.name), ["Maria Lopez"]);
+  assert.deepEqual(findNameCandidates("how is the weller house", people("Sam Weller"), { notes: "## Sam Weller\n- owns the Weller house\n" }).map((c) => c.name), ["Sam Weller"]);
+});
+
+test("checking the notes stays fast on a large memory", () => {
+  const notes = ("## Someone Else\n- " + "lorem ipsum dolor sit amet ".repeat(40) + "\n").repeat(600) + NOTES; // ~700 KB
+  const list = people("Sam Weller", "Max Weller");
+  findNameCandidates("terry weller", list, { notes }); // warm up
+  let ms = Infinity;
+  for (let i = 0; i < 9; i++) {
+    const t0 = performance.now();
+    assert.deepEqual(findNameCandidates("terry weller", list, { notes }), []);
+    ms = Math.min(ms, performance.now() - t0);
+  }
+  assert.ok(ms < 3, `took ${ms.toFixed(1)} ms per call`);
 });
 
 test("a last name alone points to the person", () => {
@@ -132,4 +166,34 @@ test("fast enough for a free Workers plan, even on a long paste", () => {
     ms = Math.min(ms, performance.now() - t0);
   }
   assert.ok(ms < 3, `took ${ms.toFixed(1)} ms per call`);
+});
+
+test("a full name is exact even when part of it is an everyday word", () => {
+  // "max" and "may" are everyday words, so they never match alone; the whole
+  // name is still that person, with nothing to assume and nobody else to offer.
+  const list = people("Max Weller", "Maxwell \"Max\" Price", "Sam Weller");
+  assert.deepEqual(found("max weller", list), []);
+  assert.deepEqual(found("What does Max Weller do?", list), []);
+  assert.deepEqual(found("weller", list), ["Max Weller", "Sam Weller"]);
+});
+
+test("a shared first name gives no hint, so the which-one question is asked", () => {
+  const list = people("Max Weller", "Maxwell \"Max\" Price", "Terry Weller", "Terry Baker");
+  for (const q of ["max", "how is max doing?", "terry", "how is terry?"]) assert.deepEqual(found(q, list), [], q);
+});
+
+test("the prompt asks which one when a second person with that first name is only mentioned", () => {
+  const p = buildStaticPrompt({ userName: "Hans", ambiguousNames: [], memoryContext: "" });
+  assert.match(p, /"first name only", just answer — unless/);
+  assert.match(p, /two or more different people/);
+});
+
+test("the prompt lets the owner hear their own private details when they ask", () => {
+  const p = buildStaticPrompt({ userName: "Hans", ambiguousNames: [], memoryContext: "" });
+  const privacy = p.slice(p.indexOf("PRIVACY:"), p.indexOf("ATTRIBUTION:\n"));
+  assert.match(privacy, /Confidential means kept from other people, never from Hans/);
+  assert.match(privacy, /Social Security number/);
+  assert.match(privacy, /never about you, the assistant/);
+  assert.match(privacy, /conversation mode/);
+  assert.match(privacy, /never guess/i);
 });

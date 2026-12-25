@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.21
-const APP_VERSION = "1.9.21";
+// WhosZoo — Frontend App v1.9.22
+const APP_VERSION = "1.9.22";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -375,7 +375,7 @@ function updateCmdSuggestions() {
     const matched = item.cmd.slice(0, val.length);
     const rest = item.cmd.slice(val.length);
     const [costChar, costClass] = COST_INDICATOR[item.cost] || ["", ""];
-    const costSpan = costChar ? ` <span class="cmd-cost ${costClass}">${costChar}</span>` : "";
+    const costSpan = costChar ? ` <span class="cmd-cost ${costClass}" title="${escapeHtml(t("cmd.cost-legend"))}">${costChar}</span>` : "";
     div.innerHTML = `<strong>${matched}</strong>${rest} <span class="cmd-desc">${item.desc}</span>${costSpan}`;
     div.addEventListener("mousedown", e => {
       e.preventDefault();
@@ -385,6 +385,14 @@ function updateCmdSuggestions() {
     });
     cmdSuggestions.appendChild(div);
   });
+  // Phones never show the ¢ / $ tooltip, so say what the marks mean once,
+  // under the list, whenever one of them is on screen.
+  if (matches.some(m => COST_INDICATOR[m.cost])) {
+    const legend = document.createElement("div");
+    legend.className = "cmd-legend";
+    legend.textContent = t("cmd.cost-legend");
+    cmdSuggestions.appendChild(legend);
+  }
   cmdSuggestions.classList.remove("hidden");
 }
 
@@ -1527,7 +1535,7 @@ clsBtn.addEventListener("click", e => {
 // Left in English on purpose: "You"/"WhosWhoZoo"/"System" below are hardcoded
 // too, so localizing only these would be the inconsistent choice.
 function transcriptMarker(el) {
-  if (el.classList.contains("context-divider")) return "--- Context Reset ---";
+  if (el.classList.contains("context-divider")) return "--- Fresh start ---";
   if (el.classList.contains("context-warning")) {
     const txt = el.querySelector(".context-warning-text")?.innerText.trim();
     return `--- ${txt || "Context warning"} ---`;
@@ -2048,7 +2056,7 @@ async function sendMessage(text, brief = false, silent = false) {
       if (d.deepArchive && d.deepArchiveBudget) {
         const hasDeep = d.deepArchive.some(f => f.bytes > 0);
         lines.push("");
-        lines.push("Cold storage files (use /recall to search):");
+        lines.push("Vault files (use /recall to search):");
         if (hasDeep) {
           for (const f of d.deepArchive) {
             if (f.bytes > 0) {
@@ -2058,7 +2066,7 @@ async function sendMessage(text, brief = false, silent = false) {
           }
           lines.push(`  ${"DEEP TOTAL".padEnd(26)} ${String(d.deepArchiveBudget.tokens).padStart(6)} tokens`);
         } else {
-          lines.push("  (empty — nothing in cold storage yet)");
+          lines.push("  (empty — nothing in the vault yet)");
         }
       }
       // Track-aware suggestions section — only when at least one threshold crossed
@@ -2083,16 +2091,16 @@ async function sendMessage(text, brief = false, silent = false) {
         } else if (_h.track === "AB") {
           lines.push(`  Both tiers are growing (${_h.activeK}K active + ${_h.archiveK}K archive · ${_h.combinedPct}% combined)`);
           lines.push(`    → /archive-review  — move records active → archive`);
-          lines.push(`    → /deep-review  — move records archive → cold storage`);
+          lines.push(`    → /deep-review  — move records archive → vault`);
           lines.push(`    → /browse archive people  — see archived records by size`);
           lines.push("");
-          lines.push(`  Curious about cold storage?`);
-          lines.push(`    → /recall [name or topic]  — search cold storage from chat`);
+          lines.push(`  Curious about the vault?`);
+          lines.push(`    → /recall [name or topic]  — search the vault from chat`);
         } else {
           lines.push(`  Combined memory at ${_h.combinedPct}% — Claude's window is limited`);
           lines.push(`    → /deep-review  — AI surfaces archive records to move down`);
           lines.push(`    → /browse archive  — see archived records sorted by size`);
-          lines.push(`    → /edit [name] then tap → Cold  — move one record manually`);
+          lines.push(`    → /edit [name] then tap → Vault  — move one record manually`);
           lines.push(`    → /restore [name]  — pull something back if you change your mind`);
         }
       }
@@ -3602,7 +3610,7 @@ async function sendMessage(text, brief = false, silent = false) {
 
   // Prepend vault recall context if loaded
   if (pendingRecallContext) {
-    const vaultPrefix = `[COLD STORAGE RECORD: ${pendingRecallContext.section} from ${pendingRecallContext.file}]\n${pendingRecallContext.content}\n\n---\n`;
+    const vaultPrefix = `[VAULT RECORD: ${pendingRecallContext.section} from ${pendingRecallContext.file}]\n${pendingRecallContext.content}\n\n---\n`;
     messageContent = typeof messageContent === "string"
       ? vaultPrefix + messageContent
       : [{ type: "text", text: vaultPrefix }, ...(Array.isArray(messageContent) ? messageContent : [{ type: "text", text: messageContent }])];
@@ -3663,7 +3671,7 @@ async function sendMessage(text, brief = false, silent = false) {
       const cacheRead = data.usage.cache_read_input_tokens || 0;
       const cacheWrite = data.usage.cache_creation_input_tokens || 0;
       if (cacheRead > 0) {
-        cacheBadge.textContent = "💾 cached";
+        cacheBadge.textContent = t("everyday.cache-hit");
         cacheBadge.className = "cache-badge hit";
         cacheBadge.title = t("tooltip.cache-hit");
         cacheBadge.classList.remove("hidden");
@@ -5433,7 +5441,7 @@ previewOverlay.addEventListener("click", e => {
 
 // ---- Model toggle ----
 function updateModelBtn() {
-  modelBtn.textContent = modelPref === "sonnet" ? "Sonnet" : "Haiku";
+  modelBtn.textContent = t(modelPref === "sonnet" ? "model.thorough" : "model.quick");
   modelBtn.className = `model-btn ${modelPref === "sonnet" ? "sonnet" : "haiku"}`;
   modelBtn.title = modelPref === "sonnet"
     ? t("tooltip.model-sonnet")
@@ -10463,15 +10471,13 @@ function updateMemoryBadge(workingBytes) {
   const color = pct >= 0.9 ? "var(--red)" : pct >= 0.7 ? "var(--amber)" : "var(--green)";
   const badge = document.getElementById("memory-badge");
   if (badge) {
-    badge.textContent = pctLabel;
+    badge.textContent = t("everyday.badge-full", { pct: pctLabel });
     badge.style.color = color;
     const totalK = Math.round(totalTokens / 1000);
-    const memK = Math.round(baseMemTokens / 1000);
-    const vaultK = Math.round(vaultTokens / 1000);
-    const histK = Math.round(_historyTokens / 1000);
-    const parts = [t("tooltip.badge-part-memory", { n: memK })];
-    if (vaultTokens > 0) parts.push(t("tooltip.badge-part-vault", { n: vaultK }));
-    if (_historyTokens > 0) parts.push(t("tooltip.badge-part-history", { n: histK }));
+    const share = (n) => Math.round(n / TOKEN_CAP * 100);
+    const parts = [t("tooltip.badge-part-memory", { n: share(baseMemTokens) })];
+    if (vaultTokens > 0) parts.push(t("tooltip.badge-part-vault", { n: share(vaultTokens) }));
+    if (_historyTokens > 0) parts.push(t("tooltip.badge-part-history", { n: share(_historyTokens) }));
     badge.title = parts.length === 1
       ? t("tooltip.badge-memory-only", { totalK, pct: pctLabel })
       : t("tooltip.badge-breakdown", { totalK, pct: pctLabel, parts: parts.join(" + ") });
@@ -10484,12 +10490,10 @@ function updateMemoryBadge(workingBytes) {
     convCtxPct.textContent = pctLabel;
     convCtxPct.className = "conv-ctx-pct" + (colorClass ? " " + colorClass : "");
     const totalK  = Math.round(totalTokens / 1000);
-    const memK    = Math.round(baseMemTokens / 1000);
-    const vaultK  = Math.round(vaultTokens / 1000);
-    const histK   = Math.round(_historyTokens / 1000);
-    const parts   = [t("tooltip.badge-part-memory", { n: memK })];
-    if (vaultTokens > 0) parts.push(t("tooltip.badge-part-vault", { n: vaultK }));
-    if (_historyTokens > 0) parts.push(t("tooltip.badge-part-history", { n: histK }));
+    const share   = (n) => Math.round(n / TOKEN_CAP * 100);
+    const parts   = [t("tooltip.badge-part-memory", { n: share(baseMemTokens) })];
+    if (vaultTokens > 0) parts.push(t("tooltip.badge-part-vault", { n: share(vaultTokens) }));
+    if (_historyTokens > 0) parts.push(t("tooltip.badge-part-history", { n: share(_historyTokens) }));
     const breakdown = parts.length > 1
       ? t("tooltip.badge-breakdown", { totalK, pct: pctLabel, parts: parts.join(" + ") })
       : t("tooltip.badge-memory-only", { totalK, pct: pctLabel });

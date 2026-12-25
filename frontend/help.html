@@ -270,12 +270,12 @@
         <div class="card-desc">Older records you don't need every day but still want accessible. Tap <strong>📦 Archive</strong> once to include archive files in chat and search. Use <strong>/archive-review</strong> to let AI suggest what's ready to move here.</div>
       </div>
       <div class="card" style="border-left: 3px solid #a78bfa;">
-        <div class="card-title"><span class="card-icon">🔐</span>Cold Storage — rarely accessed, never auto-loaded</div>
-        <div class="card-desc">Records you want to keep long-term but rarely need. Cold storage files are <strong>never suggested for cleanup</strong> and are <strong>never loaded automatically</strong> — they only open when you ask. Use <strong>/deep [name]</strong> to move a record here. Run <strong>/recall [name]</strong> to search cold storage, or bare <strong>/recall</strong> to browse everything in it.</div>
+        <div class="card-title"><span class="card-icon">🔐</span>Vault — rarely accessed, never auto-loaded</div>
+        <div class="card-desc">Records you want to keep long-term but rarely need. Vault files are <strong>never suggested for cleanup</strong> and are <strong>never loaded automatically</strong> — they only open when you ask. Use <strong>/deep [name]</strong> to move a record here. Run <strong>/recall [name]</strong> to search the vault, or bare <strong>/recall</strong> to browse everything in it.</div>
       </div>
       <div class="card" style="background: var(--surface2);">
         <div class="card-title" style="font-size:13px;color:var(--text-dim);">Moving records between tiers</div>
-        <div class="card-desc" style="font-size:13px;">Active → Archive: <code style="font-family:monospace;color:var(--green)">/archive [name]</code> or <code style="font-family:monospace;color:var(--green)">/archive-review</code><br>Archive → Cold Storage: <code style="font-family:monospace;color:var(--green)">/deep [name]</code> or <code style="font-family:monospace;color:var(--green)">/deep-review</code><br>Any tier → Active: <code style="font-family:monospace;color:var(--green)">/restore [name]</code></div>
+        <div class="card-desc" style="font-size:13px;">Active → Archive: <code style="font-family:monospace;color:var(--green)">/archive [name]</code> or <code style="font-family:monospace;color:var(--green)">/archive-review</code><br>Archive → Vault: <code style="font-family:monospace;color:var(--green)">/deep [name]</code> or <code style="font-family:monospace;color:var(--green)">/deep-review</code><br>Any tier → Active: <code style="font-family:monospace;color:var(--green)">/restore [name]</code></div>
       </div>
     </div>
   </div>
@@ -286,7 +286,7 @@
     <div class="cards">
       <div class="card">
         <div class="card-title"><span class="card-icon">💾</span>Your memory, your files</div>
-        <div class="card-desc">Your notes live in your own account — not on WhosWhoZoo servers. You can export or delete everything anytime. There are 4 active files (people, reflections, fragments, loops), 4 archive files for older records, and 4 cold storage files for rarely accessed long-term records.</div>
+        <div class="card-desc">Your notes live in your own account — not on WhosWhoZoo servers. You can export or delete everything anytime. There are 4 active files (people, reflections, fragments, loops), 4 archive files for older records, and 4 vault files for rarely accessed long-term records.</div>
       </div>
       <div class="card">
         <div class="card-title"><span class="card-icon">🧠</span>Claude reads everything, every time</div>
@@ -294,7 +294,7 @@
       </div>
       <div class="card">
         <div class="card-title"><span class="card-icon">📦</span>Archive keeps it lean</div>
-        <div class="card-desc">Records you no longer need daily move to archive. Use the 📦 toggle to include archive files in chat and search. Cold storage is separate — use <strong>/recall</strong> to search it. Cold storage records are never loaded automatically.</div>
+        <div class="card-desc">Records you no longer need daily move to archive. Use the 📦 toggle to include archive files in chat and search. The vault is separate — use <strong>/recall</strong> to search it. Vault records are never loaded automatically.</div>
       </div>
       <div class="card">
         <div class="card-title"><span class="card-icon">🔒</span>Curated memory — no outside noise</div>
@@ -348,7 +348,7 @@
         </div>
         <div class="cmd-row">
           <span class="cmd-name">/recall [query]</span>
-          <span class="cmd-desc">Browse cold storage headings (bare /recall — free) or search by name/topic — Haiku finds matches (costs tokens). Tap a result to preview, restore, or add to chat context.</span>
+          <span class="cmd-desc">Browse vault headings (bare /recall — free) or search by name/topic — Haiku finds matches (costs tokens). Tap a result to preview, restore, or add to chat context.</span>
           <span class="cmd-badge badge-free">free*</span>
         </div>
         <div class="cmd-row">
@@ -402,12 +402,12 @@
         </div>
         <div class="cmd-row">
           <span class="cmd-name">/deep [query]</span>
-          <span class="cmd-desc">Move a record to cold storage (rarely accessed tier)</span>
+          <span class="cmd-desc">Move a record to the vault (rarely accessed tier)</span>
           <span class="cmd-badge badge-free">free</span>
         </div>
         <div class="cmd-row">
           <span class="cmd-name">/deep-review</span>
-          <span class="cmd-desc">AI suggests candidates for cold storage · add [file] [criteria]</span>
+          <span class="cmd-desc">AI suggests candidates for the vault · add [file] [criteria]</span>
           <span class="cmd-badge badge-tokens">tokens</span>
         </div>
         <div class="cmd-row">
@@ -417,7 +417,7 @@
         </div>
         <div class="cmd-row">
           <span class="cmd-name">/restore [query]</span>
-          <span class="cmd-desc">Restore a record from archive or cold storage back to active memory</span>
+          <span class="cmd-desc">Restore a record from archive or the vault back to active memory</span>
           <span class="cmd-badge badge-free">free</span>
         </div>
       </div>
@@ -500,7 +500,7 @@
         </div>
         <div class="cmd-row">
           <span class="cmd-name">/r</span>
-          <span class="cmd-desc">Reset conversation context (memory stays loaded)</span>
+          <span class="cmd-desc">Fresh start — clear the conversation context (memory stays loaded)</span>
           <span class="cmd-badge badge-free">free</span>
         </div>
         <div class="cmd-row">
@@ -571,8 +571,8 @@
       </div>
       <div class="control-row">
         <span class="control-icon">⚡</span>
-        <span class="control-label">Haiku / Sonnet</span>
-        <span class="control-desc">Tap to switch AI model. Haiku is fast and cheap. Sonnet is smarter for complex tasks.</span>
+        <span class="control-label">Quick / Thorough</span>
+        <span class="control-desc">Tap to switch AI model. Quick (Claude Haiku) is fast and cheap. Thorough (Claude Sonnet) is smarter for complex tasks.</span>
       </div>
       <div class="control-row">
         <span class="control-icon">📋</span>
@@ -587,7 +587,7 @@
       <div class="control-row">
         <span class="control-icon">⚙</span>
         <span class="control-label">Settings</span>
-        <span class="control-desc">Update your Worker URL, change your passphrase, set up fingerprint unlock, manage API key overrides (Anthropic, ElevenLabs), configure auto-lock timeout, set a daily Anthropic spend cap ($1/$2/$5/$10/Never — default $1/day), choose your display language, toggle Token Saver (on by default — clears conversation history when you exit voice mode to save context tokens; turn off to preserve history across voice sessions), or sign out. Access key is only needed during initial setup or passphrase reset — Settings shows a reminder next to Change passphrase that it can be rotated at whoszoo.app/setup.</span>
+        <span class="control-desc">Update your Worker URL, change your passphrase, set up fingerprint unlock, manage API key overrides (Anthropic, ElevenLabs), configure auto-lock timeout, set a daily Anthropic spend cap ($1/$2/$5/$10/Never — default $1/day), choose your display language, toggle Forget voice chats (on by default — clears the conversation when you exit voice mode so the next chat starts fresh; turn off to preserve history across voice sessions), or sign out. Access key is only needed during initial setup or passphrase reset — Settings shows a reminder next to Change passphrase that it can be rotated at whoszoo.app/setup.</span>
       </div>
       <div class="control-row">
         <span class="control-icon">🌐</span>
@@ -602,12 +602,12 @@
       <div class="control-row">
         <span class="control-icon">📦</span>
         <span class="control-label">Archive</span>
-        <span class="control-desc">Tap to include archive files in chat and search. Tap again to turn off. Cold storage is separate — use /recall to open it.</span>
+        <span class="control-desc">Tap to include archive files in chat and search. Tap again to turn off. The vault is separate — use /recall to open it.</span>
       </div>
       <div class="control-row">
         <span class="control-icon">🔐</span>
-        <span class="control-label">Cold Storage</span>
-        <span class="control-desc">Shows how many records are in cold storage. Tap to browse them all. When a cold storage record is loaded for chat, a purple bar appears above the input — tap clear to remove it.</span>
+        <span class="control-label">Vault</span>
+        <span class="control-desc">Shows how many records are in the vault (🔐 Vault N). Tap to browse them all. When a vault record is loaded for chat, a purple bar appears above the input — tap clear to remove it.</span>
       </div>
     </div>
   </div>
@@ -630,8 +630,8 @@
         <div class="card-desc">Settings → Voice Language. Sets the language Whisper listens for: English, हिन्दी (Hindi), Español, or Français. Defaults to English. Pinning the language prevents Whisper from hallucinating text on near-silent audio — a known Whisper quirk when no language is specified. Only applies to Whisper mode; Auto uses your browser's speech recognition which detects language on its own.</div>
       </div>
       <div class="card" style="border-left: 3px solid var(--text-dim);">
-        <div class="card-title"><span class="card-icon">💾</span>Token Saver — Settings → Token Saver</div>
-        <div class="card-desc">Controls what happens to the conversation when you close voice mode. <strong>On (default):</strong> the conversation history is cleared on exit — frees up context tokens so the next session starts fresh. <strong>Off:</strong> conversation history is preserved — you can continue the chat exactly where you left off after closing voice mode. Turn it off if you want to carry context across voice sessions.</div>
+        <div class="card-title"><span class="card-icon">💾</span>Forget voice chats — Settings → Forget voice chats</div>
+        <div class="card-desc">Controls what happens to the conversation when you close voice mode. <strong>On (default):</strong> the conversation is cleared on exit so the next chat starts fresh. Your memory is not affected. <strong>Off:</strong> conversation history is preserved — you can continue the chat exactly where you left off after closing voice mode. Turn it off if you want to carry context across voice sessions.</div>
       </div>
     </div>
   </div>
@@ -646,8 +646,8 @@
       <div class="tip"><strong>Open loops surface automatically on login.</strong> Each time you open the app, a 📋 Open loops card appears if any loops.md records are overdue, due today, due this week, have unchecked tasks, or were created in the last 7 days. Tap any row to open that loop in the editor.</div>
       <div class="tip"><strong>Archive keeps Claude fast.</strong> Move stale records to archive. They're still searchable with the 📦 Archive toggle on — just not loaded in every chat message.</div>
       <div class="tip"><strong>Voice skips URLs and code.</strong> In conversation mode, links say "see link in chat" and code says "see code in chat" — the full content is still in the chat bubble.</div>
-      <div class="tip"><strong>/r is your reset valve.</strong> If a conversation goes sideways, /r clears context without losing your memory files.</div>
-      <div class="tip"><strong>Bring cold storage records into chat.</strong> Use <strong>/recall [name]</strong> to find a cold storage record, then tap "Use in chat" — a purple bar appears above the input confirming the record is loaded. Claude will see it in every message until you tap clear.</div>
+      <div class="tip"><strong>/r is your reset valve.</strong> If a conversation goes sideways, /r makes a fresh start without losing your memory files.</div>
+      <div class="tip"><strong>Bring vault records into chat.</strong> Use <strong>/recall [name]</strong> to find a vault record, then tap "Use in chat" — a purple bar appears above the input confirming the record is loaded. Claude will see it in every message until you tap clear.</div>
       <div class="tip"><strong>Memory files are Markdown.</strong> When editing records directly with <code style="font-family:monospace;color:var(--green)">/edit</code>, headers use <code style="font-family:monospace;color:var(--green);">##</code>, bullets use <code style="font-family:monospace;color:var(--green);">-</code>, and bold uses <code style="font-family:monospace;color:var(--green);">**text**</code>. Not sure about the syntax? <a href="https://www.markdownguide.org/basic-syntax/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">Markdown basic syntax →</a></div>
       <div class="tip"><strong>Auto-lock preserves your conversation.</strong> If the app locks due to inactivity, your conversation history is intact. Unlock to continue exactly where you left off — Claude still has full context. Only a manual sign-out clears the conversation.</div>
       <div class="tip"><strong>Install to your home screen for a native-app feel.</strong> The app works as a full-screen installed app on both platforms — no App Store required.<br><br>
