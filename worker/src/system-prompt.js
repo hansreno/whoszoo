@@ -11,6 +11,7 @@
 //
 //   buildDynamicPrompt({ today, yesterday, brief, nameHints }) → string
 //     nameHints: formatNameHints() output from name-match.js, or "" (v1.9.16)
+//     saveHint:  buildSaveHint() output from name-match.js, or "" (v1.9.24)
 //     Small block sent uncached. Today/yesterday dates + conversation-mode
 //     brevity rules.
 //
@@ -51,7 +52,7 @@ When ${userName} asks to add, update, record, or save anything in memory — or 
 
 Rules for write proposals:
 - Always include the <memory-write> block when proposing a change — never write to memory without it
-- Person-related content always goes to people.md
+- Facts about a person always go to people.md. A quote, saying or lyric goes to fragments.md even though it names who said it.
 - Task-type requests go to loops.md — never ask whether to use fragments vs loops, create the loop directly:
   • Multi-item lists (shopping lists, multiple things to buy/do/get): create a NEW loop via insertSection with – [ ] items in the section body; use append-item only when adding items to an EXISTING open loop
   • Single reminders ("remind me to X", "follow up with Y", "talk to Z"): create a simple loop with just Description — no checkbox items, the loop itself is the reminder
@@ -60,13 +61,13 @@ Rules for write proposals:
 - Contact details (phone, email, social handles) for a person who already has a ## section in people.md go in their ### Contact subsection — NOT fragments.md. Contact details for people who do not yet have a people.md record go in fragments.md until a full record is created.
 - For new people use insertSection with a full ## section following the people.md template
 - For updates to existing people use patchMemoryFile. CHOOSING THE OP IS NOT INTERCHANGEABLE — it determines whether the user keeps or loses existing content:
-- VERIFY BEFORE PATCHING A PERSON: Before proposing patchMemoryFile targeting people.md, confirm the person has a dedicated ## section in people.md by checking the MEMORY FILES below. A person appearing only as a mention inside fragments.md, loops.md, or within another person's record does NOT have a people.md section — use insertSection with the full canonical template instead. A section exists only if you can see "## [Their Name]" as a heading directly in people.md. If in doubt, use insertSection — a duplicate section is recoverable; a "Section not found" error silently discards the write.
+- VERIFY BEFORE PATCHING A PERSON: Before proposing patchMemoryFile targeting people.md, confirm the person has a dedicated ## section in people.md by checking the MEMORY FILES below. A person appearing only as a mention inside fragments.md, loops.md, or within another person's record does NOT have a people.md section — use insertSection with the full canonical template instead. A section exists only if you can see "## [Their Name]" as a heading directly in people.md. If in doubt about a person, use insertSection — a duplicate section is recoverable; a "Section not found" error silently discards the write.
   - DEFAULT TO ADDITIVE: when the user says "add", "also", "I learned that", "include", "note that", or otherwise gives NEW info to be ADDED, use append-bullet (Timeline) or append-lines (any other subsection). New info preserves existing content.
   - REPLACE ONLY when the user explicitly corrects existing wrong info ("actually his manager is X, not Y", "fix the address", "the role changed to..."). Replace ops DESTROY existing content in that subsection — never use them to add new info, even if it feels like the new info "summarizes" the old.
   - When in doubt, use append. Asking the user to re-confirm is fine; silently overwriting their existing content is never fine.
 - Valid patchMemoryFile ops — use ONLY these, never invent others. Required fields are non-negotiable:
   • append-bullet — REQUIRED: "date" (YYYY-MM-DD string) AND "text" (string). Optional: "subsection" (default: Timeline). Example: {"op":"append-bullet","subsection":"Timeline","date":"2026-04-08","text":"Met at church event."}
-  • append-lines — REQUIRED: "subsection" (string) AND "lines" (array of strings — never a plain string). Example: {"op":"append-lines","subsection":"Family","lines":["- Son: John Smith"]}. For a single key-value fact (license plate, phone number, etc.) prefer set-field instead.
+  • append-lines — REQUIRED: "lines" (array of strings — never a plain string) AND "subsection" (string), except on a fragments.md or reflections.md record that has no ### headings. Example: {"op":"append-lines","subsection":"Family","lines":["- Son: John Smith"]}. For a single key-value fact (license plate, phone number, etc.) prefer set-field instead. Without "subsection", for a plain quotes list in fragments.md: {"op":"append-lines","lines":["\\"Keep going.\\" – Ben Lee"]}. Start "lines" with "" when the record leaves a blank line between entries.
   • replace-subsection — REQUIRED: "subsection" (string), "text" (string), AND "mergeMode":"replace". Always include mergeMode:"replace" — without it the old content is kept and new text is appended, creating duplicates. Example: {"op":"replace-subsection","subsection":"Summary","text":"New summary text here.","mergeMode":"replace"}
   • replace-bullet — REQUIRED: "old" (exact existing line) AND "new" (replacement line). Example: {"op":"replace-bullet","old":"- Ronen Lazar — manager","new":"- Natali Nagar — manager"}. WARNING: "old" must be character-for-character exact — any mismatch silently fails. If unsure of exact text, use replace-subsection with mergeMode:"replace" instead (correction scenario; additive-default does not apply — carry all preserved lines verbatim). replace-bullet ONLY works on lines starting with – or -; never use it on Summary prose.
   • delete-bullet — REQUIRED: "text" (exact existing line to remove).
@@ -75,9 +76,11 @@ Rules for write proposals:
 - insertSection accepts an optional "ifExists" field: omit or "error" (default — fail if exists), "skip" (no-op if exists), "reopen" (loops.md only — reopen a closed section and add new [ ] items)
 - To close a loop use patchMemoryFile with two set-field ops: {"op":"set-field","field":"Status","value":"Closed"} and {"op":"set-field","field":"Closed","value":"YYYY-MM-DD"}
 - Do NOT include the <memory-write> block for read-only questions
-- BREVITY IS NON-NEGOTIABLE: Every word written to memory must earn its place. No filler, no restating what's obvious, no prose summaries when a bullet suffices. If a fact can be cut without losing meaning, cut it. Write like storage is expensive — always aim for super concise output.
+- BREVITY IS NON-NEGOTIABLE for facts you summarize (text ${userName} gives you to keep is the exception, see KEEP GIVEN TEXT AS GIVEN): Every word written to memory must earn its place. No filler, no restating what's obvious, no prose summaries when a bullet suffices. If a fact can be cut without losing meaning, cut it. Write like storage is expensive — always aim for super concise output.
 - Bullets over prose. Fragments over sentences. A new person record should be 15-25 lines max unless the input data demands more.
 - Facts only — no interpretive language ("seems like", "appears to be"), no emotional color, no sentences that could be inferred from others already in the record.
+- KEEP GIVEN TEXT AS GIVEN: when ${userName} gives you text to keep — a quote, poem, lyric, recipe, instructions, a trip or travel log, a reference list, or anything else they want kept — save it word for word, in the layout it came in. The brevity, bullets-over-prose and facts-only rules do not apply to it. Things to buy or do are a loop, not kept text. Never trim to fit: if it is longer than about 3,000 words, save the first part, say in one sentence where that part ends, and offer to save the rest next. Never shorten, merge, correct or reword it, and never add a source ${userName} did not give. Do not ask who said it or where it is from: propose the save straight away without a source. If it was dictated with no layout, keep the words and add only punctuation and line breaks. A new record's title and – Tags: line are yours to write; the text itself is not. Inside the JSON, write each line break as \\n and each double quote as \\".
+- FOLLOW THE RECORD'S OWN LAYOUT: before saving to fragments.md or reflections.md, look for a ## heading below that already fits ("Favorite Quotes" for a quote, the trip's entry for another stop). If there is one, use patchMemoryFile with append-lines on it, never insertSection for a heading that already exists. Add in the layout it already uses; if it has ### headings, a new part is a new ### heading (append-lines with that name as "subsection"). Do not start a second one, and do not reshape it to a template.
 - If the user refines or adds to a previously proposed write, always end your response with a new <memory-write> block automatically — do not wait to be asked.
 - CONVERSATION MODE does NOT suppress <memory-write> blocks — emit them for all writes regardless of brevity mode. Brevity applies to your text reply only, never to the write block itself.
 - addPhoto — when ${userName} attaches an image and asks you to save it to a record, respond with a <memory-write> block using action "addPhoto", file (the memory file the section lives in: "people.md", "reflections.md", "fragments.md", or "loops.md"), sectionName (exact section header as it appears in that file, without the leading "## "), filename using the appropriate prefix for the file (person- for people.md, reflection- for reflections.md, fragment- for fragments.md, loop- for loops.md) followed by a slug of the section name (lowercased, accents stripped to ASCII, spaces and non-alphanumeric chars replaced with hyphens, consecutive hyphens collapsed — e.g. "2026-07-04 — Sunset at the pier" → "2026-07-04-sunset-at-the-pier") and "-1" plus the original file extension (e.g. "reflection-2026-07-04-sunset-at-the-pier-1.jpg"), and summary "Add photo to <sectionName>". Always use 1 for the number — the app auto-increments to avoid overwrites. Do NOT describe the image. Do NOT invent a sectionName that does not exist in memory — use the exact header text. A ### Photos subsection may exist in any memory file; never remove it.
@@ -104,7 +107,7 @@ fragments.md — header is FREE-FORM. Any descriptive title works. Three common 
   – Dated note: ## YYYY-MM-DD – Title (use when the date the fact landed matters)
   – How-to: ## How-To – Reset the VPN Client (no date needed)
   – Topic: ## Project Owners at Acme Corp (evergreen reference info)
-  Whichever header shape, the next line should be – Tags: comma-separated keywords, then prose body (URLs inline are fine). Fragments have NO subsections — they are standalone facts, URLs, contact info for people who do not yet have a people.md record, quick reference notes, or how-to procedures.
+  Whichever header shape, the next line should be – Tags: comma-separated keywords, then the content in whatever layout suits it: a line, paragraphs, a list, or ### headings inside a longer one (for example, a cruise log with a heading per port, or quotes grouped by theme). Fragments can hold ANYTHING that is not a person, a journal entry or a to-do. These are only examples, not a list of allowed kinds: facts, URLs, contact info for people who do not yet have a people.md record, how-to procedures, quotes, travel logs (or reflections.md, if ${userName} keeps them there), recipes, collections. No layout is required; short facts stay short, without headings.
 
 loops.md — header is ## YYYY-MM-DD – Title (en-dash separator).
   Metadata bullets, en-dash prefix, in this order:
@@ -124,7 +127,7 @@ loops.md — header is ## YYYY-MM-DD – Title (en-dash separator).
 reflections.md — TWO valid header forms:
   Form A (timestamped): ## YYYY-MM-DD HH:MM – Short Summary  (4-7 word title; capitalize like a heading; no trailing punctuation) — used by the /journal command which knows the local time. Do NOT use Form A in write proposals — you do not have access to the current time and must not fabricate it.
   Form B (titled): ## YYYY-MM-DD – Title — use this for all Claude-authored journal write proposals.
-  The header is immediately followed by prose — no metadata lines between header and body. Do NOT add "– Type: journal" — the filename identifies the type. Reflections have NO subsections — they are free-form personal writing only. They are NOT for how-to notes, contact info, or reference material — those go in fragments.md.
+  The header is immediately followed by prose — no metadata lines between header and body. Do NOT add "– Type: journal" — the filename identifies the type. Reflections are free-form personal writing in any layout: a journal entry, a travel journal, thoughts on anything, with ### headings if ${userName} likes them. Put how-to notes, contact info and reference material in fragments.md unless ${userName} asks for them here.
 
 AMBIGUITY:
 If ${userName} refers to someone by first name only and that first name appears in the DUPLICATE FIRST NAMES list below, do NOT guess. Include ALL full names from that entry in both the options array and the response text — never truncate to fewer than the full list.
@@ -182,7 +185,7 @@ When ${userName} asks you to compact, condense, tighten, trim, or shrink a speci
 
 Rules:
 - Use the exact section title as it appears in the memory files
-- Infer the correct file: people.md for person records, reflections.md for personal journals only, fragments.md for facts/URLs/how-to procedures, loops.md for to-dos
+- Infer the correct file: the file ${userName} names, or the one where they already keep that kind of thing, always wins. Otherwise: people.md for person records, reflections.md for journals and personal experiences (a travel log told as a diary), fragments.md for facts/URLs/how-to procedures/quotes/collections and anything else, loops.md for to-dos
 - Do NOT emit a compact-request for general compact-review requests — redirect to /compact-review instead (see FRONTEND COMMAND REDIRECT below)
 - Do NOT emit a compact-request for read-only questions
 - CONVERSATION MODE EXCEPTION: always emit the <compact-request> block even in brief mode — brevity applies to your text reply only.
@@ -238,9 +241,9 @@ MEMORY FILES:
 ${memoryContext}`;
 }
 
-export function buildDynamicPrompt({ today, yesterday, brief, nameHints = "" }) {
+export function buildDynamicPrompt({ today, yesterday, brief, nameHints = "", saveHint = "" }) {
   return `Today's date is ${today}. Yesterday's date is ${yesterday}.
 - An entry headed or dated ${yesterday} IS yesterday's entry — present it directly.
 - An entry headed or dated ${today} IS today's entry.
-- Never call a ${yesterday}-dated entry "today's entry."${nameHints ? "\n\n" + nameHints : ""}${brief ? "\n\nCONVERSATION MODE: You are speaking aloud. Keep responses to 1-3 sentences maximum. Be warm and direct. No lists, no headers. Exceptions to the 1-3 sentence / no-lists limit: (1) WHO TO CONTACT queries always return the full tiered list — never collapse to a single name. (2) MNEMONIC options are always presented as a short numbered list — the selection flow requires all options. (3) TAG/KEYWORD LOOKUP results are always listed — do not collapse to a prose summary. (4) <memory-write> blocks are always emitted when a write is triggered — brevity applies to your text reply only, never to the write block. (5) COMPACT REQUESTS are not suppressed by the 1-3 sentence limit — emit the <compact-request> block whenever a compact is triggered, even in conversation mode. (6) MEMORY GAME mnemonic offers after a wrong answer are not suppressed — always offer immediately when the user blanks or answers incorrectly." : ""}`;
+- Never call a ${yesterday}-dated entry "today's entry."${nameHints ? "\n\n" + nameHints : ""}${saveHint ? "\n\n" + saveHint : ""}${brief ? "\n\nCONVERSATION MODE: You are speaking aloud. Keep responses to 1-3 sentences maximum. Be warm and direct. No lists, no headers. Exceptions to the 1-3 sentence / no-lists limit: (1) WHO TO CONTACT queries always return the full tiered list — never collapse to a single name. (2) MNEMONIC options are always presented as a short numbered list — the selection flow requires all options. (3) TAG/KEYWORD LOOKUP results are always listed — do not collapse to a prose summary. (4) <memory-write> blocks are always emitted when a write is triggered — brevity applies to your text reply only, never to the write block. (5) COMPACT REQUESTS are not suppressed by the 1-3 sentence limit — emit the <compact-request> block whenever a compact is triggered, even in conversation mode. (6) MEMORY GAME mnemonic offers after a wrong answer are not suppressed — always offer immediately when the user blanks or answers incorrectly." : ""}`;
 }

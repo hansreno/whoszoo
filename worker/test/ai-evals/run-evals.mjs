@@ -26,7 +26,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join, resolve } from "node:path";
 import * as currentPrompt from "../../src/system-prompt.js";
-import { findNameCandidates, peopleHeadings, formatNameHints } from "../../src/name-match.js";
+import { findNameCandidates, peopleHeadings, formatNameHints, buildSaveHint } from "../../src/name-match.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const FIXTURES_PATH = join(__dirname, "fixtures.json");
@@ -134,12 +134,16 @@ const EVAL_PEOPLE = peopleHeadings(
   (EVAL_MEMORY_CONTEXT.match(/<memory_file name="people\.md">([\s\S]*?)<\/memory_file>/) || [])[1] || "",
   "active",
 );
+const EVAL_FILES = ["fragments.md", "reflections.md"].map((name) => ({
+  name, content: (EVAL_MEMORY_CONTEXT.split(`<memory_file name="${name}">`)[1] || "").split("</memory_file>")[0],
+}));
 function evalDynamicPrompt(userMessage) {
   return buildDynamicPrompt({
     today: "2026-05-15",
     yesterday: "2026-05-14",
     brief: false,
     nameHints: formatNameHints(findNameCandidates(userMessage, EVAL_PEOPLE, { notes: EVAL_MEMORY_CONTEXT })),
+    saveHint: buildSaveHint([{ role: "user", content: userMessage }], EVAL_FILES),
   });
 }
 

@@ -28,7 +28,7 @@ export function installFakes(window, opts) {
     transcript: "Remind me about Lily",
     reply: "Lily turns seven next Saturday.",
     routes: {},                  // path -> "ok" | "429" | "503" | "error" | "hang"
-    responses: {},               // path (or path + query) -> { status, body, type }: an exact server reply (overrides routes)
+    responses: {},               // path (or path + query) -> { status, body, type }: an exact server reply (overrides routes); { stream, end } streams that chat reply, with `end` added to its last event
     ...(opts.fakes || {}),
   };
   const counts = {};
@@ -271,12 +271,12 @@ export function installFakes(window, opts) {
     arrayBuffer: async () => (body instanceof ArrayBuffer ? body : new ArrayBuffer(0)),
     blob: async () => new window.Blob([body instanceof ArrayBuffer ? new Uint8Array(body) : ""], { type }),
   });
-  const chatStream = (text, signal) => {
+  const chatStream = (text, signal, end = {}) => {
     const enc = new TextEncoder();
     const third = Math.ceil(text.length / 3);
     const events = [0, 1, 2].map(i => text.slice(i * third, (i + 1) * third)).filter(Boolean)
       .map(v => `data: ${JSON.stringify({ t: "d", v })}\n\n`);
-    events.push(`data: ${JSON.stringify({ t: "z", v: text, u: { input_tokens: 10, output_tokens: 5 } })}\n\n`);
+    events.push(`data: ${JSON.stringify({ t: "z", v: text, u: { input_tokens: 10, output_tokens: 5 }, ...end })}\n\n`);
     let i = 0;
     const r = respond(200, "", "text/event-stream");
     r.body = {
@@ -310,6 +310,7 @@ export function installFakes(window, opts) {
       }
       const later = (fn) => clock.setTimeout(fn, cfg.latencyMs[path] ?? 200);
       const custom = cfg.responses[path + url.search] || cfg.responses[path];
+      if (custom?.stream) return later(() => res(chatStream(custom.stream, signal, custom.end)));
       if (custom) return later(() => res(respond(custom.status, custom.body, custom.type)));
       if (mode === "hang") return;
       if (mode === "error") return later(() => rej(new TypeError("Failed to fetch")));

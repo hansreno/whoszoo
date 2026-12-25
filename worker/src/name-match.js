@@ -273,3 +273,75 @@ export function formatNameHints(candidates) {
   const lines = candidates.map((c) => `- "${c.heard}" → ${c.name}${c.tier === "archive" ? " (archived)" : ""} — ${HOW_TEXT[c.how] || HOW_TEXT.similar}`);
   return `NAME MATCHES FOR THIS MESSAGE (found by the app in people record headings — a lookup aid, not facts; treat each name below as found and follow the NAME MATCHING rule):\n${lines.join("\n")}`;
 }
+
+// ---- Save hint (v1.9.24) ----
+//
+// Asked to save a quote, Haiku asked who said it and then ignored how the
+// existing quotes record was laid out, though the static prompt covers both.
+// So the app finds the record that fits and puts its latest entry beside the
+// message. Dynamic block only, like the name hints above.
+const SAVE_WORDS = /(?<![\p{L}\p{M}])(?:save|add|keep|store|record|note|log|jot|write down|guarda\p{L}*|añad\p{L}*|agrega\p{L}*|anota\p{L}*|apunta\p{L}*|enregistre\p{L}*|ajoute\p{L}*|garde\p{L}*|sauvegarde\p{L}*|सहेज[\p{L}\p{M}]*|जोड़[\p{L}\p{M}]*|सेव|लिख[\p{L}\p{M}]*)(?![\p{L}\p{M}])/iu;
+// Saves that have their own rules (a person's contact details, photos,
+// mnemonics, reminders), and messages that only mention saving.
+const NOT_A_NOTE = /\b(?:do not|don['’]?t|never|remember|remind|reminder|mnemonic|photos?|pictures?|images?|phone|number|e-?mail|address|birthday|loop|to-?do)\b|^\s*(?:do|does|did|what|when|where|who|whose|which|why|how|is|are|was|were)\b/i;
+const HEADING_FILLER = new Set(("favorite favourite favorites favourites note list record collection entry thing stuff some more this that these those with from about into your mine save " +
+  "store keep remember another please fragment reflection loop").split(" "));
+const headingWords = (text) => new Set((String(text).toLowerCase().match(/[\p{L}\p{M}]{4,}/gu) || [])
+  .map((w) => w.replace(/s$/, "")).filter((w) => !HEADING_FILLER.has(w)));
+const plainText = (m) => typeof m.content === "string" ? m.content
+  : Array.isArray(m.content) ? m.content.filter((b) => b && b.type === "text").map((b) => b.text || "").join("\n") : "";
+// What was asked, without the text to be saved: up to the first quote mark, colon or blank line.
+const askedFor = (text) => text.trim().slice(0, 300).split(/["“«:]|\n\s*\n/)[0];
+
+function latestEntry(body) {
+  const lines = body.map((l) => l.trimEnd());
+  let at = -1;
+  lines.forEach((l, i) => { if (/^\s*###\s/.test(l)) at = i; });
+  const entry = (at >= 0 ? lines.slice(at) : lines.filter((l) => l.trim() && !/^\s*[-–]\s+Tags:/i.test(l)).slice(-4));
+  return { headed: at >= 0, text: entry.join("\n").trim().split("\n").slice(0, 12).join("\n").slice(0, 500) };
+}
+
+/** @returns the hint, or "" unless a note is being saved that belongs in fragments or reflections. */
+export function buildSaveHint(messages, files) {
+  const list = (messages || []).filter(Boolean);
+  let message = list[list.length - 1];
+  if (!message || message.role !== "user") return "";
+  if (!SAVE_WORDS.test(askedFor(plainText(message)))) {
+    // The short answer to Claude's own question about a save ("It's from me").
+    const answer = plainText(message);
+    const question = list[list.length - 2];
+    const before = list[list.length - 3];
+    if (!question || !before || before.role !== "user" || answer.length > 200 || answer.includes("?") || !plainText(question).includes("?")) return "";
+    message = before;
+  }
+  const text = plainText(message);
+  const asked = askedFor(text);
+  if (!SAVE_WORDS.test(asked) || NOT_A_NOTE.test(asked)) return "";
+  if (Array.isArray(message.content) && message.content.some((b) => b && b.type !== "text")) return "";
+  const titles = (name) => (files || []).filter((f) => f.name === name)
+    .flatMap((f) => String(f.content || "").match(/^##[ \t]+.*$/gm) || []);
+  const people = headingWords(titles("people.md").join(" "));
+  const want = new Set([...headingWords(asked)].filter((w) => !people.has(w)));
+  // A to-do list by that name comes first: loops have their own rules.
+  if (titles("loops.md").some((t) => [...headingWords(t)].some((w) => want.has(w)))) return "";
+  const found = [];
+  for (const f of files || []) {
+    if (f.name !== "fragments.md" && f.name !== "reflections.md") continue;
+    for (const part of String(f.content || "").replace(/\r\n/g, "\n").split(/^##[ \t]+/m).slice(1)) {
+      const [title, ...body] = part.split("\n");
+      const score = [...headingWords(title)].filter((w) => want.has(w)).length;
+      if (score) found.push({ file: f.name, title: title.trim(), body, score });
+    }
+  }
+  const givenText = asked.length < text.trim().length;
+  if (!found.length && !givenText) return "";
+  found.sort((a, b) => b.score - a.score);
+  let hint = "SAVE REQUEST: if you are being asked to save something, end THIS reply with the <memory-write> block. Ask nothing first (not who said it, not where it is from), except which person is meant or whether to reopen a closed loop. Do not write \"Saved\": the app asks for confirmation.";
+  for (const r of found.slice(0, 2)) {
+    const e = latestEntry(r.body);
+    hint += `\n\nIf it belongs in the existing record "${r.title}" in ${r.file}, use patchMemoryFile on that record with ` +
+      (e.headed ? `{"op":"append-lines","subsection":"<short title for the new entry>","lines":[...]}` : `{"op":"append-lines","lines":[...]}`) +
+      ` and build the new entry with the same kinds of lines as its latest one, in the same order. Write a detail you were not given the way this record writes an unknown one, or leave it out. Its latest entry:\n${e.text}`;
+  }
+  return hint;
+}

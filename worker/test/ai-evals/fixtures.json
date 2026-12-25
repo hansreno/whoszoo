@@ -174,5 +174,30 @@
         "vault"
       ]
     }
+  },
+  {
+    "id": "open-001-quote-saved-word-for-word",
+    "input": "save this quote for me: \"It is not really that far, not when you think about it, and I have been thinking about it.\" Grandpa Joe",
+    "expect": {
+      "hasMemoryWrite": true,
+      "matches": [
+        "fragments\\.md",
+        "It is not really that far, not when you think about it, and I have been thinking about it\\."
+      ]
+    }
+  },
+  {
+    "id": "open-002-cruise-log-keeps-its-headings",
+    "input": "save my cruise log as a fragment called Alaska Cruise.\n### Juneau\nWe saw nine whales and it rained the whole time.\n### Skagway\nTook the old train up the pass, sat on the left side.",
+    "expect": {
+      "hasMemoryWrite": true,
+      "matches": [
+        "fragments\\.md",
+        "### Juneau",
+        "### Skagway",
+        "We saw nine whales and it rained the whole time",
+        "sat on the left side"
+      ]
+    }
   }
 ]

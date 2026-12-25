@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.23
-const APP_VERSION = "1.9.23";
+// WhosZoo — Frontend App v1.9.24
+const APP_VERSION = "1.9.24";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -1966,6 +1966,7 @@ async function consumeChatStream(res, thinkingEl) {
   let usage = {};
   let streamError = null;
   let aborted = false;
+  let cut = false; // the reply hit the length limit
 
   try {
     while (true) {
@@ -2015,6 +2016,7 @@ async function consumeChatStream(res, thinkingEl) {
         } else if (ev.t === "z") {
           fullText = ev.v;
           usage = ev.u || {};
+          cut = !!ev.cut;
         } else if (ev.t === "e") {
           streamError = ev.v || "Stream error";
         }
@@ -2033,7 +2035,7 @@ async function consumeChatStream(res, thinkingEl) {
   // #2: t:"e" events also leave partial bubble — clean up here too
   if (streamError && replyEl) { replyEl.remove(); replyEl = null; }
 
-  return { fullText, usage, replyEl, error: streamError, aborted };
+  return { fullText, usage, replyEl, error: streamError, aborted, cut };
 }
 
 async function sendMessage(text, brief = false, silent = false) {
@@ -3724,7 +3726,7 @@ async function sendMessage(text, brief = false, silent = false) {
           return;
         }
         _streamedReplyEl = sr.replyEl;
-        data = { ok: true, message: sr.fullText, usage: sr.usage };
+        data = { ok: true, message: sr.fullText, usage: sr.usage, cut: sr.cut };
         break;
       }
       data = await res.json();
@@ -3777,6 +3779,8 @@ async function sendMessage(text, brief = false, silent = false) {
       }
     }
 
+    // Cut off mid-block: drop the unfinished block so its raw text never shows.
+    if (data.cut) data.message = dropUnfinishedBlock(data.message);
     const { text: replyText, writeProposals, disambiguation, compactRequest, sources } = parseResponse(data.message);
     let replyEl = _streamedReplyEl || null;
     if (replyText && !replyEl) {
@@ -3796,6 +3800,11 @@ async function sendMessage(text, brief = false, silent = false) {
     }
     if (replyText) messages.push({ role: "assistant", content: replyText });
     if (replyEl && replyText) appendPhotoChips(replyEl, replyText);
+
+    if (data.cut) {
+      appendMessage("system", t("error.reply-cut"));
+      if (convMode) showToast(t("error.reply-cut"));
+    }
 
     if (_journalFinishPending) {
       _journalFinishPending = false;
@@ -4056,6 +4065,11 @@ function extractEnvelopeWrite(raw) {
 }
 
 // ---- Parse Claude response ----
+function dropUnfinishedBlock(raw) {
+  const open = raw.match(/<(memory[-_]write|sources|disambiguation|compact-request)>(?![\s\S]*<\/\1>)/);
+  return (open ? raw.slice(0, open.index) : raw).replace(/<[a-z_-]*$/i, "").trimEnd();
+}
+
 function parseResponse(raw) {
   let text = raw;
   let writeProposals = [];
@@ -4126,6 +4140,16 @@ function parseResponse(raw) {
       const parsed = JSON.parse(sourcesMatch[1].trim());
       if (Array.isArray(parsed)) sources = parsed;
     } catch {}
+  }
+
+  // Left-overs around a save: envelope tags, a stray code fence, and "Saved."
+  // (nothing is saved until the user confirms).
+  if (writeProposals.length > 0) {
+    text = text
+      .replace(/<\/?(?:function_calls?|tool_calls?|invoke|parameter)\b[^>\n]*>?/gi, "")
+      .replace(/^[ \t]*```\w*[ \t]*$/gm, "")
+      .replace(/^[ \t]*(?:saved|done|all set)[.!]*[ \t]*$/gim, "")
+      .replace(/\n{3,}/g, "\n\n").trim();
   }
 
   return { text, writeProposals, disambiguation, compactRequest, sources };
@@ -5141,7 +5165,7 @@ function showPreview(proposal) {
         lbl.textContent = `→ ${op.subsection || "Timeline"}`;
         content = `– **${op.date || ""}**: ${op.text || ""}`;
       } else if (kind === "append-lines") {
-        lbl.textContent = `→ ${op.subsection || ""}`;
+        lbl.textContent = `→ ${op.subsection || section}`;
         content = (op.lines || []).join("\n");
       } else if (kind === "replace-subsection") {
         lbl.textContent = `→ ${op.subsection || ""} (replace)`;
@@ -5198,7 +5222,7 @@ function renderProposalText(proposal) {
       if (kind === "append-bullet") {
         lines.push(`+ ${op.subsection || "Timeline"}: ${op.date || ""}: ${clean(op.text)}`);
       } else if (kind === "append-lines") {
-        lines.push(`+ ${op.subsection || ""}:`);
+        lines.push(`+ ${op.subsection || proposal.section || ""}:`);
         lines.push(...(op.lines || []).map(clean));
       } else if (kind === "replace-subsection") {
         lines.push(`↻ [${op.subsection || op.oldText || ""}]`);
@@ -5249,7 +5273,7 @@ function collectEdits(proposal) {
         if (m) { op.date = m[1].trim(); op.text = m[2].trim(); }
         else op.text = val.trim();
       } else if (kind === "append-lines") {
-        op.lines = val.split("\n").filter(Boolean);
+        op.lines = val.trimEnd().split("\n"); // blank lines between paragraphs stay
       } else if (kind === "replace-subsection") {
         op.text = val;
       } else if (kind === "replace-bullet") {

@@ -372,12 +372,12 @@ test("detectFormatViolations accepts both reflections forms (dated and timestamp
     "body",
     "## 2026-04-16 – Hike",    // Form B — titled
     "body",
-    "## broken header",        // FAIL: neither form
+    "## 2026-4-17 broken date", // FAIL: starts like a date but is not one
     "body",
   ].join("\n");
   const findings = detectFormatViolations("reflections.md", md);
   assert.equal(findings.length, 1);
-  assert.equal(findings[0].section, "broken header");
+  assert.equal(findings[0].section, "2026-4-17 broken date");
 });
 
 test("detectFormatViolations does NOT accept timestamped form for loops", () => {

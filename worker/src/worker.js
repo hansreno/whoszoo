@@ -6,13 +6,13 @@ import {
   detectPhotoIssues,
 } from "./audit-detectors.js";
 import { buildStaticPrompt, buildDynamicPrompt } from "./system-prompt.js";
-import { findNameCandidates, peopleHeadings, formatNameHints } from "./name-match.js";
+import { findNameCandidates, peopleHeadings, formatNameHints, buildSaveHint } from "./name-match.js";
 
 // WhosWhoZoo Worker
 // Reads/writes memory files from Cloudflare KV.
 // Calls Claude API server-side for chat.
 
-const WORKER_VERSION = "1.9.23";
+const WORKER_VERSION = "1.9.24";
 
 const MEMORY_FILES = ["people.md", "reflections.md", "fragments.md", "loops.md"];
 const ARCHIVE_FILES = ["archive_people.md", "archive_reflections.md", "archive_fragments.md", "archive_loops.md"];
@@ -2011,6 +2011,7 @@ ${fileContext}`;
 
 RULES:
 - Flag records with verbosity score 6 or higher
+- Do not flag records that are mostly quotations, poems, lyrics, scripture, recipes, instructions, travel logs, collections or lists: they are kept as written on purpose
 - verbosityScore: 1-10 (10 = extremely verbose)
 - tokenSavings: rough % reduction estimate if compacted
 
@@ -2053,67 +2054,14 @@ ${fileContext}`;
           if (span) { found = { name: fileObj.name, content: lines.slice(span.iHeader, span.iEnd).join("\n") }; break; }
         }
         if (!found) return json({ ok: false, error: `Section not found: ${targetSection}` }, 404, { ...cors, ...nocache });
-        const isJournalSection = found.name === "reflections.md";
-
-        // Extract subsection headers for mandatory checklist
-        const sectionLines = found.content.replace(/\r\n/g, "\n").split("\n");
-        const h3headers = sectionLines.filter(l => /^###\s+/.test(l)).map(l => l.trim());
-        const subsectionChecklist = h3headers.length > 0
-          ? `\nMANDATORY SUBSECTIONS — your output MUST include ALL ${h3headers.length} of these ### headers in the same order:\n${h3headers.map((h, i) => `${i + 1}. ${h}`).join("\n")}\nCount your output's ### headers before responding. If any are missing, add them back.`
-          : "";
-
-        const levelInstructions = {
-          normal: `COMPACTION LEVEL: NORMAL — Prose tightening only. Zero structural changes.
-- Shorten verbose prose; remove filler words and restated context
-- Do NOT merge subsections, collapse timeline entries, or drop any bullet lines
-- Do NOT drop any facts, dates, names, or details — zero data loss
-- Target: 15-25% reduction`,
-          medium: `COMPACTION LEVEL: MEDIUM — Moderate restructuring.
-- Tighten prose AND consolidate redundant content
-- For accumulated dated entries: keep the 4 most recent verbatim, collapse older entries into ### Prior History (one bullet per key outcome)
-- Drop routine filler and status that has since changed
-- Preserve all significant facts, decisions, names, and dates
-- Target: 30-50% reduction`,
-          high: `COMPACTION LEVEL: HIGH — Aggressive compression. ⚠ REVIEW EVERY LINE BEFORE SAVING.
-- Strip to essential facts only — one bullet per major event or decision
-- Collapse all history into a single ### Prior History block
-- Cut prose entirely where bullets suffice
-- Keep names, key dates, roles, and relationship context — nothing else
-- Target: 60-75% reduction`,
-        };
-
-        const previewPrompt = `Produce a compact rewrite of this memory record. Output ONLY content from the input — never add, invent, or import content from other records.
-
-${levelInstructions[level] || levelInstructions.normal}
-${subsectionChecklist}
-${isJournalSection ? "\nJOURNAL ENTRY: This is a personal journal entry. Preserve the authentic voice, emotional tone, and personal details — tighten wordiness and remove filler but do NOT flatten the writing into dry bullet points." : ""}
-RULES:
-- First line MUST be the exact ## header: ## ${targetSection}
-- Keep the – metadata field format (– Field: Value)
-- Do NOT compact or alter checkbox task lines (– [ ] or – [x] bullets) — they are state data, not prose
-- Never drop or alter "– Photo:" lines — they link sections to stored images.
-- Every fact, date, name, and relationship in the input must appear in the output
-
-Return ONLY this XML format — raw text inside the tag, no escaping:
-
-<compact-candidate file="${found.name}" sectionTitle="${targetSection}" verbosityScore="8" tokenSavings="30" level="${level}">
-## ${targetSection}
-[compacted content here]
-</compact-candidate>
-
-If no compaction possible: <compact-candidates-empty/>
-
-verbosityScore: 1-10 | tokenSavings: rough % estimate
-
-Input record:
-${found.content}`;
+        const previewPrompt = buildCompactPreviewPrompt({ file: found.name, section: targetSection, content: found.content, level });
 
         const anthropicKey = await resolveApiKey(env, "ANTHROPIC_API_KEY");
         if (!anthropicKey) return json({ ok: false, error: "ANTHROPIC_API_KEY not configured" }, 500, { ...cors, ...nocache });
         const claudeRes2 = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST",
           headers: { "x-api-key": anthropicKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-          body: JSON.stringify({ model: "claude-haiku-4-5-20251001", max_tokens: 2000, system: "You are analyzing a user's private personal memory files. Return only the XML output requested. Do not reproduce or import content from other records.", messages: [{ role: "user", content: previewPrompt }] }),
+          body: JSON.stringify({ model: "claude-haiku-4-5-20251001", max_tokens: 8192, system: "You are analyzing a user's private personal memory files. Return only the XML output requested. Do not reproduce or import content from other records.", messages: [{ role: "user", content: previewPrompt }] }),
         });
         if (!claudeRes2.ok) { const e = await claudeRes2.text(); let m = "Preview generation failed"; try { m = JSON.parse(e)?.error?.message || m; } catch {} return json({ ok: false, error: m }, 502, { ...cors, ...nocache }); }
         const claudeData2 = await claudeRes2.json();
@@ -2784,7 +2732,7 @@ Return a JSON array ordered by relevance (most directly used first), max 6 items
         // Images are excluded from the char count — base64 encodes a 3MB JPEG as
         // ~4M chars which would falsely read as ~1M tokens. Claude's actual vision
         // cost for a typical photo is ~2000 tokens, so we use that as a fixed substitute.
-        const MAX_INPUT_TOKENS = 176000; // 200K Claude window - max_tokens(4K) - prompt template (~10K) - headroom
+        const MAX_INPUT_TOKENS = 176000; // 200K Claude window - max_tokens(8K) - prompt template (~10K) - headroom
         const IMAGE_TOKEN_ESTIMATE = 1700; // tokens per attached image — API downsamples to ≤1568px, real cost ~1600 tokens
         let messagesChars = 0;
         for (const msg of (body.messages || [])) {
@@ -2845,7 +2793,9 @@ Return a JSON array ordered by relevance (most directly used first), max 6 items
           ];
           nameHints = formatNameHints(findNameCandidates(lastUser ? lastUser.content : "", people, { notes: memoryContext }));
         } catch { nameHints = ""; }
-        const dynamicPrompt = buildDynamicPrompt({ today, yesterday, brief, nameHints });
+        let saveHint = "";
+        try { saveHint = buildSaveHint(body.messages, files); } catch { saveHint = ""; }
+        const dynamicPrompt = buildDynamicPrompt({ today, yesterday, brief, nameHints, saveHint });
 
         const MODEL_MAP = {
           haiku: "claude-haiku-4-5-20251001",
@@ -2868,7 +2818,7 @@ Return a JSON array ordered by relevance (most directly used first), max 6 items
         let claudeRes = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST",
           headers: chatHeaders,
-          body: JSON.stringify({ model, max_tokens: 4096, stream: true, system: chatSystem, messages: body.messages }),
+          body: JSON.stringify({ model, max_tokens: 8192, stream: true, system: chatSystem, messages: body.messages }),
         });
 
         if (!claudeRes.ok) {
@@ -2885,7 +2835,7 @@ Return a JSON array ordered by relevance (most directly used first), max 6 items
             claudeRes = await fetch("https://api.anthropic.com/v1/messages", {
               method: "POST",
               headers: chatHeaders,
-              body: JSON.stringify({ model, max_tokens: 4096, stream: true, system: chatSystem, messages: body.messages }),
+              body: JSON.stringify({ model, max_tokens: 8192, stream: true, system: chatSystem, messages: body.messages }),
             });
             if (!claudeRes.ok) {
               return json({ ok: false, error: `Claude API error: ${await claudeRes.text()}` }, 502, { ...cors, ...nocache });
@@ -2900,6 +2850,7 @@ Return a JSON array ordered by relevance (most directly used first), max 6 items
         const enc = new TextEncoder();
         let fullText = "";
         let streamUsage = {};
+        let cutOff = false; // the reply hit max_tokens: a save block in it may be incomplete
 
         // Shared flag — whichever of start() or cancel() fires first tracks the cost;
         // the other skips. Prevents double-logging when Stop/lock fires mid-stream.
@@ -2932,6 +2883,7 @@ Return a JSON array ordered by relevance (most directly used first), max 6 items
                     streamUsage.cache_read_input_tokens = ev.message.usage.cache_read_input_tokens ?? 0;
                   } else if (ev.type === "message_delta" && ev.usage) {
                     streamUsage.output_tokens = ev.usage.output_tokens ?? 0;
+                    if (ev.delta?.stop_reason === "max_tokens") cutOff = true;
                   } else if (ev.type === "error") {
                     // Anthropic mid-stream error (e.g. overloaded_error) — forward to client
                     controller.enqueue(enc.encode(`data: ${JSON.stringify({ t: "e", v: ev.error?.message || "Anthropic stream error" })}\n\n`));
@@ -2940,7 +2892,7 @@ Return a JSON array ordered by relevance (most directly used first), max 6 items
                 }
               }
               if (!costTracked) { costTracked = true; ctx.waitUntil(trackCost(env, utcDate, modelKey, streamUsage)); }
-              controller.enqueue(enc.encode(`data: ${JSON.stringify({ t: "z", v: fullText, u: streamUsage })}\n\n`));
+              controller.enqueue(enc.encode(`data: ${JSON.stringify({ t: "z", v: fullText, u: streamUsage, ...(cutOff ? { cut: true } : {}) })}\n\n`));
             } catch (err) {
               if (!costTracked) { costTracked = true; ctx.waitUntil(trackCost(env, utcDate, modelKey, streamUsage)); }
               try { controller.enqueue(enc.encode(`data: ${JSON.stringify({ t: "e", v: String(err?.message || "stream error") })}\n\n`)); } catch {}
@@ -3296,7 +3248,7 @@ export function findSectionSpan(lines, section, occurrenceIndex) {
 
 // ---- Patch ----
 
-async function patchMemoryFile(env, body) {
+export async function patchMemoryFile(env, body) {
   const filename = String(body.filename || "").trim();
   const section = String(body.section || "").trim();
   const dryRun = body.dryRun === true;
@@ -3361,14 +3313,21 @@ async function patchMemoryFile(env, body) {
       const linesToAdd = Array.isArray(rawLines)
         ? rawLines.map(String)
         : (typeof rawLines === "string" && rawLines.trim() ? [rawLines.trim()] : []);
-      if (!label || !linesToAdd.length) { results.push({ op: kind, ok: false, error: "subsection and lines required" }); continue; }
+      // Fragments and reflections are free-form: with no subsection, the lines go into the
+      // body itself (above the first ### heading, if there is one).
+      const flat = !label && /(^|_)(fragments|reflections)\.md$/.test(filename);
+      if ((!label && !flat) || !linesToAdd.length) { results.push({ op: kind, ok: false, error: "subsection and lines required" }); continue; }
       const segs = splitH3Segments(block);
+      if (flat) {
+        segs._pre = appendLinesTo(segs._pre, linesToAdd);
+        rebuildBlock(block, segs);
+        results.push({ op: kind, ok: true, added: linesToAdd.length });
+        continue;
+      }
       const want = normKey(label);
       let found = segs.find(s => s.norm === want);
       if (!found) { found = { title: label, norm: want, lines: [`### ${label}`] }; segs.push(found); }
-      const bodySet = new Set(found.lines.slice(1));
-      for (const ln of linesToAdd) bodySet.add(ln);
-      found.lines = [found.lines[0], ...Array.from(bodySet)];
+      found.lines = appendLinesTo(found.lines, linesToAdd);
       rebuildBlock(block, segs);
       results.push({ op: kind, ok: true, added: linesToAdd.length });
       continue;
@@ -3478,9 +3437,105 @@ async function patchMemoryFile(env, body) {
   };
 }
 
+// The /analyzeCompact preview prompt for one record.
+export function buildCompactPreviewPrompt({ file, section, content, level }) {
+  const isJournalSection = file === "reflections.md";
+  // Extract subsection headers for mandatory checklist
+  const sectionLines = content.replace(/\r\n/g, "\n").split("\n");
+  const h3headers = sectionLines.filter(l => /^###\s+/.test(l)).map(l => l.trim());
+  const subsectionChecklist = h3headers.length > 0
+    ? `\nMANDATORY SUBSECTIONS — your output MUST include ALL ${h3headers.length} of these ### headers in the same order:\n${h3headers.map((h, i) => `${i + 1}. ${h}`).join("\n")}\nCount your output's ### headers before responding. If any are missing, add them back.`
+    : "";
+
+  const levelInstructions = {
+    normal: `COMPACTION LEVEL: NORMAL — Prose tightening only. Zero structural changes.
+- Shorten verbose prose; remove filler words and restated context
+- Do NOT merge subsections, collapse timeline entries, or drop any bullet lines
+- Do NOT drop any facts, dates, names, or details — zero data loss
+- Target: 15-25% reduction`,
+    medium: `COMPACTION LEVEL: MEDIUM — Moderate restructuring.
+- Tighten prose AND consolidate redundant content
+- For accumulated dated entries: keep the 4 most recent verbatim, collapse older entries into ### Prior History (one bullet per key outcome)
+- Drop routine filler and status that has since changed
+- Preserve all significant facts, decisions, names, and dates
+- Target: 30-50% reduction`,
+    high: `COMPACTION LEVEL: HIGH — Aggressive compression. ⚠ REVIEW EVERY LINE BEFORE SAVING.
+- Strip to essential facts only — one bullet per major event or decision
+- Collapse all history into a single ### Prior History block
+- Cut prose entirely where bullets suffice
+- Keep names, key dates, roles, and relationship context — nothing else
+- Target: 60-75% reduction`,
+  };
+
+  return `Produce a compact rewrite of this memory record. Output ONLY content from the input — never add, invent, or import content from other records.
+
+${levelInstructions[level] || levelInstructions.normal}
+${subsectionChecklist}
+${isJournalSection ? "\nJOURNAL ENTRY: This is a personal journal entry. Preserve the authentic voice, emotional tone, and personal details — tighten wordiness and remove filler but do NOT flatten the writing into dry bullet points." : ""}
+KEPT TEXT: Quotations, sayings, poems, lyrics, scripture, recipes and step-by-step instructions are kept word for word, with who said it. This applies at every compaction level and outranks the reduction target. If the record is mostly text like that, return it unchanged. Travel logs, collections and lists keep every entry, date, place and heading: only filler wording may go.
+RULES:
+- First line MUST be the exact ## header: ## ${section}
+- Keep the – metadata field format (– Field: Value)
+- Do NOT compact or alter checkbox task lines (– [ ] or – [x] bullets) — they are state data, not prose
+- Never drop or alter "– Photo:" lines — they link sections to stored images.
+- Every fact, date, name, and relationship in the input must appear in the output
+
+Return ONLY this XML format — raw text inside the tag, no escaping:
+
+<compact-candidate file="${file}" sectionTitle="${section}" verbosityScore="8" tokenSavings="30" level="${level}">
+## ${section}
+[compacted content here]
+</compact-candidate>
+
+If no compaction possible: <compact-candidates-empty/>
+
+verbosityScore: 1-10 | tokenSavings: rough % estimate
+
+Input record:
+${content}`;
+}
+
 // ---- Insert Section ----
 
-async function insertSection(env, body) {
+// Adds the body of a section to one that already exists. Nothing already
+// there is changed; lines that only repeat it are left out.
+function mergeSectionBody(block, incoming) {
+  const isTags = (l) => /^\s*[-–]\s+Tags:/i.test(l);
+  const into = (existing, added) => {
+    const old = existing.filter((l) => l.trim() && !isTags(l) && !/^\s*###/.test(l));
+    const resent = old.length > 0 && old.every((l) => added.includes(l));
+    let fresh = resent ? added.filter((l) => !l.trim() || !existing.includes(l)) : added;
+    while (fresh.length && !fresh[0].trim()) fresh = fresh.slice(1);
+    while (fresh.length && !fresh[fresh.length - 1].trim()) fresh = fresh.slice(0, -1);
+    if (!fresh.length) return existing;
+    // Entries set apart by a blank line stay that way.
+    const spaced = existing.some((l, i) => !l.trim() && i > 0 && old.includes(existing[i - 1]) && existing.slice(i).some((x) => x.trim()));
+    return appendLinesTo(existing, spaced ? ["", ...fresh] : fresh);
+  };
+  const segs = splitH3Segments(block);
+  const add = splitH3Segments(incoming);
+  const hasTags = splitH3Segments(block)._pre.some(isTags);
+  segs._pre = into(segs._pre, add._pre.filter((l) => !(hasTags && isTags(l))));
+  // New tags join the existing Tags line, so the added text stays findable.
+  const tagsAt = segs._pre.findIndex(isTags);
+  const newTags = add._pre.find(isTags);
+  if (hasTags && tagsAt >= 0 && newTags) {
+    const list = (l) => l.replace(/^[^:]*:/, "").split(",").map((x) => x.trim()).filter(Boolean);
+    const have = list(segs._pre[tagsAt]);
+    const extra = list(newTags).filter((x) => !have.some((h) => h.toLowerCase() === x.toLowerCase()));
+    if (extra.length) segs._pre[tagsAt] = segs._pre[tagsAt].trimEnd().replace(/,$/, "") + (have.length ? ", " : " ") + extra.join(", ");
+  }
+  for (const seg of add) {
+    const found = segs.find((s) => s.norm === seg.norm);
+    if (found) found.lines = into(found.lines, seg.lines.slice(1));
+    else segs.push(seg);
+  }
+  const gap = block.length > 0 && !block[block.length - 1].trim();
+  rebuildBlock(block, segs);
+  if (gap && block[block.length - 1].trim()) block.push("");
+}
+
+export async function insertSection(env, body) {
   const filename = String(body.filename || "").trim();
   const ifExists = String(body.ifExists || "error").toLowerCase();
   const prevHash = String(body.previousHash || "").trim();
@@ -3507,7 +3562,7 @@ async function insertSection(env, body) {
   const sectionTitle = firstLine.replace(/^#+\s*(?:👤\s*)?/, "").trim();
   const wantNorm = normKey(sectionTitle);
   const hasSameH2 = lines.some(ln => {
-    const m = String(ln || "").match(/^\s*#{1,2}\s*(?:👤\s*)?(.+?)\s*$/);
+    const m = String(ln || "").match(/^\s*#{1,2}(?!#)\s*(?:👤\s*)?(.+?)\s*$/);
     return m && normKey(m[1]) === wantNorm;
   });
 
@@ -3541,6 +3596,14 @@ async function insertSection(env, body) {
           const existingBlock = lines.slice(existingSpan.iHeader + 1, existingSpan.iEnd);
           const isClosed = existingBlock.some(l => /^[–-]\s+Status:\s*(closed|resolved)/i.test(String(l || "")));
           if (isClosed) return { ok: false, error: "exists_closed", existingSection: firstLine };
+          // A fragment or reflection by that name is a collection to add to
+          // (a quotes list, a trip), not a clash.
+          if (/(^|_)(fragments|reflections)\.md$/.test(filename)) {
+            mergeSectionBody(existingBlock, sectionRaw.trimEnd().split("\n").slice(1));
+            const merged = [...lines.slice(0, existingSpan.iHeader + 1), ...existingBlock, ...lines.slice(existingSpan.iEnd)].join("\n");
+            if (merged !== fileText) await writeFile(env, filename, merged);
+            return { ok: true, merged: true, added: firstLine, newHash: await sha256Hex(merged) };
+          }
         }
       }
       return { ok: false, error: `Section already exists: ${firstLine}` };
@@ -3563,7 +3626,7 @@ async function insertSection(env, body) {
     const verifyLines = verifyText.split("\n");
     let count = 0;
     for (const ln of verifyLines) {
-      const m = String(ln || "").match(/^\s*#{1,2}\s*(?:👤\s*)?(.+?)\s*$/);
+      const m = String(ln || "").match(/^\s*#{1,2}(?!#)\s*(?:👤\s*)?(.+?)\s*$/);
       if (m && normKey(m[1]) === wantNorm) count++;
     }
     if (count > 1) {
@@ -3686,6 +3749,22 @@ function levenshtein(a, b) {
 }
 
 // ---- H3 segment helpers ----
+
+// Adds lines to the end of a block, leaving everything already there alone
+// (a poem may repeat a line; paragraphs need their blank lines). A fact bullet
+// that is already listed is not added again; other text is added whole, unless
+// all of it is there already.
+export function appendLinesTo(existing, added) {
+  const isBullet = (l) => /^\s*[-–•*]\s/.test(l);
+  const text = added.filter((l) => l.trim());
+  const have = new Set(existing);
+  const fresh = text.every(isBullet) || text.every((l) => have.has(l)) ? added.filter((l) => !l.trim() || !have.has(l)) : added;
+  if (!fresh.some((l) => l.trim())) return existing;
+  const out = [...existing];
+  let blanks = 0;
+  while (out.length && !out[out.length - 1].trim()) { out.pop(); blanks++; }
+  return [...out, ...fresh, ...Array(blanks).fill("")];
+}
 
 function splitH3Segments(block) {
   const segs = [];

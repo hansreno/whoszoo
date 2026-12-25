@@ -255,6 +255,7 @@ const LOCALES = {
     "error.busy": "Claude is busy right now. Try again in a moment.",
     "error.cap": "You've reached today's spend limit. You can raise it in Settings.",
     "error.memory-full": "Your memory is too big to send in one go. Turn 📦 Archive off, or move older records to the vault with /deep-review.",
+    "error.reply-cut": "That answer was too long and got cut off. If you were saving something long, send it in two or three parts.",
     "error.session-ended": "Your session ended — unlock to continue.",
     "error.generic": "Something went wrong — your message wasn't sent.",
     "error.btn-retry": "Try again",
@@ -1159,6 +1160,7 @@ const LOCALES = {
     "error.busy": "Claude está ocupado ahora mismo. Inténtalo de nuevo en un momento.", // needs-review
     "error.cap": "Has alcanzado el límite de gasto de hoy. Puedes subirlo en Configuración.", // needs-review
     "error.memory-full": "Tu memoria es demasiado grande para enviarla de una vez. Desactiva 📦 Archivo o mueve registros antiguos a la bóveda con /deep-review.", // needs-review
+    "error.reply-cut": "Esa respuesta era demasiado larga y se cortó. Si estabas guardando algo largo, envíalo en dos o tres partes.", // needs-review
     "error.session-ended": "Tu sesión terminó — desbloquea para continuar.", // needs-review
     "error.generic": "Algo salió mal — tu mensaje no se envió.", // needs-review
     "error.btn-retry": "Reintentar", // needs-review
@@ -2063,6 +2065,7 @@ const LOCALES = {
     "error.busy": "Claude est occupé pour le moment. Réessayez dans un instant.", // needs-review
     "error.cap": "Vous avez atteint la limite de dépenses du jour. Vous pouvez l'augmenter dans les Paramètres.", // needs-review
     "error.memory-full": "Votre mémoire est trop volumineuse pour être envoyée d'un coup. Désactivez 📦 Archive ou déplacez les anciens enregistrements vers le coffre-fort avec /deep-review.", // needs-review
+    "error.reply-cut": "Cette réponse était trop longue et a été coupée. Si vous enregistriez un long texte, envoyez-le en deux ou trois parties.", // needs-review
     "error.session-ended": "Votre session a pris fin — déverrouillez pour continuer.", // needs-review
     "error.generic": "Un problème est survenu — votre message n'a pas été envoyé.", // needs-review
     "error.btn-retry": "Réessayer", // needs-review
@@ -2967,6 +2970,7 @@ const LOCALES = {
     "error.busy": "Claude अभी व्यस्त है। थोड़ी देर में फिर से कोशिश करें।", // needs-review
     "error.cap": "आज की खर्च सीमा पूरी हो गई है। आप इसे सेटिंग्स में बढ़ा सकते हैं।", // needs-review
     "error.memory-full": "आपकी मेमोरी एक बार में भेजने के लिए बहुत बड़ी है। 📦 आर्काइव बंद करें, या /deep-review से पुराने रिकॉर्ड तिजोरी में भेजें।", // needs-review
+    "error.reply-cut": "वह जवाब बहुत लंबा था और बीच में कट गया। अगर आप कुछ लंबा सहेज रहे थे, तो उसे दो या तीन हिस्सों में भेजें।", // needs-review
     "error.session-ended": "आपका सत्र समाप्त हो गया — जारी रखने के लिए अनलॉक करें।", // needs-review
     "error.generic": "कुछ गलत हो गया — आपका संदेश नहीं भेजा गया।", // needs-review
     "error.btn-retry": "फिर से कोशिश करें", // needs-review

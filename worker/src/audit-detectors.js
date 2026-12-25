@@ -80,7 +80,10 @@ function fileFamily(file) {
 
 const DATED_HEADER_RE       = /^\d{4}-\d{2}-\d{2}\s+[—–-]\s+\S/;
 const TIMESTAMPED_HEADER_RE = /^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}(\s+[—–-]\s+\S.*)?$/; // reflections: YYYY-MM-DD HH:MM with optional em/en/hyphen dash + title
-const PERSON_HEADER_RE      = /^\p{Lu}[\p{L}'`.-]*(?:\s+\p{Lu}[\p{L}'`.-]*){0,2}$/u;
+// A person's heading can be any name: any number of words, any script, with a
+// note in brackets. Only what can't be a name is flagged: a date, no letters at
+// all, or all lower case in a script that has capitals.
+const isPersonHeader = (h) => !/^\d/.test(h) && /\p{L}/u.test(h) && (!/\p{Ll}/u.test(h) || /\p{Lu}/u.test(h));
 
 // Returns findings of shape:
 //   { file, section, lineNumber, expected }
@@ -96,10 +99,12 @@ export function detectFormatViolations(file, md) {
     let valid;
     let expected;
     if (family === "person") {
-      valid = PERSON_HEADER_RE.test(sec.header);
-      expected = "First Last";
+      valid = isPersonHeader(sec.header);
+      expected = "a name";
     } else if (family === "reflection") {
-      valid = DATED_HEADER_RE.test(sec.header) || TIMESTAMPED_HEADER_RE.test(sec.header);
+      // A title with no date is fine (a travel journal by trip name); a heading
+      // that starts like a date has to be a proper one.
+      valid = !/^\d{4}-\d/.test(sec.header) || DATED_HEADER_RE.test(sec.header) || TIMESTAMPED_HEADER_RE.test(sec.header);
       expected = "YYYY-MM-DD — Title  OR  YYYY-MM-DD HH:MM  OR  YYYY-MM-DD HH:MM — Title";
     } else {
       valid = DATED_HEADER_RE.test(sec.header);
