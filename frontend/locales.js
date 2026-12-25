@@ -492,6 +492,7 @@ const LOCALES = {
     "everyday.welcome-starter-2": "Add a fragment: [something quick to remember]",
     "everyday.welcome-starter-3": "What do I know about [Name]?",
     "everyday.preview-new": "NEW RECORD → {file}",
+    "everyday.preview-add": "ADD TO → {file} › {section}",
     "everyday.preview-reopen": "REOPEN LOOP → {file}",
     "everyday.preview-update": "UPDATE → {file} › {section}",
     "everyday.preview-photo": "ADD PHOTO → {name}",
@@ -902,6 +903,8 @@ const LOCALES = {
     "notes.ask-start": "About {title}:",
     "notes.empty": "Nothing here yet.",
     "notes.no-match": "Nothing matches that.",
+    "notes.archived": "Archived",
+    "notes.archive-off": "Archived notes aren't included. To add them, turn on 📦 Archive in the chat.",
     "notes.closed": "Closed",
     "notes.due": "Due {date}",
     "notes.due-today": "Due today",
@@ -1411,6 +1414,7 @@ const LOCALES = {
     "everyday.welcome-starter-2": "Agrega un fragmento: [algo breve que recordar]", // needs-review
     "everyday.welcome-starter-3": "¿Qué sé de [Nombre]?", // needs-review
     "everyday.preview-new": "NUEVO REGISTRO → {file}", // needs-review
+    "everyday.preview-add": "AÑADIR A → {file} › {section}", // needs-review
     "everyday.preview-reopen": "REABRIR TAREA → {file}", // needs-review
     "everyday.preview-update": "ACTUALIZAR → {file} › {section}", // needs-review
     "everyday.preview-photo": "AGREGAR FOTO → {name}", // needs-review
@@ -1821,6 +1825,8 @@ const LOCALES = {
     "notes.ask-start": "Sobre {title}:", // needs-review
     "notes.empty": "Todavía no hay nada aquí.", // needs-review
     "notes.no-match": "No hay coincidencias.", // needs-review
+    "notes.archived": "Archivada", // needs-review
+    "notes.archive-off": "Las notas archivadas no están incluidas. Para añadirlas, activa 📦 Archivo en el chat.", // needs-review
     "notes.closed": "Cerradas", // needs-review
     "notes.due": "Vence el {date}", // needs-review
     "notes.due-today": "Vence hoy", // needs-review
@@ -2330,6 +2336,7 @@ const LOCALES = {
     "everyday.welcome-starter-2": "Ajoutez un fragment : [quelque chose de rapide à retenir]", // needs-review
     "everyday.welcome-starter-3": "Qu'est-ce que je sais sur [Nom] ?", // needs-review
     "everyday.preview-new": "NOUVEL ENREGISTREMENT → {file}", // needs-review
+    "everyday.preview-add": "AJOUTER À → {file} › {section}", // needs-review
     "everyday.preview-reopen": "ROUVRIR LA BOUCLE → {file}", // needs-review
     "everyday.preview-update": "MISE À JOUR → {file} › {section}", // needs-review
     "everyday.preview-photo": "AJOUTER UNE PHOTO → {name}", // needs-review
@@ -2740,6 +2747,8 @@ const LOCALES = {
     "notes.ask-start": "À propos de {title} :", // needs-review
     "notes.empty": "Rien ici pour l'instant.", // needs-review
     "notes.no-match": "Aucun résultat.", // needs-review
+    "notes.archived": "Archivée", // needs-review
+    "notes.archive-off": "Les notes archivées ne sont pas incluses. Pour les ajouter, activez 📦 Archive dans le chat.", // needs-review
     "notes.closed": "Fermées", // needs-review
     "notes.due": "Échéance : {date}", // needs-review
     "notes.due-today": "À faire aujourd'hui", // needs-review
@@ -3249,6 +3258,7 @@ const LOCALES = {
     "everyday.welcome-starter-2": "एक फ़्रैगमेंट जोड़ें: [याद रखने लायक कोई छोटी बात]", // needs-review
     "everyday.welcome-starter-3": "मैं [नाम] के बारे में क्या जानता/जानती हूँ?", // needs-review
     "everyday.preview-new": "नया रिकॉर्ड → {file}", // needs-review
+    "everyday.preview-add": "इसमें जोड़ें → {file} › {section}", // needs-review
     "everyday.preview-reopen": "काम फिर से खोलें → {file}", // needs-review
     "everyday.preview-update": "अपडेट → {file} › {section}", // needs-review
     "everyday.preview-photo": "फ़ोटो जोड़ें → {name}", // needs-review
@@ -3659,6 +3669,8 @@ const LOCALES = {
     "notes.ask-start": "{title} के बारे में:", // needs-review
     "notes.empty": "यहाँ अभी कुछ नहीं है।", // needs-review
     "notes.no-match": "कुछ नहीं मिला।", // needs-review
+    "notes.archived": "आर्काइव किया हुआ", // needs-review
+    "notes.archive-off": "आर्काइव किए गए नोट्स शामिल नहीं हैं। उन्हें जोड़ने के लिए चैट में 📦 आर्काइव चालू करें।", // needs-review
     "notes.closed": "बंद", // needs-review
     "notes.due": "{date} तक करना है", // needs-review
     "notes.due-today": "आज करना है", // needs-review

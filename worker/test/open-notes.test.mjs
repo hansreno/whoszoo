@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import worker, { insertSection, appendLinesTo, patchMemoryFile, buildCompactPreviewPrompt } from "../src/worker.js";
+import worker, { insertSection, appendLinesTo, patchMemoryFile, buildCompactPreviewPrompt, normKey } from "../src/worker.js";
 import { buildSaveHint } from "../src/name-match.js";
 import { buildStaticPrompt, buildDynamicPrompt } from "../src/system-prompt.js";
 import { detectFormatViolations } from "../src/audit-detectors.js";
@@ -309,4 +309,137 @@ test("tags are kept when only an entry inside the record has its own", async () 
   const { text } = await insert("## Trip\n### Juneau\n– Tags: whales\n", "## Trip\n– Tags: alaska\nCabin 812");
   assert.match(text, /– Tags: alaska/);
   assert.match(text, /### Juneau\n– Tags: whales/);
+});
+
+// The save window said NEW RECORD even when the text was about to be added to
+// a record that already exists.
+const saveApp = async (file, text, lang = "en") => {
+  const app = await loadVoiceApp({ device: "desktop", inputMode: "auto", storage: { whoszoo_welcomed: "1", whoszoo_lang: lang }, fakes: { responses: {
+    [`/getMemoryFile?filename=${file}`]: { status: 200, body: text, type: "text/plain" },
+    "/insertSection": { status: 200, body: { ok: true, merged: true } },
+  } } });
+  app.propose = async (section, extra = {}) => {
+    app.w.__p = { action: "insertSection", filename: file, section, ...extra };
+    app.w.eval("pendingWrite = window.__p; showPreview(pendingWrite)");
+    await app.advance(500);
+  };
+  app.heading = () => app.w.document.querySelector(".preview-title");
+  return app;
+};
+
+test("the save window says ADD TO, with the record's own title, when it already exists", async () => {
+  const app = await saveApp("fragments.md", QUOTES);
+  try {
+    await app.propose('## favorite quotes\n"Keep going."');
+    assert.equal(app.heading().textContent, "ADD TO → fragments.md › Favorite Quotes");
+    assert.ok(app.heading().classList.contains("preview-title-update"));
+    await app.propose("## Garden\nTomatoes");
+    assert.equal(app.heading().textContent, "NEW RECORD → fragments.md");
+    assert.ok(app.heading().classList.contains("preview-title-new"));
+  } finally { app.close(); }
+});
+
+test("changing the title in the save window changes what it says", async () => {
+  const app = await saveApp("fragments.md", QUOTES);
+  try {
+    await app.propose('## Favorite Quotes\n"Keep going."');
+    const ta = app.w.document.querySelector("#preview-content textarea");
+    const type = (v) => { ta.value = v; ta.dispatchEvent(new app.w.Event("input", { bubbles: true })); };
+    type('## Work Quotes\n"Keep going."');
+    assert.equal(app.heading().textContent, "NEW RECORD → fragments.md");
+    type('## Wifi\nx');
+    assert.equal(app.heading().textContent, "ADD TO → fragments.md › Wifi");
+  } finally { app.close(); }
+});
+
+test("a slow check of one save never relabels the next one", async () => {
+  const app = await saveApp("fragments.md", QUOTES);
+  try {
+    app.w.eval(`showPreview({ action: "insertSection", filename: "fragments.md", section: "## Favorite Quotes\\nx" });
+      showPreview({ action: "patchMemoryFile", filename: "loops.md", section: "Fence", ops: [] })`);
+    await app.advance(500);
+    assert.equal(app.heading().textContent, "UPDATE → loops.md › Fence");
+  } finally { app.close(); }
+});
+
+test("a finished loop says it will be reopened; a person of the same name is not an add", async () => {
+  const loops = await saveApp("loops.md", "## 2026-01-01 – Fence\n– Status: Closed\n\n## 2026-01-02 – Gate\n– Status: Open\n");
+  try {
+    await loops.propose("## 2026-01-01 – Fence\n– [ ] paint");
+    assert.equal(loops.heading().textContent, "REOPEN LOOP → loops.md");
+    await loops.propose("## 2026-01-02 – Gate\n– [ ] paint");
+    assert.equal(loops.heading().textContent, "NEW RECORD → loops.md");
+  } finally { loops.close(); }
+  const people = await saveApp("people.md", "## Ann Lee\nLikes tea\n");
+  try {
+    await people.propose("## Ann Lee\nLikes coffee");
+    assert.equal(people.heading().textContent, "NEW RECORD → people.md");
+  } finally { people.close(); }
+});
+
+test("a save that joined a record spelled a little differently is confirmed as saved", async () => {
+  const app = await saveApp("fragments.md", QUOTES);
+  try {
+    await app.propose('## favorite quotes\n"Keep going."');
+    await app.click("preview-confirm");
+    await app.advance(1500);
+    const shown = app.w.document.getElementById("messages").textContent;
+    assert.match(shown, /Saved confirmed/);
+    assert.doesNotMatch(shown, /not yet visible/);
+  } finally { app.close(); }
+});
+
+test("a new Hindi note is its own record, and joins only a record of the same name", async () => {
+  const md = "## मेरे उद्धरण\nपहला\n";
+  const a = await insert(md, "## वाईफ़ाई\nपासवर्ड");
+  assert.ok(a.res.ok && !a.res.merged, JSON.stringify(a.res));
+  assert.equal(a.text, "## मेरे उद्धरण\nपहला\n\n## वाईफ़ाई\nपासवर्ड\n");
+  const b = await insert(md, "## मेरे उद्धरण\nदूसरा");
+  assert.equal(b.text.trimEnd(), "## मेरे उद्धरण\nपहला\nदूसरा");
+});
+
+test("lines for one Hindi heading inside a record do not land under another", async () => {
+  const { text } = await patch({ "fragments.md": "## Trip\n### दिल्ली\nकिला\n" }, "fragments.md", "Trip", [{ op: "append-lines", subsection: "आगरा", lines: ["ताज"] }]);
+  assert.equal(text.trimEnd(), "## Trip\n### दिल्ली\nकिला\n\n### आगरा\nताज");
+});
+
+test("the app folds titles exactly as the worker does", async () => {
+  const app = await loadVoiceApp({ device: "desktop", inputMode: "auto", storage: { whoszoo_welcomed: "1" } });
+  try {
+    for (const s of ["Dana-Lee", "Élodie Marsh", "मेरे उद्धरण", "वाईफ़ाई", "김민수", "がき", "❤️ Quotes", "???", "🎵", "  ", "Øystein", "a_b 2"]) {
+      app.w.__s = s;
+      assert.equal(app.w.eval("titleKey(window.__s)"), normKey(s), s);
+    }
+    app.w.__s = "किताब";
+    assert.ok(app.w.eval('validateCompactEdit("## दूसरा नाम\\nbody", window.__s, "")'), "a changed Hindi title is noticed");
+    assert.equal(app.w.eval('validateCompactEdit("## किताब\\nbody", window.__s, "")'), null);
+  } finally { app.close(); }
+});
+
+test("the save window tells Hindi titles apart", async () => {
+  const app = await saveApp("fragments.md", "## मेरे उद्धरण\nपहला\n");
+  try {
+    await app.propose("## वाईफ़ाई\nपासवर्ड");
+    assert.equal(app.heading().textContent, "NEW RECORD → fragments.md");
+    await app.propose("## मेरे उद्धरण\nदूसरा");
+    assert.equal(app.heading().textContent, "ADD TO → fragments.md › मेरे उद्धरण");
+  } finally { app.close(); }
+});
+
+test("a person saved in two scripts is not saved twice; a note is not merged on half a title", async () => {
+  const a = await insert("## Ravi (रवि)\nLikes tea\n", "## Ravi\nLikes coffee", "people.md");
+  assert.equal(a.res.ok, false);
+  assert.match(a.res.error, /already exists/);
+  const b = await insert("## Trip दिल्ली\nFort\n", "## Trip\nPacking list");
+  assert.ok(b.res.ok && !b.res.merged, JSON.stringify(b.res));
+  assert.equal(b.text, "## Trip दिल्ली\nFort\n\n## Trip\nPacking list\n");
+});
+
+test("only a loop can be reopened: any other existing record is never written twice", async () => {
+  for (const [file, md, section] of [["people.md", "## Ravi (रवि)\nLikes tea\n", "## Ravi\nCoffee"], ["people.md", "## Ann Lee\nLikes tea\n", "## Ann Lee\nCoffee"]]) {
+    const m = memory({ [file]: md });
+    const res = await insertSection(m.env, { filename: file, section, ifExists: "reopen" });
+    assert.equal(res.ok, false);
+    assert.equal(m.store.get(file), md);
+  }
 });

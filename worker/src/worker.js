@@ -12,7 +12,7 @@ import { findNameCandidates, peopleHeadings, formatNameHints, buildSaveHint } fr
 // Reads/writes memory files from Cloudflare KV.
 // Calls Claude API server-side for chat.
 
-const WORKER_VERSION = "1.9.25";
+const WORKER_VERSION = "1.9.26";
 
 const MEMORY_FILES = ["people.md", "reflections.md", "fragments.md", "loops.md"];
 const ARCHIVE_FILES = ["archive_people.md", "archive_reflections.md", "archive_fragments.md", "archive_loops.md"];
@@ -1062,7 +1062,7 @@ export default {
             occByFileSection[occKey] = (occByFileSection[occKey] || 0) + 1;
             if (terms.every(t => termMatches(t, titleNorm))) {
               titleResults.push(entry);
-            } else if (!titleOnly && terms.every(t => sectionLines.join(" ").toLowerCase().includes(t))) {
+            } else if (!titleOnly && terms.every(t => sectionLines.join(" ").toLowerCase().normalize("NFC").includes(t))) {
               contentResults.push(entry);
             }
             i = j;
@@ -3009,12 +3009,28 @@ export async function sha256Hex(str) {
 
 // ---- Section finding ----
 
+// Letters, vowel signs and digits of every script are kept: with a-z only,
+// all Hindi titles folded to "" and matched each other. Accents and emoji
+// (with their invisible modifiers) are ignored. A title of nothing but
+// symbols stays as it is, so it matches only itself.
+// frontend/app.js titleKey() must fold exactly the same way.
 export function normKey(s) {
-  return String(s || "")
-    .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^\w\s]/g, "")
+  const raw = String(s || "");
+  // Plain titles take a short cut: this runs once per record, on 10 ms of CPU.
+  const key = /^[\x00-\x7f]*$/.test(raw) ? raw.replace(/[^\w\s]/g, "").replace(/\s+/g, " ").trim().toLowerCase() : raw
+    .normalize("NFKD").replace(/[\u0300-\u036f\u20d0-\u20ff\ufe00-\ufe0f]/g, "")
+    .replace(/[^\p{L}\p{M}\p{N}_\s]/gu, "")
     .replace(/\s+/g, " ")
-    .trim().toLowerCase();
+    .trim().toLowerCase().normalize("NFC");
+  return key || raw.trim();
+}
+
+// "Ravi" and "Ravi (रवि)" name the same record: one title is the Latin part of
+// the other. Only a fallback, for when no title matches in full.
+function sameLatinPart(a, b) {
+  const latin = (s) => normKey(String(s || "").normalize("NFKD").replace(/[^\x00-\x7f]/g, ""));
+  const la = latin(a);
+  return /[a-z]/.test(la) && la === latin(b) && (normKey(a) === la || normKey(b) === la);
 }
 
 // Edit distance for fuzzy name matching (handles phillip/philip, jon/john, etc.)
@@ -3204,7 +3220,11 @@ export function findSectionSpan(lines, section, occurrenceIndex) {
     if (!m) continue;
     if (normKey(m[2]) === want) headers.push({ idx: i, level: m[1].length, rawTitle: m[2] });
   }
-  if (!headers.length) return null;
+  if (!headers.length) {
+    const near = h2Headings(lines).filter(h => sameLatinPart(h.title, section));
+    if (near.length !== 1) return null;
+    headers.push({ idx: near[0].idx, level: near[0].level, rawTitle: near[0].title });
+  }
 
   const nextEnd = (start) => {
     for (let j = start + 1; j < lines.length; j++) {
@@ -3537,7 +3557,8 @@ function mergeSectionBody(block, incoming) {
 
 export async function insertSection(env, body) {
   const filename = String(body.filename || "").trim();
-  const ifExists = String(body.ifExists || "error").toLowerCase();
+  const asked = String(body.ifExists || "error").toLowerCase();
+  const ifExists = asked === "reopen" && filename !== "loops.md" ? "error" : asked; // only loops reopen
   const prevHash = String(body.previousHash || "").trim();
   let sectionRaw = String(body.section || "").replace(/\r\n/g, "\n").replace(/^\uFEFF/, "");
   const _wasQuoted = sectionRaw.startsWith('"') && sectionRaw.endsWith('"');
@@ -3563,7 +3584,8 @@ export async function insertSection(env, body) {
   const wantNorm = normKey(sectionTitle);
   const hasSameH2 = lines.some(ln => {
     const m = String(ln || "").match(/^\s*#{1,2}(?!#)\s*(?:👤\s*)?(.+?)\s*$/);
-    return m && normKey(m[1]) === wantNorm;
+    // Never a second copy of a person; a note is only added to on its full title.
+    return m && (normKey(m[1]) === wantNorm || (/(^|_)people\.md$/.test(filename) && sameLatinPart(m[1], sectionTitle)));
   });
 
   if (hasSameH2) {

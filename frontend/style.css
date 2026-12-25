@@ -2851,7 +2851,7 @@ mark { background: rgba(245, 158, 11, 0.28); color: inherit; border-radius: 2px;
 }
 .notes-tags [aria-pressed="true"] { background: var(--accent-dim); color: #fff; }
 .notes-list { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
-.notes-message { color: var(--text-dim); text-align: center; padding: 32px 8px 16px; }
+.notes-message { white-space: pre-line; color: var(--text-dim); text-align: center; padding: 32px 8px 16px; }
 .note-group { font-size: 14px; font-weight: 600; color: var(--text-dim); padding: 12px 2px 8px; }
 .note-row {
   display: flex;
@@ -2885,6 +2885,7 @@ mark { background: rgba(245, 158, 11, 0.28); color: inherit; border-radius: 2px;
 .note-date, .note-status { font-size: 13px; color: var(--text-dim); }
 .note-status { color: #7eb0ff; }
 .note-late { color: var(--amber); }
+.note-archived { font-size: 13px; color: var(--text-dim); }
 .note-closed .note-title { color: var(--text-dim); font-weight: 500; }
 .note-face {
   flex: none;

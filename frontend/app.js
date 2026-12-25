@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.25
-const APP_VERSION = "1.9.25";
+// WhosZoo — Frontend App v1.9.26
+const APP_VERSION = "1.9.26";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -1667,7 +1667,7 @@ settingsBtn.addEventListener("click", () => {
 
 // ---- My notes (v1.9.25) ----
 // Everything saved, in four tabs with one search. Reads the four active files
-// as they are: no Claude call, and no record needs any particular layout.
+// (and, with 📦 on, their archives) as they are: no Claude call, and no record needs any particular layout.
 // Dates, tags, photos and tasks are used when a record has them.
 const NOTE_FILES = [["people.md", "tidy.group-people"], ["fragments.md", "tidy.group-fragments"], ["loops.md", "tidy.group-loops"], ["reflections.md", "tidy.group-reflections"]];
 const NOTE_TAG_LIMIT = 12;
@@ -1689,7 +1689,7 @@ const notesOpen = () => !notesView.classList.contains("hidden");
 const foldText = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 // Same folding as the worker's normKey(): it finds records by this, so notes
 // whose titles fold alike must be told apart by their place in the file.
-const titleKey = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w\s]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+const titleKey = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f\u20d0-\u20ff\ufe00-\ufe0f]/g, "").replace(/[^\p{L}\p{M}\p{N}_\s]/gu, "").replace(/\s+/g, " ").trim().toLowerCase().normalize("NFC") || s.trim();
 const todayISO = () => new Date().toLocaleDateString("en-CA");
 
 function parseNotes(file, text) {
@@ -1736,7 +1736,7 @@ function sortNotes(file, notes) {
   if (file === "people.md") return [...notes].sort((a, b) => a.name.localeCompare(b.name, _savedLang));
   const newest = [...notes].reverse(); // records are added at the end of the file
   if (file === "reflections.md") return newest.sort((a, b) => b.date.localeCompare(a.date));
-  if (file === "loops.md") return newest.sort((a, b) => a.closed - b.closed || (a.due || "9").localeCompare(b.due || "9"));
+  if (file === "loops.md") return newest.sort((a, b) => a.closed - b.closed || !!a.archived - !!b.archived || (a.due || "9").localeCompare(b.due || "9"));
   return newest;
 }
 
@@ -1801,6 +1801,7 @@ function noteRow(n) {
     add("note-date", n.date ? noteDate(n.date) : "");
     add("note-text", n.body.filter((l) => l.trim()).slice(0, 8).map(plainLine).join("\n"));
   }
+  if (n.archived) add("note-archived", "📦 " + t("notes.archived"));
   row.appendChild(main);
   row.addEventListener("click", () => openNote(n));
   return row;
@@ -1880,7 +1881,7 @@ function renderNotes() {
       if (hits.length) out.push(notesGroup(t(key)), ...hits.map(noteRow));
     }
     if (out.length) notesList.replaceChildren(...out);
-    else notesMessage(t("notes.no-match"));
+    else notesMessage(t("notes.no-match") + (archiveMode ? "" : "\n" + t("notes.archive-off")));
     return;
   }
   const notes = sortNotes(_notesTab, _notes[_notesTab]);
@@ -1906,6 +1907,7 @@ function openNote(n) {
     d.textContent = text;
     parts.push(d);
   };
+  if (n.archived) line("note-archived", "📦 " + t("notes.archived"));
   line("note-date", n.date ? noteDate(n.date) : "");
   line("note-status", n.closed ? t("notes.closed") : noteStatus(n));
   if (n.photos.length) {
@@ -1967,11 +1969,18 @@ async function loadNotes() {
   if (!_notes) notesMessage(t("tidy.loading"));
   try {
     const loaded = {};
-    await Promise.all(NOTE_FILES.map(async ([file]) => {
-      const res = await api(`/getMemoryFile?filename=${file}`, "GET");
+    // `file` says what kind of note it is; `path` is the file it is kept in.
+    const read = async (file, archived) => {
+      const path = (archived ? "archive_" : "") + file;
+      const res = await api(`/getMemoryFile?filename=${path}`, "GET");
       if (res.status === 401) throw codedError("session_ended", "401 Unauthorized");
       if (!res.ok && res.status !== 404) throw new Error(`HTTP ${res.status}`);
-      loaded[file] = res.ok ? parseNotes(file, await res.text()) : [];
+      return res.ok ? parseNotes(file, await res.text()).map((n) => Object.assign(n, { path, archived })) : [];
+    };
+    const withArchive = archiveMode > 0;
+    await Promise.all(NOTE_FILES.map(async ([file]) => {
+      // Archived ones first: lists run from the end, so active notes come on top.
+      loaded[file] = (await Promise.all([withArchive ? read(file, true) : [], read(file, false)])).flat();
     }));
     if (token !== _notesToken) return;
     _notes = loaded;
@@ -1979,7 +1988,7 @@ async function loadNotes() {
     renderNotes();
     notesList.scrollTop = at;
     if (!_notesCurrent) return;
-    const same = _notes[_notesCurrent.file].find((n) => n.title === _notesCurrent.title && n.nth === _notesCurrent.nth);
+    const same = _notes[_notesCurrent.file].find((n) => n.path === _notesCurrent.path && n.title === _notesCurrent.title && n.nth === _notesCurrent.nth);
     if (same) openNote(same);
     else closeNote();
   } catch (err) {
@@ -2033,10 +2042,10 @@ document.getElementById("notes-edit").addEventListener("click", async () => {
   try {
     // Fetched fresh, so the save-time conflict check compares like with like.
     const nth = n.repeated ? `&occurrenceIndex=${n.nth}` : "";
-    const res = await api(`/getMemoryFile?filename=${n.file}&section=${encodeURIComponent(n.title)}${nth}`, "GET");
+    const res = await api(`/getMemoryFile?filename=${n.path}&section=${encodeURIComponent(n.title)}${nth}`, "GET");
     if (!res.ok) { showToast(t("tidy.could-not-load-record")); return; }
     const content = await res.text();
-    if (_notesCurrent === n) showEditModal(n.title, n.file, content, null, n.repeated ? n.nth : null);
+    if (_notesCurrent === n) showEditModal(n.title, n.path, content, null, n.repeated ? n.nth : null);
   } catch (err) { showToast(t("tidy.load-failed", { error: errorText(err) })); }
 });
 document.getElementById("notes-ask").addEventListener("click", () => {
@@ -5520,30 +5529,56 @@ function renderWithLinks(el, rawText) {
 }
 
 // ---- Preview Panel ----
+let _previewShown = null; // the save now on screen, so a slow check can't relabel the next one
+
+const previewCount = () => writeQueueTotal > 1 ? `  ·  ${t("everyday.preview-count", { i: writeQueueTotal - writeQueue.length, n: writeQueueTotal })}` : "";
+const headingOf = (section) => section.trim().split("\n")[0].replace(/^#+\s*(?:👤\s*)?/, "").trim();
+
+// Says what saving a new section will really do. Mirrors insertSection() in
+// the worker: an existing fragment or reflection is added to, and a finished
+// loop is reopened. `records` is empty until the file has been read.
+function labelInsert(proposal, section, records) {
+  const file = proposal.filename || "";
+  const key = titleKey(headingOf(section));
+  const same = key && records.find((n) => titleKey(n.title) === key);
+  const adds = same && (proposal.ifExists || "error") === "error" && /(^|_)(fragments|reflections)\.md$/.test(file);
+  const reopens = proposal.ifExists === "reopen" || (same && same.closed);
+  const titleEl = document.querySelector(".preview-title");
+  titleEl.textContent = (adds ? t("everyday.preview-add", { file, section: same.title })
+    : t(reopens ? "everyday.preview-reopen" : "everyday.preview-new", { file })) + previewCount();
+  titleEl.className = "preview-title " + (adds ? "preview-title-update" : "preview-title-new");
+}
+
 function showPreview(proposal) {
   // Capture the file hash NOW (at show time) so the conflict guard covers the
   // window between Claude reading memory and the user tapping Save — not just
   // the milliseconds before the POST fires.
   // addPhoto proposals target an image filename, not a memory file — skip the fetch.
   if (proposal.action !== "addPhoto") {
-    proposal._hashPromise = (async () => {
+    const fileText = (async () => {
       try {
         const r = await api(`/getMemoryFile?filename=${encodeURIComponent(proposal.filename || "")}`, "GET");
-        if (r.ok) return await _sha256Hex(await r.text());
+        if (r.ok) return await r.text();
       } catch {}
       return null;
     })();
+    proposal._hashPromise = fileText.then((text) => (text === null ? null : _sha256Hex(text))).catch(() => null);
+    if (proposal.action === "insertSection") fileText.then((text) => {
+      if (text === null || _previewShown !== proposal) return;
+      const records = parseNotes(proposal.filename || "", text);
+      const ta = previewContent.querySelector("textarea");
+      labelInsert(proposal, ta.value, records);
+      ta.addEventListener("input", () => labelInsert(proposal, ta.value, records));
+    }).catch(() => {});
   }
+  _previewShown = proposal;
 
   const titleEl = document.querySelector(".preview-title");
   const file = proposal.filename || "";
   const section = proposal.section || "";
-  const currentIdx = writeQueueTotal - writeQueue.length;
-  const countStr = writeQueueTotal > 1 ? `  ·  ${t("everyday.preview-count", { i: currentIdx, n: writeQueueTotal })}` : "";
+  const countStr = previewCount();
   if (proposal.action === "insertSection") {
-    const isReopen = proposal.ifExists === "reopen";
-    titleEl.textContent = t(isReopen ? "everyday.preview-reopen" : "everyday.preview-new", { file }) + countStr;
-    titleEl.className = "preview-title preview-title-new";
+    labelInsert(proposal, proposal.section || "", []);
   } else {
     titleEl.textContent = t("everyday.preview-update", { file, section }) + countStr;
     titleEl.className = "preview-title preview-title-update";
@@ -5860,7 +5895,9 @@ previewConfirm.addEventListener("click", async () => {
       if (verRes.ok) {
         const verText = await verRes.text();
         const heading = savedSection ? `## ${savedSection}` : null;
-        const verified = !heading || verText.includes(heading);
+        // A save that joined an existing record keeps that record's own spelling.
+        const verified = !heading || verText.includes(heading)
+          || (data.merged && parseNotes(savedFile, verText).some((n) => titleKey(n.title) === titleKey(savedSection)));
         confirmMsg = data.reopened
           ? t("everyday.reopened-updated", { file: pendingWrite.filename, warn: opWarnStr, summary: savedSummary })
           : verified
@@ -6745,9 +6782,8 @@ function validateCompactEdit(compactedText, sectionTitle, beforeText, allowHeade
   const firstLine = compactedText.trim().split("\n")[0];
   if (!/^##\s+\S/.test(firstLine)) return t("tidy.val-first-line", { title: sectionTitle });
   if (!allowHeaderChange) {
-    const norm = s => s.replace(/[^\w\s]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
-    const expectedNorm = norm(sectionTitle);
-    const actualNorm = norm(firstLine.replace(/^##\s+/, ""));
+    const expectedNorm = titleKey(sectionTitle);
+    const actualNorm = titleKey(firstLine.replace(/^##\s+/, ""));
     if (!actualNorm.includes(expectedNorm) && !expectedNorm.includes(actualNorm)) {
       return t("tidy.val-header-changed", { title: sectionTitle });
     }

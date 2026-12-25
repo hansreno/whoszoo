@@ -592,3 +592,37 @@ test("ElevenLabs voices fall back to the matching Aura-1 voice", () => {
   assert.equal(VOICE.elevenlabsFallback.brittney, "asteria");
   assert.equal(VOICE.elevenlabsFallback.callum, "orion");
 });
+
+// Until v1.9.26 every letter outside a-z was dropped, so all Hindi titles
+// folded to "" and a new note was added to an unrelated record.
+test("normKey tells titles in any script apart", () => {
+  const titles = ["मेरे उद्धरण", "वाईफ़ाई", "किताब", "कताब", "王伟", "李娜", "김민수", "Привет", "مرحبا", "がき", "かき"];
+  assert.equal(new Set(titles.map(normKey)).size, titles.length);
+  assert.ok(titles.every((x) => normKey(x)));
+  assert.equal(normKey("वाईफ़ाई"), normKey("वाईफ\u093cाई".normalize("NFD")));
+  assert.equal(normKey("김민수".normalize("NFD")), "김민수");
+  assert.equal(normKey("ПРИВЕТ!"), "привет");
+});
+
+test("normKey still ignores emoji, and keeps symbol-only titles apart", () => {
+  assert.equal(normKey("❤️ Quotes"), "quotes");
+  assert.equal(normKey("1️⃣ First"), "1 first");
+  assert.notEqual(normKey("???"), normKey("🎵"));
+  assert.ok(normKey("🎵"));
+});
+
+test("a Hindi record is found by its own title only", () => {
+  const lines = "## मेरे उद्धरण\nपहला\n## वाईफ़ाई\nपासवर्ड".split("\n");
+  assert.deepEqual(findSectionSpan(lines, "वाईफ़ाई"), { iHeader: 2, iEnd: 4 });
+  assert.equal(findSectionSpan(lines.slice(0, 2), "वाईफ़ाई"), null);
+});
+
+test("a title written in two scripts is still found by its Latin part, when only one fits", () => {
+  const span = (text, name) => findSectionSpan(text.split("\n"), name)?.iHeader ?? null;
+  assert.equal(span("## Ana\nx\n## Ravi (रवि)\ny", "Ravi"), 2);
+  assert.equal(span("## Ravi\ny", "Ravi (रवि)"), 0);
+  assert.equal(span("## Ravi (रवि)\nx\n## Ravi\ny", "Ravi"), 2, "the exact title wins");
+  assert.equal(span("## Ravi (रवि)\nx\n## Ravi (राम)\ny", "Ravi"), null, "two fit: no guess");
+  assert.equal(span("## Trip दिल्ली\nx", "Trip आगरा"), null);
+  assert.equal(span("## 2026-06-10 – दिल्ली\nx", "2026-06-10"), null, "a date alone is not a name");
+});

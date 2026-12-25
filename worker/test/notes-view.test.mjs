@@ -189,8 +189,8 @@ test("Edit asks for the right one when titles differ only by case, accents or pu
       await app.advance(100);
       $(app, "notes-back").click();
     }
-    assert.equal(JSON.stringify(app.w.__edit), JSON.stringify([["Jose", 1], ["José", 2], ["Dana Lee", null], ["मीना", 0], ["रवि", 1]]));
-    assert.deepEqual([...app.w.__urls].map((u) => new URL(u, "https://x").searchParams.get("occurrenceIndex")), ["1", "2", null, "0", "1"]);
+    assert.equal(JSON.stringify(app.w.__edit), JSON.stringify([["Jose", 1], ["José", 2], ["Dana Lee", null], ["मीना", null], ["रवि", null]]));
+    assert.deepEqual([...app.w.__urls].map((u) => new URL(u, "https://x").searchParams.get("occurrenceIndex")), ["1", "2", null, null, null]);
   } finally { app.close(); }
 });
 
@@ -296,5 +296,75 @@ test("it speaks the app's language", async () => {
     await openFrom(app, all.es["notes.title"]);
     assert.equal(view(app).querySelector('[role="tab"]').textContent, all.es["tidy.group-people"]);
     assert.equal($(app, "notes-search").placeholder, all.es["notes.search"]);
+  } finally { app.close(); }
+});
+
+// 📦 (Hans, 2026-12-25): with the archive on, archived notes belong here too.
+const ARCHIVED = {
+  ...FILES,
+  "archive_people.md": "## Bo Quill\nOld neighbour\n\n## Terry Weller\nAn older record\n",
+  "archive_fragments.md": "## Old Wifi\nNetwork: Maple\n",
+  "archive_loops.md": `## 2025-01-01 – Old roof\n– Due: ${day(-90)}\n`,
+  "archive_reflections.md": "## 2025-05-05 – Harbour\nFog\n",
+};
+async function bootArchive(mode) {
+  const app = await boot({ files: ARCHIVED });
+  app.w.eval(`archiveMode = ${mode}; window.__paths = []; { const real = api; api = (p, ...r) => { window.__paths.push(p); return real(p, ...r); }; }`);
+  return app;
+}
+
+test("with 📦 off archived notes are not read, and a search that finds nothing says so", async () => {
+  const app = await bootArchive(0);
+  try {
+    await openFrom(app, "My notes");
+    assert.deepEqual(titles(app), ["Ana Winslow", "Élodie Marsh", "Terry Weller"]);
+    assert.ok(!app.w.__paths.some((p) => p.includes("archive")));
+    search(app, "maple");
+    assert.match($(app, "notes-list").textContent, /Nothing matches[\s\S]*Archived notes aren't included[\s\S]*📦/);
+  } finally { app.close(); }
+});
+
+test("with 📦 on archived notes join the tabs and the search, each marked", async () => {
+  const app = await bootArchive(1);
+  try {
+    await openFrom(app, "My notes");
+    assert.deepEqual(titles(app), ["Ana Winslow", "Bo Quill", "Élodie Marsh", "Terry Weller", "Terry Weller"]);
+    const marked = () => [...view(app).querySelectorAll(".note-row")].filter((r) => r.querySelector(".note-archived")).map((r) => r.querySelector(".note-title").textContent);
+    assert.deepEqual(marked(), ["Bo Quill", "Terry Weller"]);
+    assert.equal(view(app).querySelector(".note-archived").textContent, "📦 Archived");
+    tab(app, "Fragments");
+    assert.deepEqual(titles(app), ["Code", "Favorite Quotes", "Wifi", "Old Wifi"]);
+    tab(app, "Loops");
+    assert.deepEqual(titles(app), ["Call Ann", "Fence", "Someday", "Old roof", "Old invoice"]);
+    tab(app, "Reflections");
+    assert.deepEqual(titles(app), ["Walk", "Snow", "Harbour", "Alaska Cruise"]);
+    search(app, "maple");
+    assert.deepEqual(titles(app), ["Old Wifi"]);
+    search(app, "zebra");
+    assert.doesNotMatch($(app, "notes-list").textContent, /aren't included/);
+    assert.ok(!app.w.__paths.some((p) => p.includes("deeparchive")), "the vault stays shut");
+  } finally { app.close(); }
+});
+
+test("Edit opens the archived copy, and a refresh keeps the right one of two open", async () => {
+  const app = await bootArchive(1);
+  try {
+    await openFrom(app, "My notes");
+    app.w.eval("window.__edit = []; showEditModal = (...a) => { window.__edit.push([a[0], a[1], a[2], a[4]]); };");
+    app.w.eval("{ const real = api; api = async (p, ...r) => p.includes('&section=') ? { ok: true, status: 200, text: async () => p } : real(p, ...r); }");
+    const rows = [...view(app).querySelectorAll(".note-row")].filter((r) => r.querySelector(".note-title").textContent === "Terry Weller");
+    for (const [row, file, text] of [[rows.find((r) => r.querySelector(".note-archived")), "archive_people.md", /older record/], [rows.find((r) => !r.querySelector(".note-archived")), "people.md", /Fixes old radios/]]) {
+      row.click();
+      assert.equal(/📦/.test(detail(app).textContent), file.startsWith("archive"));
+      $(app, "notes-edit").click();
+      await app.advance(100);
+      const [title, f, content, nth] = app.w.__edit.pop();
+      assert.deepEqual([title, f, nth], ["Terry Weller", file, null]);
+      assert.ok(content.startsWith(`/getMemoryFile?filename=${file}&section=`), content);
+      app.w.eval("refreshNotes()");
+      await app.advance(1000);
+      assert.match(detail(app).textContent, text);
+      $(app, "notes-back").click();
+    }
   } finally { app.close(); }
 });
