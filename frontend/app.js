@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.24
-const APP_VERSION = "1.9.24";
+// WhosZoo — Frontend App v1.9.25
+const APP_VERSION = "1.9.25";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -132,7 +132,7 @@ if (window.visualViewport) {
   const _onVV = () => {
     const h = window.visualViewport.height + 'px';
     const t = window.visualViewport.offsetTop + 'px';
-    [settingsScreen, loadingScreen, chatScreen].forEach(s => { s.style.height = h; s.style.top = t; });
+    [settingsScreen, loadingScreen, chatScreen, document.getElementById("notes-view")].forEach(s => { s.style.height = h; s.style.top = t; });
     // Cap textarea to 30% of visible viewport so keyboard never pushes it off-screen
     inputEl.style.maxHeight = Math.round(window.visualViewport.height * 0.30) + 'px';
   };
@@ -941,6 +941,7 @@ function offerJournalDraftRestore() {
 function lockApp() {
   session = null;
   closeAppMenu();
+  closeNotes();
   _loginInProgress = false;
   _sessionStarting = false;
   sessionStorage.removeItem(SESSION_KEY);
@@ -1021,6 +1022,15 @@ setInterval(() => {
 history.pushState({ app: "whoszoo" }, "");
 window.addEventListener("popstate", () => {
   if (!session) return; // already logged out — normal back behavior
+  const shown = (el) => !el.classList.contains("hidden");
+  if (shown(photoLightbox) || shown(deleteModal) || shown(editModal) || notesOpen()) { // back closes the top window first
+    if (shown(photoLightbox)) closeLightbox();
+    else if (shown(deleteModal)) closeDeleteModal();
+    else if (!shown(editModal)) notesStepBack();
+    else if (editModalTa.value === (editModalTa.dataset.originalContent || "").replace(/\r\n?/g, "\n")) closeEditModal(); // unsaved typing stays put
+    history.pushState({ app: "whoszoo" }, "");
+    return;
+  }
   if (confirm(t("everyday.signout-confirm"))) {
     lockApp();
     // After lockApp, leave the consumed state alone — a second back-press
@@ -1595,8 +1605,9 @@ copyChatBtn.addEventListener("click", () => {
 });
 
 // ---- ☰ menu ----
-// A short list for people who don't know the / commands. Every item runs the
-// same command a user could type (data-menu-cmd), opens a second list
+// A short list for people who don't know the / commands. An item runs the
+// same command a user could type (data-menu-cmd), opens My notes on a tab
+// (data-menu-notes), opens a second list
 // (data-menu-page), or prepares a command to finish typing (data-menu-prefill).
 function showMenuPage(page) {
   appMenu.querySelectorAll("[data-page]").forEach((el) => el.classList.toggle("hidden", el.dataset.page !== page));
@@ -1624,10 +1635,12 @@ menuBtn.addEventListener("click", () => {
 appMenu.addEventListener("click", (e) => {
   const item = e.target.closest(".menu-item");
   if (!item) return;
-  const { menuCmd, menuPage, menuPrefill } = item.dataset;
+  const { menuCmd, menuPage, menuPrefill, menuNotes } = item.dataset;
   if (menuPage) { showMenuPage(menuPage); return; }
   closeAppMenu();
-  if (menuPrefill) {
+  if (menuNotes) {
+    openNotes(menuNotes);
+  } else if (menuPrefill) {
     if (!inputEl.value.startsWith(menuPrefill)) inputEl.value = menuPrefill + inputEl.value;
     inputEl.focus();
     inputEl.setSelectionRange(inputEl.value.length, inputEl.value.length);
@@ -1650,6 +1663,395 @@ document.addEventListener("keydown", (e) => {
 settingsBtn.addEventListener("click", () => {
   if (session) showSettingsPanel();
   else showSetupScreen(config.url);
+});
+
+// ---- My notes (v1.9.25) ----
+// Everything saved, in four tabs with one search. Reads the four active files
+// as they are: no Claude call, and no record needs any particular layout.
+// Dates, tags, photos and tasks are used when a record has them.
+const NOTE_FILES = [["people.md", "tidy.group-people"], ["fragments.md", "tidy.group-fragments"], ["loops.md", "tidy.group-loops"], ["reflections.md", "tidy.group-reflections"]];
+const NOTE_TAG_LIMIT = 12;
+const notesView = document.getElementById("notes-view");
+const notesSearch = document.getElementById("notes-search");
+const notesTabs = document.getElementById("notes-tabs");
+const notesTags = document.getElementById("notes-tags");
+const notesList = document.getElementById("notes-list");
+const notesBrowse = document.getElementById("notes-browse");
+const notesDetail = document.getElementById("notes-detail");
+const notesBody = document.getElementById("notes-body");
+let _notes = null;        // { file: [note] } once loaded
+let _notesTab = "people.md";
+let _notesTag = "";
+let _notesCurrent = null; // the note whose page is open
+let _notesToken = {};     // a newer load, or closing, makes older ones stale
+
+const notesOpen = () => !notesView.classList.contains("hidden");
+const foldText = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+// Same folding as the worker's normKey(): it finds records by this, so notes
+// whose titles fold alike must be told apart by their place in the file.
+const titleKey = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w\s]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+const todayISO = () => new Date().toLocaleDateString("en-CA");
+
+function parseNotes(file, text) {
+  const notes = [];
+  const seen = new Map();
+  let cur = null, fenced = false;
+  for (const line of text.replace(/\r\n/g, "\n").split("\n")) {
+    if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
+    const h = !fenced && line.match(/^\s*(#{1,2})\s+(?:👤\s*)?(.+?)\s*$/);
+    if (h) {
+      const key = titleKey(h[2]);
+      const nth = seen.get(key) || 0;
+      seen.set(key, nth + 1);
+      cur = null;
+      if (h[1] === "#") continue; // the file's own title, though the worker counts it
+      cur = { file, title: h[2], lines: [], nth };
+      notes.push(cur);
+    } else if (cur) cur.lines.push(line);
+  }
+  for (const n of notes) {
+    const field = (name) => {
+      const l = n.lines.find((x) => new RegExp(`^\\s*[-–]\\s+${name}:`, "i").test(x));
+      return l ? l.slice(l.indexOf(":") + 1).trim() : "";
+    };
+    n.repeated = seen.get(titleKey(n.title)) > 1;
+    n.tags = field("Tags").split(",").map((x) => x.trim()).filter(Boolean);
+    n.photos = n.lines.map((l) => l.match(/^\s*[-–]\s+Photo:\s*(\S.*)$/)).filter(Boolean).map((m) => m[1].trim());
+    n.body = n.lines.filter((l) => !/^\s*[-–]\s+(?:Tags|Photo):/i.test(l) && !/^\s*###\s+Photos\s*$/i.test(l) && !/^\s*---\s*$/.test(l));
+    const dated = file !== "people.md" && n.title.match(/^(\d{4}-\d{2}-\d{2})(?:\s+\d{2}:\d{2})?(?:\s*[-–—]\s*(\S.*))?$/);
+    n.date = dated ? dated[1] : "";
+    n.name = (dated && dated[2]) || n.title;
+    if (file === "loops.md") {
+      n.closed = /^(closed|resolved)$/i.test(field("Status"));
+      n.due = (field("Due").match(/^\d{4}-\d{2}-\d{2}/) || [""])[0];
+      n.tasks = n.lines.filter((l) => /^\s*[-–*]\s*\[[ xX]?\]/.test(l));
+      n.about = field("Description");
+    }
+    n.find = foldText(n.title + "\n" + n.lines.join("\n"));
+  }
+  return notes;
+}
+
+function sortNotes(file, notes) {
+  if (file === "people.md") return [...notes].sort((a, b) => a.name.localeCompare(b.name, _savedLang));
+  const newest = [...notes].reverse(); // records are added at the end of the file
+  if (file === "reflections.md") return newest.sort((a, b) => b.date.localeCompare(a.date));
+  if (file === "loops.md") return newest.sort((a, b) => a.closed - b.closed || (a.due || "9").localeCompare(b.due || "9"));
+  return newest;
+}
+
+function noteDate(iso) {
+  const d = new Date(iso + "T12:00:00");
+  return isNaN(d) ? iso : d.toLocaleDateString(_savedLang === "en" ? "en-US" : _savedLang, { day: "numeric", month: "long", year: "numeric" });
+}
+
+const plainLine = (l) => l.replace(/^\s*#{3,}\s+/, "").replace(/\*\*(.+?)\*\*/g, "$1")
+  .replace(/^(\s*)[-–*]\s*\[ ?\]/, "$1☐").replace(/^(\s*)[-–*]\s*\[[xX]\]/, "$1☑");
+
+function noteStatus(n) {
+  if (n.file !== "loops.md" || n.closed) return "";
+  const today = todayISO();
+  const parts = [];
+  if (n.due) parts.push(n.due === today ? t("notes.due-today") : t(n.due < today ? "notes.overdue" : "notes.due", { date: noteDate(n.due) }));
+  if (n.tasks.length) parts.push(t("notes.tasks-done", { done: n.tasks.filter((l) => /\[[xX]\]/.test(l)).length, total: n.tasks.length }));
+  return parts.join(" · ");
+}
+
+function noteFace(n) {
+  const face = document.createElement("span");
+  face.className = "note-face";
+  face.setAttribute("aria-hidden", "true");
+  face.textContent = n.name.split(/\s+/).slice(0, 2).map((w) => [...w][0]).join("").toUpperCase();
+  if (!n.photos.length) return face;
+  const show = () => fetchPhotoObjectUrl(n.photos[0]).then((url) => {
+    if (!url || !face.isConnected) return;
+    const img = document.createElement("img");
+    img.alt = "";
+    img.onload = () => face.replaceChildren(img);
+    img.src = url;
+  });
+  // Only the photos of rows on screen are fetched.
+  if (typeof IntersectionObserver === "function") {
+    const watch = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { watch.disconnect(); show(); } });
+    watch.observe(face);
+  } else setTimeout(show, 0);
+  return face;
+}
+
+function noteRow(n) {
+  const row = document.createElement("button");
+  row.className = "note-row" + (n.file === "people.md" ? " note-person" : "") + (n.closed ? " note-closed" : "");
+  const main = document.createElement("span");
+  main.className = "note-main";
+  const add = (cls, text) => {
+    if (!text) return;
+    const el = document.createElement("span");
+    el.className = cls;
+    el.textContent = text;
+    main.appendChild(el);
+  };
+  add("note-title", n.name);
+  if (n.file === "people.md") {
+    row.appendChild(noteFace(n));
+    add("note-text note-line", plainLine(n.body.find((l) => l.trim() && !/^\s*#{3,}\s/.test(l) && !/^\s*[-–]\s+Intent:/i.test(l)) || ""));
+  } else if (n.file === "loops.md") {
+    add("note-text note-line", n.about);
+    add("note-status" + (n.due && n.due < todayISO() ? " note-late" : ""), noteStatus(n));
+  } else {
+    add("note-date", n.date ? noteDate(n.date) : "");
+    add("note-text", n.body.filter((l) => l.trim()).slice(0, 8).map(plainLine).join("\n"));
+  }
+  row.appendChild(main);
+  row.addEventListener("click", () => openNote(n));
+  return row;
+}
+
+function notesMessage(text, retry) {
+  const p = document.createElement("p");
+  p.className = "notes-message";
+  p.textContent = text;
+  notesList.replaceChildren(p);
+  if (!retry) return;
+  const b = document.createElement("button");
+  b.className = "btn-secondary";
+  b.textContent = t("error.btn-retry");
+  b.addEventListener("click", retry);
+  notesList.appendChild(b);
+}
+
+function notesGroup(label) {
+  const h = document.createElement("div");
+  h.className = "note-group";
+  h.textContent = label;
+  return h;
+}
+
+// Buttons from this person's own tags, most used first. No tags, no buttons.
+function renderNoteTags(notes) {
+  const tags = new Map(); // folded -> { label, count }
+  for (const n of notes) {
+    for (const key of new Set(n.tags.map(foldText))) {
+      if (!tags.has(key)) tags.set(key, { label: n.tags.find((x) => foldText(x) === key), count: 0 });
+      tags.get(key).count++;
+    }
+  }
+  if (tags.size < 2) { _notesTag = ""; return; }
+  const top = [...tags].sort((a, b) => b[1].count - a[1].count).slice(0, NOTE_TAG_LIMIT);
+  if (!top.some(([key]) => key === _notesTag)) _notesTag = "";
+  notesTags.replaceChildren(...[["", { label: t("notes.all") }], ...top].map(([key, { label }]) => {
+    const b = document.createElement("button");
+    b.setAttribute("aria-pressed", String(key === _notesTag));
+    b.textContent = label;
+    b.addEventListener("click", () => {
+      const at = notesTags.scrollLeft;
+      _notesTag = key;
+      renderNotes();
+      notesTags.scrollLeft = at;
+      notesList.scrollTop = 0;
+      notesTags.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    });
+    return b;
+  }));
+}
+
+function renderNotes() {
+  const words = foldText(notesSearch.value).split(/\s+/).filter(Boolean);
+  notesTabs.replaceChildren(...NOTE_FILES.map(([file, key]) => {
+    const b = document.createElement("button");
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", String(!words.length && file === _notesTab));
+    b.textContent = t(key);
+    b.addEventListener("click", () => {
+      _notesTab = file;
+      _notesTag = "";
+      notesSearch.value = "";
+      renderNotes();
+      notesList.scrollTop = 0;
+      notesTabs.querySelector('[aria-selected="true"]').focus();
+    });
+    return b;
+  }));
+  notesTags.replaceChildren();
+  if (!_notes) return;
+  if (words.length) {
+    const out = [];
+    for (const [file, key] of NOTE_FILES) {
+      const hits = sortNotes(file, _notes[file]).filter((n) => words.every((w) => n.find.includes(w)));
+      if (hits.length) out.push(notesGroup(t(key)), ...hits.map(noteRow));
+    }
+    if (out.length) notesList.replaceChildren(...out);
+    else notesMessage(t("notes.no-match"));
+    return;
+  }
+  const notes = sortNotes(_notesTab, _notes[_notesTab]);
+  renderNoteTags(notes);
+  const shown = _notesTag ? notes.filter((n) => n.tags.some((x) => foldText(x) === _notesTag)) : notes;
+  if (!shown.length) { notesMessage(t("notes.empty")); return; }
+  const rows = shown.map(noteRow);
+  const firstClosed = shown.findIndex((n) => n.closed);
+  if (firstClosed >= 0) rows.splice(firstClosed, 0, notesGroup(t("notes.closed")));
+  notesList.replaceChildren(...rows);
+}
+
+function openNote(n) {
+  _notesCurrent = n;
+  const title = document.createElement("h2");
+  title.textContent = n.name;
+  title.tabIndex = -1;
+  const parts = [title];
+  const line = (cls, text) => {
+    if (!text) return;
+    const d = document.createElement("div");
+    d.className = cls;
+    d.textContent = text;
+    parts.push(d);
+  };
+  line("note-date", n.date ? noteDate(n.date) : "");
+  line("note-status", n.closed ? t("notes.closed") : noteStatus(n));
+  if (n.photos.length) {
+    const strip = document.createElement("div");
+    strip.className = "photo-inline-strip";
+    n.photos.forEach((fn, i) => {
+      const b = document.createElement("button");
+      b.className = "photo-thumb-wrap";
+      const img = document.createElement("img");
+      img.alt = n.name;
+      fetchPhotoObjectUrl(fn).then((url) => { if (url) img.src = url; });
+      b.appendChild(img);
+      b.addEventListener("click", () => openLightbox(n.photos, i));
+      strip.appendChild(b);
+    });
+    parts.push(strip);
+  }
+  let text = [];
+  const flush = () => {
+    const s = text.join("\n").trim();
+    text = [];
+    if (!s) return;
+    const d = document.createElement("div");
+    d.className = "note-full";
+    renderWithLinks(d, s);
+    parts.push(d);
+  };
+  for (const l of n.body) {
+    const sub = l.match(/^\s*#{3,}\s+(.+?)\s*$/);
+    if (!sub) { text.push(plainLine(l)); continue; }
+    flush();
+    const h = document.createElement("h3");
+    h.textContent = sub[1];
+    parts.push(h);
+  }
+  flush();
+  line("note-tags", n.tags.join(" · "));
+  notesBody.replaceChildren(...parts);
+  notesBrowse.classList.add("hidden");
+  notesDetail.classList.remove("hidden");
+  notesBody.scrollTop = 0;
+}
+
+function closeNote() {
+  _notesCurrent = null;
+  notesBody.replaceChildren();
+  notesDetail.classList.add("hidden");
+  notesBrowse.classList.remove("hidden");
+}
+
+function notesStepBack() {
+  if (!photoLightbox.classList.contains("hidden")) closeLightbox();
+  else if (_notesCurrent) returnToNotesList();
+  else { closeNotes(); menuBtn.focus(); }
+}
+
+async function loadNotes() {
+  const token = _notesToken = {};
+  if (!_notes) notesMessage(t("tidy.loading"));
+  try {
+    const loaded = {};
+    await Promise.all(NOTE_FILES.map(async ([file]) => {
+      const res = await api(`/getMemoryFile?filename=${file}`, "GET");
+      if (res.status === 401) throw codedError("session_ended", "401 Unauthorized");
+      if (!res.ok && res.status !== 404) throw new Error(`HTTP ${res.status}`);
+      loaded[file] = res.ok ? parseNotes(file, await res.text()) : [];
+    }));
+    if (token !== _notesToken) return;
+    _notes = loaded;
+    const at = notesList.scrollTop;
+    renderNotes();
+    notesList.scrollTop = at;
+    if (!_notesCurrent) return;
+    const same = _notes[_notesCurrent.file].find((n) => n.title === _notesCurrent.title && n.nth === _notesCurrent.nth);
+    if (same) openNote(same);
+    else closeNote();
+  } catch (err) {
+    if (token !== _notesToken) return;
+    const said = t("notes.load-failed", { error: errorText(err) });
+    if (_notes) showToast(said);
+    else notesMessage(said, loadNotes);
+  }
+}
+
+function openNotes(file) {
+  _notesTab = file;
+  _notesTag = "";
+  notesSearch.value = "";
+  closeNote();
+  notesView.classList.remove("hidden");
+  renderNotes();
+  notesTabs.querySelector('[aria-selected="true"]').focus();
+  return loadNotes();
+}
+
+function closeNotes() {
+  _notesToken = {};
+  _notes = null;
+  closeNote();
+  notesView.classList.add("hidden");
+  notesSearch.value = "";
+  notesList.replaceChildren();
+  notesTags.replaceChildren();
+}
+
+function refreshNotes() {
+  if (notesOpen()) loadNotes();
+}
+
+// The list keeps its place while a note is open; hiding it can lose the scroll.
+let _notesListAt = 0;
+notesList.addEventListener("scroll", () => { if (!_notesCurrent) _notesListAt = notesList.scrollTop; }, { passive: true });
+function returnToNotesList() {
+  const at = _notesListAt;
+  closeNote();
+  notesList.scrollTop = at;
+}
+
+notesSearch.addEventListener("input", () => { renderNotes(); notesList.scrollTop = 0; });
+document.getElementById("notes-close").addEventListener("click", () => { closeNotes(); menuBtn.focus(); });
+document.getElementById("notes-back").addEventListener("click", returnToNotesList);
+document.getElementById("notes-edit").addEventListener("click", async () => {
+  const n = _notesCurrent;
+  if (!n) return;
+  try {
+    // Fetched fresh, so the save-time conflict check compares like with like.
+    const nth = n.repeated ? `&occurrenceIndex=${n.nth}` : "";
+    const res = await api(`/getMemoryFile?filename=${n.file}&section=${encodeURIComponent(n.title)}${nth}`, "GET");
+    if (!res.ok) { showToast(t("tidy.could-not-load-record")); return; }
+    const content = await res.text();
+    if (_notesCurrent === n) showEditModal(n.title, n.file, content, null, n.repeated ? n.nth : null);
+  } catch (err) { showToast(t("tidy.load-failed", { error: errorText(err) })); }
+});
+document.getElementById("notes-ask").addEventListener("click", () => {
+  if (!_notesCurrent) return;
+  const start = t("notes.ask-start", { title: _notesCurrent.title }) + " ";
+  closeNotes();
+  inputEl.value = start + inputEl.value;
+  inputEl.focus();
+  inputEl.setSelectionRange(start.length, start.length);
+  inputEl.dispatchEvent(new Event("input"));
+});
+document.addEventListener("keydown", (e) => {
+  // The photo, edit and delete windows sit on top and have their own Escape.
+  if (e.key !== "Escape" || !notesOpen() || [photoLightbox, editModal, deleteModal].some((el) => !el.classList.contains("hidden"))) return;
+  notesStepBack();
 });
 
 // ---- Session Start ----
@@ -6778,6 +7180,7 @@ deleteModalConfirm.addEventListener("click", async () => {
     deleteModalInput.disabled = false;
     if (data.ok) {
       appendMessage("system", t("everyday.deleted", { section, file: filename }));
+      refreshNotes();
       if (btn) {
         btn.classList.add("delete-result-done");
         btn.disabled = true;
@@ -7039,6 +7442,7 @@ function closeLightbox() {
 function closeEditModal() {
   editModal.classList.add("hidden");
   currentEditTarget = null;
+  refreshNotes(); // My notes may be open underneath
   for (const url of Object.values(_lightboxObjectUrls)) {
     try { URL.revokeObjectURL(url); } catch {}
   }

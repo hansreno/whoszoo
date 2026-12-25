@@ -11,9 +11,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0a0f1e">
-  <link rel="stylesheet" href="style.css?v=1.9.24">
+  <link rel="stylesheet" href="style.css?v=1.9.25">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="locales.js?v=1.9.24"></script>
+  <script src="locales.js?v=1.9.25"></script>
 </head>
 <body>
 
@@ -64,7 +64,7 @@
                and on iOS (v1.9.6), where it shows the manual Share → Add to
                Home Screen steps because iOS has no install-prompt API. -->
           <button id="panel-install" class="settings-action-row" style="display:none;">Install to home screen <span class="settings-action-chevron">→</span></button>
-          <a href="help.html?from=settings&amp;v=1.9.24" class="settings-action-row"><span data-i18n="settings.btn-help">Help &amp; docs</span> <span class="settings-action-chevron">→</span></a>
+          <a href="help.html?from=settings&amp;v=1.9.25" class="settings-action-row"><span data-i18n="settings.btn-help">Help &amp; docs</span> <span class="settings-action-chevron">→</span></a>
           <!-- Shares the PRODUCT page, never this install. Every user runs their
                own copy at their own URL, so the only thing they can otherwise
                hand someone is their address bar — i.e. the login page to their
@@ -179,7 +179,7 @@
           <div class="installer-link-sub" data-i18n="install.get-sub">whoszoo.app — setup wizard, install guide, and how it works</div>
         </a>
       </div>
-      <a id="settings-help-link" href="help.html?from=app&amp;v=1.9.24" class="settings-help-link" style="margin-top:16px" data-i18n="setup.link-how">How does this work? →</a>
+      <a id="settings-help-link" href="help.html?from=app&amp;v=1.9.25" class="settings-help-link" style="margin-top:16px" data-i18n="setup.link-how">How does this work? →</a>
     </div>
   </div>
 
@@ -214,8 +214,8 @@
       </div>
       <div id="app-menu" class="app-menu hidden">
         <div data-page="main">
-          <button class="menu-item" data-menu-cmd="/browse people"><span class="menu-icon" aria-hidden="true">👤</span><span class="menu-label" data-i18n="menu.people"></span></button>
-          <button class="menu-item" data-menu-cmd="/browse open loops"><span class="menu-icon" aria-hidden="true">📌</span><span class="menu-label" data-i18n="menu.loops"></span></button>
+          <button class="menu-item" data-menu-notes="people.md"><span class="menu-icon" aria-hidden="true">🗂️</span><span class="menu-label" data-i18n="notes.title"></span></button>
+          <button class="menu-item" data-menu-notes="loops.md"><span class="menu-icon" aria-hidden="true">📌</span><span class="menu-label" data-i18n="menu.loops"></span></button>
           <button class="menu-item" data-menu-page="journal"><span class="menu-icon" aria-hidden="true">📖</span><span class="menu-label" data-i18n="menu.journal"></span><span class="menu-more" aria-hidden="true">›</span></button>
           <button class="menu-item" data-menu-cmd="/recall"><span class="menu-icon" aria-hidden="true">🔐</span><span class="menu-label" data-i18n="menu.vault"></span></button>
           <button class="menu-item" data-menu-page="clean"><span class="menu-icon" aria-hidden="true">🧹</span><span class="menu-label" data-i18n="menu.clean"></span><span class="menu-more" aria-hidden="true">›</span></button>
@@ -363,6 +363,30 @@
       <div class="compact-modal-footer">
         <button id="compact-modal-cancel" class="btn-secondary" data-i18n="modal.btn-compact-cancel">Cancel</button>
         <button id="compact-modal-confirm" class="btn-edit-save" disabled>Compact Selected (0)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My notes: four tabs and one search over everything saved -->
+  <div id="notes-view" class="notes-view hidden" role="dialog" aria-modal="true" aria-labelledby="notes-heading">
+    <div id="notes-browse" class="notes-page">
+      <div class="notes-header">
+        <h2 id="notes-heading" data-i18n="notes.title"></h2>
+        <button id="notes-close" class="modal-close" data-i18n-title="tooltip.modal-close" data-i18n-aria="tooltip.modal-close">✕</button>
+      </div>
+      <input id="notes-search" class="notes-search" type="search" autocomplete="off" data-i18n-placeholder="notes.search" data-i18n-aria="notes.search">
+      <div id="notes-tabs" class="notes-tabs" role="tablist"></div>
+      <div id="notes-tags" class="notes-tags"></div>
+      <div id="notes-list" class="notes-list"></div>
+    </div>
+    <div id="notes-detail" class="notes-page hidden">
+      <div class="notes-header">
+        <button id="notes-back" class="modal-close" data-i18n-title="notes.back" data-i18n-aria="notes.back">‹</button>
+      </div>
+      <div id="notes-body" class="notes-body"></div>
+      <div class="notes-actions">
+        <button id="notes-edit" class="btn-secondary" data-i18n="notes.edit"></button>
+        <button id="notes-ask" class="btn-primary" data-i18n="notes.ask"></button>
       </div>
     </div>
   </div>
@@ -562,7 +586,7 @@
     <button id="photo-lightbox-next" class="photo-lightbox-nav photo-lightbox-next" data-i18n-aria="tooltip.photo-next">&#x203a;</button>
   </div>
 
-  <script src="voice-logic.js?v=1.9.24"></script>
-  <script src="app.js?v=1.9.24"></script>
+  <script src="voice-logic.js?v=1.9.25"></script>
+  <script src="app.js?v=1.9.25"></script>
 </body>
 </html>

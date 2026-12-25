@@ -4,7 +4,8 @@ import { loadVoiceApp } from "./voice-harness/load.mjs";
 
 // The ☰ menu (Hans's picks, 2026-12-24): it takes ⚙'s place in the header and
 // offers a short list, so nobody has to know the / commands. Every item runs
-// the same command a user could type.
+// the same command a user could type, except My notes and Open loops, which
+// open the My notes screen (notes-view.test.mjs).
 
 async function boot(lang = "en", extra = {}, record = true) {
   const responses = {
@@ -44,7 +45,7 @@ test("☰ opens the short list and closes again", async () => {
     assert.ok(!menu(app).classList.contains("hidden"));
     assert.equal(btn.getAttribute("aria-expanded"), "true");
     assert.deepEqual(items(app).map((b) => b.querySelector(".menu-label").textContent),
-      ["People", "Open loops", "Journal", "Search the vault", "Clean up memory", "Send to my other device", "Settings", "Help"]);
+      ["My notes", "Open loops", "Journal", "Search the vault", "Clean up memory", "Send to my other device", "Settings", "Help"]);
     btn.click();
     assert.ok(menu(app).classList.contains("hidden"));
   } finally { app.close(); }
@@ -53,7 +54,7 @@ test("☰ opens the short list and closes again", async () => {
 test("each item runs its command, closes the menu and keeps a half-typed message", async () => {
   const app = await boot();
   try {
-    for (const [label, cmd] of [["People", "/browse people"], ["Open loops", "/browse open loops"], ["Search the vault", "/recall"], ["Send to my other device", "/transfer"], ["Help", "/help"]]) {
+    for (const [label, cmd] of [["Search the vault", "/recall"], ["Send to my other device", "/transfer"], ["Help", "/help"]]) {
       app.w.__sent.length = 0;
       $(app, "input").value = "half typed";
       open(app);
@@ -75,7 +76,7 @@ test("Clean up memory opens a second list with costs marked, and goes back", asy
     assert.deepEqual(rows, [["Clean up memory", ""], ["Check for problems", ""], ["Move old records to the archive", "¢"], ["Shorten long records", "¢"], ["Move old records to the vault", "¢"]]);
     assert.match(menu(app).textContent, /¢ costs a few cents at most/);
     items(app)[0].click(); // back
-    assert.equal(items(app)[0].querySelector(".menu-label").textContent, "People");
+    assert.equal(items(app)[0].querySelector(".menu-label").textContent, "My notes");
     for (const [label, cmd] of [["Check for problems", "/audit"], ["Move old records to the archive", "/archive-review"], ["Shorten long records", "/compact-review"], ["Move old records to the vault", "/deep-review"]]) {
       app.w.__sent.length = 0;
       if (menu(app).classList.contains("hidden")) open(app);
@@ -84,7 +85,7 @@ test("Clean up memory opens a second list with costs marked, and goes back", asy
       assert.deepEqual(sent(app), [cmd]);
     }
     open(app); // always reopens on the first list
-    assert.equal(items(app)[0].querySelector(".menu-label").textContent, "People");
+    assert.equal(items(app)[0].querySelector(".menu-label").textContent, "My notes");
   } finally { app.close(); }
 });
 
@@ -139,11 +140,11 @@ test("the menu is in the app language, with every key in every locale", async ()
     assert.ok(keys.length >= 14);
     for (const lang of ["es", "fr", "hi"]) for (const k of keys) assert.ok(all[lang][k], `${lang} ${k}`);
     open(app);
-    assert.equal(items(app)[0].querySelector(".menu-label").textContent, all.es["menu.people"]);
+    assert.equal(items(app)[0].querySelector(".menu-label").textContent, all.es["notes.title"]);
   } finally { app.close(); }
 });
 
-test("Open loops leaves out closed and resolved ones", async () => {
+test("/browse open loops leaves out closed and resolved ones", async () => {
   const titles = ["2026-01-02 – Fix the fence", "2026-01-03 – Old invoice", "2026-01-04 – Call Ann", "2026-01-05 – Done deal"];
   const md = `## ${titles[0]}\n– Status: Open\n\n## ${titles[1]}\n– Status: Closed\n\n## ${titles[2]}\n– [ ] call\n\n## ${titles[3]}\n- Status: resolved\n`;
   const app = await boot("en", {
@@ -151,7 +152,7 @@ test("Open loops leaves out closed and resolved ones", async () => {
     "/browseFile?filename=loops.md": { status: 200, body: { ok: true, sections: titles.map((title) => ({ title, tokLabel: "~10 tok" })) } },
   }, false);
   try {
-    open(app); pick(app, "Open loops");
+    app.w.eval('sendMessage("/browse open loops")');
     await app.advance(1000);
     const names = [...app.w.document.querySelectorAll(".browse-item-name")].map((e) => e.textContent).sort();
     assert.deepEqual(names, [titles[0], titles[2]]);

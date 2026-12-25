@@ -893,8 +893,22 @@ const LOCALES = {
     "everyday.vault-clear": "clear",
     "everyday.cache-hit": "💾 cheaper",
     "cmd.cost-legend": "¢ costs a few cents at most · $ costs about as much as a chat message",
+    "notes.title": "My notes",
+    "notes.search": "Search all notes",
+    "notes.all": "All",
+    "notes.back": "Back",
+    "notes.edit": "Edit",
+    "notes.ask": "Ask about this",
+    "notes.ask-start": "About {title}:",
+    "notes.empty": "Nothing here yet.",
+    "notes.no-match": "Nothing matches that.",
+    "notes.closed": "Closed",
+    "notes.due": "Due {date}",
+    "notes.due-today": "Due today",
+    "notes.overdue": "Overdue: was due {date}",
+    "notes.tasks-done": "{done} of {total} done",
+    "notes.load-failed": "Couldn't load your notes: {error}",
     "menu.title": "Menu",
-    "menu.people": "People",
     "menu.loops": "Open loops",
     "menu.loops-none": "No open loops right now.",
     "menu.journal": "Journal",
@@ -1798,8 +1812,22 @@ const LOCALES = {
     "everyday.vault-clear": "quitar", // needs-review
     "everyday.cache-hit": "💾 más barato", // needs-review
     "cmd.cost-legend": "¢ cuesta unos pocos céntimos como máximo · $ cuesta más o menos lo que un mensaje del chat", // needs-review
+    "notes.title": "Mis notas", // needs-review
+    "notes.search": "Buscar en todas las notas", // needs-review
+    "notes.all": "Todas", // needs-review
+    "notes.back": "Volver", // needs-review
+    "notes.edit": "Editar", // needs-review
+    "notes.ask": "Preguntar sobre esto", // needs-review
+    "notes.ask-start": "Sobre {title}:", // needs-review
+    "notes.empty": "Todavía no hay nada aquí.", // needs-review
+    "notes.no-match": "No hay coincidencias.", // needs-review
+    "notes.closed": "Cerradas", // needs-review
+    "notes.due": "Vence el {date}", // needs-review
+    "notes.due-today": "Vence hoy", // needs-review
+    "notes.overdue": "Atrasada: vencía el {date}", // needs-review
+    "notes.tasks-done": "{done} de {total} hechas", // needs-review
+    "notes.load-failed": "No se pudieron cargar tus notas: {error}", // needs-review
     "menu.title": "Menú", // needs-review
-    "menu.people": "Personas", // needs-review
     "menu.loops": "Tareas pendientes", // needs-review
     "menu.loops-none": "No hay tareas pendientes ahora mismo.", // needs-review
     "menu.journal": "Diario", // needs-review
@@ -2703,8 +2731,22 @@ const LOCALES = {
     "everyday.vault-clear": "retirer", // needs-review
     "everyday.cache-hit": "💾 moins cher", // needs-review
     "cmd.cost-legend": "¢ coûte quelques centimes au plus · $ coûte à peu près un message de discussion", // needs-review
+    "notes.title": "Mes notes", // needs-review
+    "notes.search": "Chercher dans toutes les notes", // needs-review
+    "notes.all": "Toutes", // needs-review
+    "notes.back": "Retour", // needs-review
+    "notes.edit": "Modifier", // needs-review
+    "notes.ask": "Poser une question", // needs-review
+    "notes.ask-start": "À propos de {title} :", // needs-review
+    "notes.empty": "Rien ici pour l'instant.", // needs-review
+    "notes.no-match": "Aucun résultat.", // needs-review
+    "notes.closed": "Fermées", // needs-review
+    "notes.due": "Échéance : {date}", // needs-review
+    "notes.due-today": "À faire aujourd'hui", // needs-review
+    "notes.overdue": "En retard : échéance le {date}", // needs-review
+    "notes.tasks-done": "{done} sur {total} faites", // needs-review
+    "notes.load-failed": "Impossible de charger vos notes : {error}", // needs-review
     "menu.title": "Menu", // needs-review
-    "menu.people": "Personnes", // needs-review
     "menu.loops": "Boucles ouvertes", // needs-review
     "menu.loops-none": "Aucune boucle ouverte pour le moment.", // needs-review
     "menu.journal": "Journal", // needs-review
@@ -3608,8 +3650,22 @@ const LOCALES = {
     "everyday.vault-clear": "हटाएँ", // needs-review
     "everyday.cache-hit": "💾 सस्ता", // needs-review
     "cmd.cost-legend": "¢ ज़्यादा से ज़्यादा कुछ सेंट · $ लगभग एक चैट संदेश जितना", // needs-review
+    "notes.title": "मेरे नोट्स", // needs-review
+    "notes.search": "सभी नोट्स में खोजें", // needs-review
+    "notes.all": "सभी", // needs-review
+    "notes.back": "वापस", // needs-review
+    "notes.edit": "बदलें", // needs-review
+    "notes.ask": "इसके बारे में पूछें", // needs-review
+    "notes.ask-start": "{title} के बारे में:", // needs-review
+    "notes.empty": "यहाँ अभी कुछ नहीं है।", // needs-review
+    "notes.no-match": "कुछ नहीं मिला।", // needs-review
+    "notes.closed": "बंद", // needs-review
+    "notes.due": "{date} तक करना है", // needs-review
+    "notes.due-today": "आज करना है", // needs-review
+    "notes.overdue": "देर हो गई: {date} तक करना था", // needs-review
+    "notes.tasks-done": "{total} में से {done} पूरे", // needs-review
+    "notes.load-failed": "आपके नोट्स लोड नहीं हो सके: {error}", // needs-review
     "menu.title": "मेनू", // needs-review
-    "menu.people": "लोग", // needs-review
     "menu.loops": "खुले काम", // needs-review
     "menu.loops-none": "अभी कोई खुला काम नहीं है।", // needs-review
     "menu.journal": "डायरी", // needs-review
