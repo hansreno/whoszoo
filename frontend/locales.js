@@ -133,7 +133,7 @@ const LOCALES = {
     "chat.biometric-offer":      "Enable fingerprint unlock to sign in without typing your passphrase next time.",
     "chat.input-placeholder":    "Ask your memory...",
     "chat.attach-placeholder":   "Add instructions for the attached file...",
-    "chat.last-login":           "Last login: {time}",
+    "chat.last-login":           "Previous login: {time}",
     "chat.bulk-since-login":     "⚠ {count} data export/import since your last login: {actions}. If that wasn't you, change your passphrase now.",
     "security.method.passphrase":"passphrase",
     "security.method.biometric": "biometric",
@@ -164,6 +164,8 @@ const LOCALES = {
     "time.days-ago-many":        "{n} days ago",
     "time.hours-ago-one":        "1 hour ago",
     "time.hours-ago-many":       "{n} hours ago",
+    "time.minutes-ago-one":      "1 minute ago",
+    "time.minutes-ago-many":     "{n} minutes ago",
     "time.just-now":             "just now",
 
     // ---- Modals — Preview ----
@@ -1061,7 +1063,7 @@ const LOCALES = {
     "chat.biometric-offer":      "Activa el desbloqueo por huella digital para iniciar sesión sin escribir tu frase la próxima vez.", // needs-review
     "chat.input-placeholder":    "Pregunta a tu memoria...", // needs-review
     "chat.attach-placeholder":   "Agrega instrucciones para el archivo adjunto...", // needs-review
-    "chat.last-login":           "Último acceso: {time}", // needs-review
+    "chat.last-login":           "Acceso anterior: {time}", // needs-review
     "chat.bulk-since-login":     "⚠ {count} exportación/importación de datos desde tu último acceso: {actions}. Si no fuiste tú, cambia tu frase de contraseña ahora.", // needs-review
     "security.method.passphrase":"frase de contraseña", // needs-review
     "security.method.biometric": "biométrico", // needs-review
@@ -1092,6 +1094,8 @@ const LOCALES = {
     "time.days-ago-many":        "hace {n} días", // needs-review
     "time.hours-ago-one":        "hace 1 hora", // needs-review
     "time.hours-ago-many":       "hace {n} horas", // needs-review
+    "time.minutes-ago-one":      "hace 1 minuto", // needs-review
+    "time.minutes-ago-many":     "hace {n} minutos", // needs-review
     "time.just-now":             "hace un momento", // needs-review
 
     // ---- Modals — Preview ----
@@ -1989,7 +1993,7 @@ const LOCALES = {
     "chat.biometric-offer":      "Activez le déverrouillage par empreinte pour vous connecter sans saisir votre phrase la prochaine fois.", // needs-review
     "chat.input-placeholder":    "Interrogez votre mémoire...", // needs-review
     "chat.attach-placeholder":   "Ajoutez des instructions pour le fichier joint...", // needs-review
-    "chat.last-login":           "Dernière connexion : {time}", // needs-review
+    "chat.last-login":           "Connexion précédente : {time}", // needs-review
     "chat.bulk-since-login":     "⚠ {count} export/import de données depuis votre dernière connexion : {actions}. Si ce n'était pas vous, changez votre phrase secrète maintenant.", // needs-review
     "security.method.passphrase":"phrase secrète", // needs-review
     "security.method.biometric": "biométrique", // needs-review
@@ -2020,6 +2024,8 @@ const LOCALES = {
     "time.days-ago-many":        "il y a {n} jours", // needs-review
     "time.hours-ago-one":        "il y a 1 heure", // needs-review
     "time.hours-ago-many":       "il y a {n} heures", // needs-review
+    "time.minutes-ago-one":      "il y a 1 minute", // needs-review
+    "time.minutes-ago-many":     "il y a {n} minutes", // needs-review
     "time.just-now":             "à l'instant", // needs-review
 
     // ---- Modals — Preview ----
@@ -2917,7 +2923,7 @@ const LOCALES = {
     "chat.biometric-offer":      "अगली बार फ्रेज़ टाइप किए बिना साइन इन करने के लिए फिंगरप्रिंट अनलॉक चालू करें।", // needs-review
     "chat.input-placeholder":    "अपनी मेमोरी से पूछें...", // needs-review
     "chat.attach-placeholder":   "संलग्न फ़ाइल के लिए निर्देश जोड़ें...", // needs-review
-    "chat.last-login":           "आखिरी लॉगिन: {time}", // needs-review
+    "chat.last-login":           "पिछला लॉगिन: {time}", // needs-review
     "chat.bulk-since-login":     "⚠ आपके आखिरी लॉगिन के बाद {count} डेटा एक्सपोर्ट/इमपोर्ट: {actions}। यदि यह आप नहीं थे, तो अभी अपना फ्रेज़ बदलें।", // needs-review
     "security.method.passphrase":"फ्रेज़", // needs-review
     "security.method.biometric": "बायोमेट्रिक", // needs-review
@@ -2948,6 +2954,8 @@ const LOCALES = {
     "time.days-ago-many":        "{n} दिन पहले", // needs-review
     "time.hours-ago-one":        "1 घंटा पहले", // needs-review
     "time.hours-ago-many":       "{n} घंटे पहले", // needs-review
+    "time.minutes-ago-one":      "1 मिनट पहले", // needs-review
+    "time.minutes-ago-many":     "{n} मिनट पहले", // needs-review
     "time.just-now":             "अभी-अभी", // needs-review
 
     // ---- Modals — Preview ----

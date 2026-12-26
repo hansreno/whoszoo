@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.30
-const APP_VERSION = "1.9.30";
+// WhosZoo — Frontend App v1.9.31
+const APP_VERSION = "1.9.31";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -6538,6 +6538,8 @@ function _relativeTimeFrom(ts) {
   if (days >= 1) return days === 1 ? t("time.days-ago-one") : t("time.days-ago-many", { n: days });
   const hrs = Math.floor(ms / 3600000);
   if (hrs >= 1) return hrs === 1 ? t("time.hours-ago-one") : t("time.hours-ago-many", { n: hrs });
+  const mins = Math.floor(ms / 60000);
+  if (mins >= 1) return mins === 1 ? t("time.minutes-ago-one") : t("time.minutes-ago-many", { n: mins });
   return t("time.just-now");
 }
 

@@ -62,9 +62,22 @@ test("the last-login row names when, where and on what", async () => {
   const app = await boot();
   try {
     const text = rows(app)[0].textContent;
-    assert.match(text, /Last login/);
+    assert.match(text, /Previous login/); // not the login just made
     assert.match(text, /Austin, TX, US/);
     assert.match(text, /Desktop · Chrome/);
+  } finally { app.close(); }
+});
+
+test("times under an hour are given in minutes", async () => {
+  const app = await boot();
+  try {
+    const ago = (seconds) => app.w.eval(`_relativeTimeFrom(Date.now() - ${seconds * 1000})`);
+    assert.equal(ago(-30), "just now"); // server clock slightly ahead
+    assert.equal(ago(59), "just now");
+    assert.equal(ago(60), "1 minute ago");
+    assert.equal(ago(12 * 60 + 5), "12 minutes ago");
+    assert.equal(ago(59 * 60 + 59), "59 minutes ago");
+    assert.equal(ago(3600), "1 hour ago");
   } finally { app.close(); }
 });
 
@@ -217,7 +230,7 @@ test("the card is never sent with /transfer", async () => {
   const app = await boot({ loops: LOOPS });
   try {
     const screen = app.w.eval("JSON.stringify(captureScreenTranscript())");
-    assert.doesNotMatch(screen, /Last login|overdue/);
+    assert.doesNotMatch(screen, /Previous login|overdue/);
   } finally { app.close(); }
 });
 
