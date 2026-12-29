@@ -1,5 +1,5 @@
-// WhosZoo — Frontend App v1.9.31
-const APP_VERSION = "1.9.31";
+// WhosZoo — Frontend App v1.9.32
+const APP_VERSION = "1.9.32";
 // voice-logic.js loads before this file. A stale cached copy (or none) must not
 // break the app: voice is disabled with a clear message instead.
 const VOICE_LOGIC_OK = typeof VoiceLogic !== "undefined" && VoiceLogic.version === APP_VERSION;
@@ -880,6 +880,7 @@ async function triggerBiometricUnlock(credId) {
       _lastActivity = Date.now();
       offerJournalDraftRestore();
       checkPendingTransfer();
+      checkNewVersion();
     } else {
       startSession(true);
     }
@@ -1182,6 +1183,7 @@ async function doLogin() {
       _lastActivity = Date.now();
       offerJournalDraftRestore();
       checkPendingTransfer();
+      checkNewVersion();
     } else {
       startSession(true);
     }
@@ -2292,6 +2294,7 @@ async function startSession(skipLoading = false) {
     checkMemoryHealth();
     checkDailyBrief();
     checkPendingTransfer();
+    checkNewVersion(true);
     scanRecordPhotos(); // fire-and-forget; chips appear after photos load
     showLastLogin();
   } catch (err) {
@@ -5197,6 +5200,89 @@ function showWelcomeCard() {
   inputBar.insertBefore(card, inputRow);
 }
 
+// ---- "A new version is ready" ----
+//
+// The app only picks up a new version when the page reloads, and a phone can
+// keep a page alive for weeks: locking and unlocking never reloads it. So ask
+// the worker which version it is (GET /version, free) and offer a refresh.
+// Never refresh without a tap: that would wipe the chat.
+const UPDATE_TRIED_KEY = "whoszoo_update_tried";
+const UNSENT_TEXT_KEY = "whoszoo_unsent_text";
+const VERSION_CHECK_EVERY = 10 * 60000;
+let _versionCheckedAt = Date.now(); // the page has only just loaded
+let _updateDismissedAt = 0;
+let _updateBannerEl = null;
+let reloadPage = () => location.reload();
+
+function isNewerVersion(a, b) {
+  const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i];
+  return false;
+}
+
+async function checkNewVersion(now = false) {
+  if (!session || transferBusy() || _updateBannerEl) return;
+  if (!now && Date.now() - _versionCheckedAt < VERSION_CHECK_EVERY) return;
+  if (Date.now() - _updateDismissedAt < 24 * 3600000) return;
+  _versionCheckedAt = Date.now();
+  try {
+    const res = await api("/version", "GET");
+    if (!res.ok) return;
+    const { version } = await res.json();
+    if (!version || !isNewerVersion(version, APP_VERSION)) return;
+    // Refreshing for this version was already tried and the page is still old:
+    // asking again would go round in circles.
+    if (sessionStorage.getItem(UPDATE_TRIED_KEY) === version) return;
+    if (session && !_updateBannerEl) showUpdateBanner(version);
+  } catch {}
+}
+
+function showUpdateBanner(version) {
+  dismissInstallBanner(false); // one bar at a time, and this one matters more
+  const bar = document.createElement("div");
+  bar.className = "install-banner update-banner";
+  bar.setAttribute("role", "status");
+  const text = document.createElement("span");
+  text.className = "install-banner-text";
+  text.textContent = t("update.ready");
+  const btn = document.createElement("button");
+  btn.className = "install-banner-btn";
+  btn.textContent = t("update.btn");
+  btn.addEventListener("click", () => {
+    if (_busy || transferBusy()) { showToast(t("everyday.back-busy")); return; }
+    if (pendingAttachments.length) { showToast(t("update.attached")); return; } // a reload can't keep files
+    try {
+      sessionStorage.setItem(UPDATE_TRIED_KEY, version);
+      if (inputEl.value) sessionStorage.setItem(UNSENT_TEXT_KEY, inputEl.value);
+    } catch {}
+    reloadPage();
+  });
+  const close = document.createElement("button");
+  close.className = "install-banner-dismiss";
+  close.textContent = "✕";
+  close.title = t("tooltip.dismiss");
+  close.setAttribute("aria-label", t("tooltip.dismiss"));
+  close.addEventListener("click", () => {
+    _updateDismissedAt = Date.now();
+    bar.remove();
+    _updateBannerEl = null;
+  });
+  bar.append(text, btn, close);
+  _updateBannerEl = bar;
+  const inputBar = document.querySelector(".input-bar");
+  inputBar.insertBefore(bar, inputBar.querySelector(".input-row"));
+}
+
+// A message half typed when Refresh was tapped comes back afterwards.
+function restoreUnsentText() {
+  try {
+    const text = sessionStorage.getItem(UNSENT_TEXT_KEY);
+    sessionStorage.removeItem(UNSENT_TEXT_KEY);
+    if (text && !inputEl.value) inputEl.value = text;
+  } catch {}
+}
+restoreUnsentText();
+
 // ---- Install prompt (Chromium only, by design) ----
 //
 // Chromium fires `beforeinstallprompt` when the page meets its installability
@@ -5232,7 +5318,7 @@ function dismissInstallBanner(remember) {
 }
 
 function showInstallBanner() {
-  if (_installBannerEl || _installHeld) return;
+  if (_installBannerEl || _installHeld || _updateBannerEl) return;
   // No stashed event means Chromium either hasn't fired yet or considers the
   // app ineligible (or this isn't Chromium at all). Nothing to offer — except
   // on iOS, where the manual steps are the only way to install.
@@ -8539,6 +8625,7 @@ document.addEventListener("visibilitychange", () => {
     acquireConvWakeLock(); // the browser dropped it while the page was hidden
   } else {
     checkPendingTransfer();
+    checkNewVersion();
   }
 });
 

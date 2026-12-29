@@ -331,6 +331,7 @@ export function installFakes(window, opts) {
         case "/transferClaim":
           if (cfg.transferPayload) return later(() => res(respond(200, { ok: true, transfer: cfg.transferPayload })));
           return later(() => res(respond(404, { ok: false, error: "none_pending" })));
+        case "/version": return later(() => res(respond(200, { ok: true, version: "0.0.0" })));
         case "/authStatus": return later(() => res(respond(200, { initialized: true })));
         case "/transcribe": return later(() => res(respond(200, { ok: true, text: cfg.transcript })));
         case "/speak": return later(() => res(respond(200, new ArrayBuffer(2000), "audio/mpeg")));

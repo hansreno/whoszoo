@@ -427,6 +427,9 @@ const LOCALES = {
     "tooltip.cache-hit":       "Your memory was already loaded, so this reply cost about 90% less",
     "tooltip.cache-miss":      "First reply of this session — your memory was loaded, so the next replies will cost much less",
     "tooltip.dismiss":         "Dismiss",
+    "update.ready":            "A new version is ready. Refreshing starts a fresh chat; your notes are safe.",
+    "update.btn":              "Refresh",
+    "update.attached":         "Send or remove your attachment first.",
     "install.banner":          "Add WhosWhoZoo to your home screen for quicker access.",
     "install.btn":             "Install",
     "install.ios-steps":       "To install: tap Share, then “Add to Home Screen”.",
@@ -1357,6 +1360,9 @@ const LOCALES = {
     "tooltip.cache-hit":       "Tu memoria ya estaba cargada, así que esta respuesta costó un 90% menos", // needs-review
     "tooltip.cache-miss":      "Primera respuesta de esta sesión — se cargó tu memoria, así que las siguientes costarán mucho menos", // needs-review
     "tooltip.dismiss":         "Descartar", // needs-review
+    "update.ready":            "Hay una versión nueva. Al actualizar empieza un chat nuevo; tus notas están a salvo.", // needs-review
+    "update.btn":              "Actualizar", // needs-review
+    "update.attached":         "Primero envía o quita el archivo adjunto.", // needs-review
     "install.banner":          "Añade WhosWhoZoo a tu pantalla de inicio para acceder más rápido.", // needs-review
     "install.btn":             "Instalar", // needs-review
     "install.ios-steps":       "Para instalar: toca Compartir y luego «Añadir a pantalla de inicio».", // needs-review
@@ -2287,6 +2293,9 @@ const LOCALES = {
     "tooltip.cache-hit":       "Votre mémoire était déjà chargée, cette réponse a donc coûté environ 90 % de moins", // needs-review
     "tooltip.cache-miss":      "Première réponse de cette session — votre mémoire a été chargée, les suivantes coûteront beaucoup moins", // needs-review
     "tooltip.dismiss":         "Ignorer", // needs-review
+    "update.ready":            "Une nouvelle version est prête. L'actualisation démarre une nouvelle discussion ; vos notes sont en sécurité.", // needs-review
+    "update.btn":              "Actualiser", // needs-review
+    "update.attached":         "Envoyez ou retirez d'abord la pièce jointe.", // needs-review
     "install.banner":          "Ajoutez WhosWhoZoo à votre écran d'accueil pour y accéder plus vite.", // needs-review
     "install.btn":             "Installer", // needs-review
     "install.ios-steps":       "Pour installer : touchez Partager, puis « Sur l'écran d'accueil ».", // needs-review
@@ -3217,6 +3226,9 @@ const LOCALES = {
     "tooltip.cache-hit":       "आपकी मेमोरी पहले से लोड थी, इसलिए यह जवाब लगभग 90% सस्ता पड़ा", // needs-review
     "tooltip.cache-miss":      "इस सत्र का पहला जवाब — आपकी मेमोरी लोड हुई, इसलिए अगले जवाब बहुत सस्ते होंगे", // needs-review
     "tooltip.dismiss":         "खारिज करें", // needs-review
+    "update.ready":            "नया वर्शन तैयार है। रिफ़्रेश करने पर नई चैट शुरू होगी; आपके नोट्स सुरक्षित हैं।", // needs-review
+    "update.btn":              "रिफ़्रेश करें", // needs-review
+    "update.attached":         "पहले अटैचमेंट भेजें या हटाएँ।", // needs-review
     "install.banner":          "तेज़ पहुंच के लिए WhosWhoZoo को अपनी होम स्क्रीन पर जोड़ें।", // needs-review
     "install.btn":             "इंस्टॉल करें", // needs-review
     "install.ios-steps":       "इंस्टॉल करने के लिए: शेयर टैप करें, फिर “होम स्क्रीन पर जोड़ें”।", // needs-review
